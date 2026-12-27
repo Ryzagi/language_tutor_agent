@@ -395,8 +395,17 @@ def first_button(out):
     return out.screen.rows[0][0]
 
 
+def leads_on(outs):
+    """The buttons that lead on, by message: Next, Later, One more and the extras."""
+    on = {callbacks.Next().pack(), callbacks.Later().pack(), More().pack()}
+    return [
+        [b.text for b in row if b.data in on] for out in outs if hasattr(out, "screen") for row in out.screen.rows[:1]
+    ]
+
+
 async def test_the_explanation_offers_next_during_the_set_and_one_more_once_the_set_is_done(pool, content, contents):
-    """A learner whose day was done tapped Next eight times (2026-12-23): practising on is one tap on the card."""
+    """A learner whose day was done tapped Next eight times (2026-12-23): practising on is one tap. The answer that
+    ends the day brings the day card under it, and One more stands there alone (founder, 2026-12-27)."""
     nb = new_notebook(Level.B1, content.tmap)
     await make_learner(pool, content, nb=replace(nb, today=replace(nb.today, served_main=1, answered=1)))
     q, ex = await serve(pool, contents, T0)
@@ -405,7 +414,9 @@ async def test_the_explanation_offers_next_during_the_set_and_one_more_once_the_
     q, ex = await serve(pool, contents, T0 + timedelta(minutes=1))
     outs, after = await tap(pool, contents, T0 + timedelta(minutes=2), q.sent_serial, right(ex))  # the last planned
     assert after.today.answered == 3
-    assert first_button(outs[0]) == Button(texts_ru.BUTTON_ONE_MORE, More().pack())
+    assert leads_on(outs) == [[], [texts_ru.BUTTON_ONE_MORE]]  # the explanation, then the day card
+    again, _ = await tap(pool, contents, T0 + timedelta(minutes=2), q.sent_serial, right(ex))
+    assert leads_on(again)[0] == []  # a repeated tap shows the same explanation
     # the one more it leads to is answered: one more again, until the day's ten are used
     async with learner_tx(pool, contents, 1001, T0 + timedelta(minutes=3)) as tx:
         (extra,) = questions(await controls.one_more(tx, tx.now))
@@ -427,13 +438,19 @@ async def test_the_last_extra_question_of_the_day_ends_on_next_which_says_the_da
         assert await daily.serve_next(tx, tx.now) == [Send(Screen(texts_ru.DAY_DONE_NO_MORE.format(time="21:40")))]
 
 
-async def test_a_wrong_last_planned_answer_keeps_next_for_the_questions_it_owes(pool, content, contents):
+async def test_after_a_wrong_last_planned_answer_the_day_card_leads_to_the_questions_it_owes(pool, content, contents):
     nb = new_notebook(Level.B1, content.tmap)
     await make_learner(pool, content, nb=replace(nb, today=replace(nb.today, served_main=2, answered=2)))
     q, ex = await serve(pool, contents, T0)
     outs, after = await tap(pool, contents, T0, q.sent_serial, wrong(ex))
     assert after.today.extras_left > 0
-    assert [b.text for b in outs[0].screen.rows[0]] == [texts_ru.BUTTON_NEXT, texts_ru.BUTTON_LATER]
+    assert leads_on(outs) == [[], [texts_ru.BUTTON_EXTRAS]]  # the explanation, then the day card
+    async with learner_tx(pool, contents, 1001, T0 + timedelta(minutes=1)) as tx:
+        (extra,) = questions(await controls.one_more(tx, tx.now))
+        sent = await stock.get_sent(tx, extra.sent_serial)
+    assert sent.purpose is Purpose.EXTRA
+    outs, _ = await tap(pool, contents, T0 + timedelta(minutes=2), sent.serial, right(sent.exercise))
+    assert leads_on(outs) == [[texts_ru.BUTTON_NEXT, texts_ru.BUTTON_LATER]]  # no card follows: it leads on itself
 
 
 @pytest.mark.parametrize("case", ["unknown", "run", "main"])

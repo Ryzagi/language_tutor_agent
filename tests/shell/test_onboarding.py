@@ -580,7 +580,7 @@ CLOCKS = [  # the clocks the start offers, earliest first
     "Europe/Riga",
     "Asia/Jerusalem",
     "Europe/Moscow",
-    "Asia/Tbilisi",
+    "Asia/Yerevan",
     "Asia/Yekaterinburg",
     "Asia/Omsk",
     "Asia/Novosibirsk",

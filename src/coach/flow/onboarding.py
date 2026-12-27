@@ -76,7 +76,7 @@ START_ZONES: tuple[str, ...] = (
     "Europe/Riga",
     "Asia/Jerusalem",
     "Europe/Moscow",
-    "Asia/Tbilisi",
+    "Asia/Yerevan",
     "Asia/Yekaterinburg",
     "Asia/Omsk",
     "Asia/Novosibirsk",

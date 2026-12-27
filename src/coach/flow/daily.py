@@ -273,12 +273,11 @@ async def answer(
         return [Toast(t.TOAST_OTHER_COURSE.format(language=texts.language_of(lang, t)))]
     if sent.answered_at is not None:
         line = _counter_line(nb, ex.theme_id, sent.counter_before, sent.counter_after, t)
-        outs: list[Out] = [
-            Edit(message_id, _explanation(tx, sent, sent.option_index, sent.handed_in, serial, line, ask=ask)),
-            Toast(t.TOAST_ALREADY_ANSWERED),
-        ]
         today = nb.today
         set_done = today.answered + today.skipped >= today.main_slots + today.side_slots
+        carded = set_done and sent.request.planned  # the day card stands under it, or comes now
+        card = _explanation(tx, sent, sent.option_index, sent.handed_in, serial, line, ask=ask, carded=carded)
+        outs: list[Out] = [Edit(message_id, card), Toast(t.TOAST_ALREADY_ANSWERED)]
         if tx.learner.day_card_day < nb.day and set_done:
             outs += await day_end(tx)
         return outs
@@ -351,7 +350,8 @@ async def answer(
         line = t.RUN_COUNTER.format(n=run_right, total=RULES.test_out_length)
     else:
         line = _counter_line(new, ex.theme_id, counter_before, counter_after, t)
-    outs = [Edit(message_id, _explanation(tx, sent, chosen, built, serial, line, ask=ask))]
+    day_over = any(isinstance(effect, DayComplete) for effect in effects)
+    outs = [Edit(message_id, _explanation(tx, sent, chosen, built, serial, line, ask=ask, carded=day_over))]
     if ex.audio is not None and not sent.by_ear and await stock.can_listen(tx, nb.day):
         outs.append(Play(ex.audio, html.escape(ex.full_sentence)))
     outs += await present_effects(tx, effects, cause=cause)
@@ -363,7 +363,7 @@ async def answer(
     level_changed = any(isinstance(effect, LevelChanged) for effect in effects)
     if sent.purpose is Purpose.LEVEL_UP_CHECK and after.level_up_check is None and not level_changed:
         outs.append(Send(Screen(t.LEVEL_UP_CHECK_FAILED.format(level=level_label(tx.learner.lang, after.level)))))
-    if any(isinstance(effect, DayComplete) for effect in effects):
+    if day_over:
         outs += await day_end(tx)
     return outs
 
@@ -419,10 +419,12 @@ def _explanation(
     counter_line: str | None,
     *,
     ask: bool,
+    carded: bool,
 ) -> Screen:
     """The explanation of the exercise ``sent`` after the answer ``chosen``, or the sentence ``built``, read from his notebook as it is after the answer, so a
     repeated tap the same day gets the same screen. The theme's title is English when his interface or his
-    explanations are, and then it is shown without the English term beside it."""
+    explanations are, and then it is shown without the English term beside it. ``carded``: the day card comes under
+    it, and the button that leads on is there."""
     nb, lang = _nb(tx), tx.learner.explain_lang
     title_lang = "en" if "en" in (lang, texts.lang(tx.learner.language_code)) else "ru"
     ex: Exercise = sent.exercise
@@ -439,6 +441,7 @@ def _explanation(
         t=_texts(tx),
         ask=ask,
         more=can_one_more(nb, tx.content.tmap),
+        carded=carded,
         built=built,
         in_words=sent.built is not None,
         heard=sent.by_ear,

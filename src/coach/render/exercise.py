@@ -238,6 +238,7 @@ def explanation_screen(
     t: ModuleType,
     ask: bool = False,
     more: bool = False,
+    carded: bool = False,
     built: Built | None = None,
     in_words: bool = False,
     heard: bool = False,
@@ -258,7 +259,8 @@ def explanation_screen(
     ``theme_title`` (``title_lang`` "ru") in brackets; an English title is the term already, so it stands alone.
     ``ask`` adds the button that asks the coach a question, while that is switched on. ``more``: his day's set is done
     and a question outside it can be had, so the first button is One more in place of Next and practising on takes one
-    tap (a learner whose day was done tapped Next eight times, 2026-12-23)."""
+    tap (a learner whose day was done tapped Next eight times, 2026-12-23). ``carded``: the day card follows with that
+    button, so this card has none that leads on: the two stood one over the other (founder, 2026-12-27)."""
     right = next(o for o in ex.options if o.right)
     if built is not None:
         chosen = built.option
@@ -303,7 +305,7 @@ def explanation_screen(
     if extras_due:
         first.append(Button(t.BUTTON_LATER, Later().pack()))
     rows: tuple[tuple[Button, ...], ...] = (
-        tuple(first),
+        *(() if carded else (tuple(first),)),
         (Button(t.BUTTON_RULE, Rule(s=serial).pack()), Button(t.BUTTON_REPORT, Report(s=serial).pack())),
     )
     if ask:
