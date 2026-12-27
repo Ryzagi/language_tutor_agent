@@ -603,7 +603,8 @@ def test_the_wider_files_keep_their_rules():
     taken = {theme_id: len(xs) - WIDER[theme_id] for theme_id, xs in BY_THEME.items()}
     found = {}
     for path in WIDER_FILES:
-        assert re.fullmatch(r"wider\d_\w+\.json", path.name), path.name  # one digit: wider10 would sort before wider2
+        # one character, as wider10 would sort before wider2: after wider9 come widera (the 10th set), widerb, ...
+        assert re.fullmatch(r"wider[\da-z]_\w+\.json", path.name), path.name
         data = json.loads(path.read_text(encoding="utf-8"))
         assert data["placement"] == [], path.name
         themes = [theme_id for theme_id, _ in groupby(item["theme"] for item in data["exercises"])]
