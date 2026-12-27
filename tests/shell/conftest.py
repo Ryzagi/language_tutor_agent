@@ -16,8 +16,16 @@ import pytest
 from aiogram import Bot
 from aiogram.client.session.base import BaseSession
 from aiogram.exceptions import TelegramAPIError
-from aiogram.methods import EditMessageText, GetMe, SendMessage, SendVoice, TelegramMethod
-from aiogram.types import BotFullInfo, Message, Update
+from aiogram.methods import (
+    EditMessageMedia,
+    EditMessageText,
+    GetMe,
+    SendAnimation,
+    SendMessage,
+    SendVoice,
+    TelegramMethod,
+)
+from aiogram.types import BotFullInfo, InputMediaAnimation, Message, Update
 from psycopg import sql
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
@@ -217,7 +225,8 @@ AUDIO_URL = "https://audio.test/recordings"  # where the harness's bot has its r
 class RecordingSession(BaseSession):
     """A fake Bot API behind aiogram's real response parsing and error mapping. Records every call; sendMessage
     answers a Message whose id counts up from 1 and carries the chat and text, sendVoice one with a voice whose file id is
-    "copy " and what was sent, or the file id sent; getMe answers the bot with its username;
+    "copy " and what was sent, or the file id sent, sendAnimation and editMessageMedia one with an animation whose file id
+    is "film " and the file's name, or the file id sent; getMe answers the bot with its username;
     every other method answers True. fail() queues an error for the next call of one method."""
 
     def __init__(self) -> None:
@@ -253,6 +262,23 @@ class RecordingSession(BaseSession):
                 "date": 1796623200,
                 "chat": {"id": method.chat_id, "type": "private"},
                 "voice": voice | {"duration": 3},
+            }
+            status, body = 200, {"ok": True, "result": message}
+        elif isinstance(method, SendAnimation | EditMessageMedia):
+            if isinstance(method, SendAnimation):
+                self._message_id += 1
+                message_id, film, caption = self._message_id, method.animation, method.caption
+            else:
+                assert isinstance(method.media, InputMediaAnimation) and method.message_id is not None
+                message_id, film, caption = method.message_id, method.media.media, method.media.caption
+            file_id = film if isinstance(film, str) else f"film {film.filename}"
+            animation = {"file_id": file_id, "file_unique_id": "u", "width": 1280, "height": 720, "duration": 12}
+            message = {
+                "message_id": message_id,
+                "date": 1796623200,
+                "chat": {"id": method.chat_id, "type": "private"},
+                "caption": caption,
+                "animation": animation,
             }
             status, body = 200, {"ok": True, "result": message}
         elif isinstance(method, GetMe):
@@ -451,6 +477,11 @@ class Harness:
             if isinstance(method, SendMessage) and method.chat_id == user_id and isinstance(result, Message):
                 markup = method.reply_markup
                 shown[result.message_id] = Shown(result.message_id, method.text, _buttons(markup), _labels(markup))
+            elif isinstance(method, SendAnimation | EditMessageMedia) and method.chat_id == user_id:
+                if isinstance(result, Message):
+                    markup = method.reply_markup
+                    text = result.caption or ""
+                    shown[result.message_id] = Shown(result.message_id, text, _buttons(markup), _labels(markup))
             elif (
                 isinstance(method, EditMessageText)
                 and method.chat_id == user_id

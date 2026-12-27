@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from aiogram.methods import AnswerCallbackQuery, EditMessageText, SendMessage
+from aiogram.methods import AnswerCallbackQuery, EditMessageMedia, SendMessage
 
 from coach.content.model import INTERESTS
 from coach.engine.levels import Level
@@ -418,7 +418,7 @@ async def test_the_greeting_s_own_button_switches_the_language_in_place_and_the_
     switched = harness.last(STRANGER)
     assert (switched.message_id, switched.text) == (greeting.message_id, texts_en.ONB_GREETING)  # the same message
     assert switched.labels == [texts_en.ONB_GO, "🌐 Интерфейс на русском"]  # each language named in itself
-    assert [type(c) for c in calls if not isinstance(c, AnswerCallbackQuery)] == [EditMessageText]
+    assert [type(c) for c in calls if not isinstance(c, AnswerCallbackQuery)] == [EditMessageMedia]
     row = await learner(harness.pool, STRANGER)
     assert (row["language_code"], row["onboarding_step"]) == ("en", "greeting")
     await harness.tap(STRANGER, onb("greeting", "go"), message_id=greeting.message_id, language_code="ru")

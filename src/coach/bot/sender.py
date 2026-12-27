@@ -13,6 +13,10 @@ A message with a recording (``Send.voice``) is sent after it. Telegram fetches a
 no voice messages, and a recording may be missing: the message then shows what the question asks in Russian. A recording
 on its own (``Play``) is left out then.
 
+A screen with a film (``Screen.film``) goes out as one message, the film with the text under it. The first time the bot
+uploads the film, and Telegram's file id serves from then on, as with a recording. When it does not go out, the text goes
+alone.
+
 The check-and-take has no ``await`` inside, so concurrent deliveries share the
 buckets safely."""
 
@@ -32,9 +36,17 @@ from aiogram.exceptions import (
     TelegramNetworkError,
     TelegramRetryAfter,
 )
-from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message, ReplyParameters
+from aiogram.types import (
+    FSInputFile,
+    InlineKeyboardButton,
+    InlineKeyboardMarkup,
+    InputMediaAnimation,
+    Message,
+    ReplyParameters,
+)
 
 from coach.flow.out import Button, Edit, Out, Play, Screen, Send, Toast, Voice
+from coach.render import films
 from coach.store import learners, recordings, stock
 from coach.store.db import Pool
 
@@ -44,6 +56,7 @@ _NOT_MODIFIED = "message is not modified"
 BOARD_BURST, BOARD_PER_SECOND = 6, 2
 BOARD_SECONDS = 5  # an edit of the board that has no answer by then is given up
 VOICE_SECONDS = 10  # and a recording, which Telegram may have to fetch first: he then reads the question
+FILM_SECONDS = 20  # and a film, which the bot may have to upload first
 _BLOCK = """
 with blocked as (
   update coach.learner set blocked_at = %(at)s where id = %(learner)s and blocked_at is null returning id
@@ -65,6 +78,14 @@ class _Speech:
 
     source: str
     caption: str | None = None
+
+
+@dataclass(frozen=True)
+class _Film:
+    """A message with a film above its text: ``out`` and Telegram's file id of the film, or the file to upload."""
+
+    out: Send | Edit
+    source: str | FSInputFile
 
 
 class Sender:
@@ -137,7 +158,10 @@ class Sender:
                     continue
                 if isinstance(out, Send) and out.voice is not None:
                     out = await self._speak(bot, chat_id, learner_id, out, out.voice, background)
-                message = await self._message(bot, chat_id, out, background)
+                if out.screen.film is not None:
+                    message = await self._film(bot, chat_id, out, out.screen.film, background)
+                else:
+                    message = await self._message(bot, chat_id, out, background)
             except TelegramForbiddenError:
                 if learner_id:
                     await self._block(learner_id)
@@ -205,8 +229,43 @@ class Sender:
         log.warning("the recording %s was not sent to chat %s: %s", path, chat_id, why)
         return False
 
+    async def _film(
+        self, bot: Bot, chat_id: int, out: Send | Edit, film: str, background: bool
+    ) -> Message | bool | None:
+        """Send ``out`` with its film above it, or edit a message into it: Telegram's copy of the film, else the file.
+        When neither goes out, the text goes alone, and as a new message in place of an edit: the message to edit may
+        hold a film, whose text cannot be edited as a message's."""
+        key, file = films.key(film), FSInputFile(films.FILMS / film)
+        copy: str | None = None
+        try:
+            copy = await recordings.file_id(self._pool, key)
+        except psycopg.Error:
+            log.warning("the file id of the film %s was not read", film, exc_info=True)
+        for source in (copy, file):
+            if source is None:
+                continue
+            try:
+                message = await self._message(bot, chat_id, _Film(out, source), background)
+            except TelegramForbiddenError:
+                raise
+            except TelegramAPIError as e:
+                log.warning("the film %s failed in chat %s: %s", film, chat_id, e.message)
+                break
+            if message is None:
+                continue
+            if source is file and isinstance(message, Message) and message.animation is not None:
+                try:
+                    await recordings.keep(self._pool, key, message.animation.file_id)
+                except psycopg.Error:
+                    log.warning("the file id of the film %s was not stored", film, exc_info=True)
+            return message
+        plain = replace(out.screen, film=None)
+        return await self._message(
+            bot, chat_id, Send(plain) if isinstance(out, Edit) else replace(out, screen=plain), background
+        )
+
     async def _message(
-        self, bot: Bot, chat_id: int, out: Send | Edit | _Speech, background: bool, *, board: bool = False
+        self, bot: Bot, chat_id: int, out: Send | Edit | _Speech | _Film, background: bool, *, board: bool = False
     ) -> Message | bool | None:
         """Telegram's answer to one message, or ``None`` when it refused it with a 400. A 429 is waited out once."""
         retried = False
@@ -277,7 +336,9 @@ def _messages(outs: Sequence[Out], *, tapped: bool) -> Iterator[Send | Edit | Pl
             yield Send(Screen(out.text))
 
 
-async def _call(bot: Bot, chat_id: int, out: Send | Edit | _Speech, seconds: int | None = None) -> Message | bool:
+async def _call(
+    bot: Bot, chat_id: int, out: Send | Edit | _Speech | _Film, seconds: int | None = None
+) -> Message | bool:
     """One message: a silent send goes without sound, and so does a recording, whose question follows at once; any other
     as Telegram's default has it. An edit is waited for ``seconds``, as long as any other call when None."""
     if isinstance(out, _Speech):
@@ -288,6 +349,29 @@ async def _call(bot: Bot, chat_id: int, out: Send | Edit | _Speech, seconds: int
             parse_mode="HTML",
             disable_notification=True,
             request_timeout=VOICE_SECONDS,
+        )
+    if isinstance(out, _Film):
+        screen, keyboard = out.out.screen, _keyboard(out.out.screen)
+        if isinstance(out.out, Send):
+            return await bot.send_animation(
+                chat_id,
+                out.source,
+                width=films.WIDTH,
+                height=films.HEIGHT,
+                caption=screen.text,
+                parse_mode="HTML",
+                reply_markup=keyboard,
+                disable_notification=True if out.out.silent else None,
+                request_timeout=FILM_SECONDS,
+            )
+        return await bot.edit_message_media(
+            InputMediaAnimation(
+                media=out.source, width=films.WIDTH, height=films.HEIGHT, caption=screen.text, parse_mode="HTML"
+            ),
+            chat_id=chat_id,
+            message_id=out.out.message_id,
+            reply_markup=keyboard,
+            request_timeout=FILM_SECONDS,
         )
     keyboard = _keyboard(out.screen)
     if isinstance(out, Send):
