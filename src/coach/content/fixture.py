@@ -49,7 +49,7 @@ _ROWS = (
         "To be: am, is & are",
         RuleCard(
             "Am, is и are — это глагол to be, «быть». В русском его в настоящем времени пропускают, в английском — нет.",
-            "I am · he / she / it is · we / you / they are",
+            "I — am · he/she/it — is · we/you/they — are",
             ("I *am* tired.", "She *is* a doctor.", "They *are* at home."),
             "«She doctor» или «I tired» — без am, is или are так не говорят.",
         ),
@@ -99,7 +99,7 @@ _ROWS = (
         RuleCard(
             "Present Simple — для привычек и того, что верно всегда. После he, she и it к глаголу добавляется -s или"
             " -es.",
-            "he / she / it + глагол + -s (-es: goes, watches; have → has)",
+            "he/she/it + глагол + -s (-es: goes, watches; have → has)",
             ("She *works* here.", "He *likes* tea.", "It *rains* a lot."),
             "«He work» — окончание легко потерять, ведь в других лицах его нет.",
         ),

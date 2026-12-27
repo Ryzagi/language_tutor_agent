@@ -76,7 +76,7 @@ class Exercise:
 @dataclass(frozen=True)
 class RuleCard:
     summary: str  # what the form is for, in Russian, one or two sentences
-    pattern: str | None  # the form in one short line, such as "have / has + V3"
+    pattern: str | None  # the form, such as "have / has + V3"; " · " between two: "I — am · he/she/it — is"
     examples: tuple[str, ...]  # 2 to 4 English sentences; *asterisks* mark the form being taught
     trap: str | None  # the mistake a Russian speaker makes here, in Russian
 
