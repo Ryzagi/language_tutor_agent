@@ -15,6 +15,7 @@ Every engine call on his notebook assigns ``tx.nb`` and is logged under its own 
 
 import html
 from collections.abc import Callable, Collection, Mapping, Sequence
+from dataclasses import replace
 from datetime import datetime, time
 from types import ModuleType
 from zoneinfo import ZoneInfo
@@ -26,7 +27,7 @@ from coach.engine.notebook import Notebook, ThemeState
 from coach.engine.session import new_notebook, set_questions
 from coach.flow import daily, days, friends
 from coach.flow import placement as placement_flow
-from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
+from coach.flow.out import BLUE, GREEN, Button, Edit, Out, Screen, Send, Toast
 from coach.render import texts
 from coach.render.callbacks import Onb
 from coach.store.learners import Learner, LearnerTx
@@ -448,7 +449,7 @@ async def _screen(tx: LearnerTx, now: datetime) -> Screen:
     if step == "greeting":
         other = _button(t.BUTTON_OTHER_LANGUAGE, "greeting", _OTHER_LANGUAGE)
         greeting = t.ONB_GREETING if taught == (ENGLISH,) else t.ONB_GREETING_LANGUAGES
-        return Screen(greeting, ((_button(t.ONB_GO, "greeting", "go"),), (other,)))
+        return Screen(greeting, ((_button(t.ONB_GO, "greeting", "go", BLUE),), (other,)))
     if step == "language":
         buttons = {code: _button(label, "language", code) for code, label in _language_labels(t, taught).items()}
         soon = [buttons[code] for code in _LANGUAGES if code not in taught]
@@ -483,17 +484,18 @@ def _interests_screen(learner: Learner) -> Screen:
     parts = [t.ONB_INTERESTS]
     if learner.custom_interest is not None:
         parts.append(t.ONB_CUSTOM_LINE.format(custom=html.escape(learner.custom_interest)))
-    done = _interest_button(t.ONB_INTERESTS_DONE, "done")
+    done = _button(t.ONB_INTERESTS_DONE, "interests", "done", BLUE)
     rows = (*_pairs(_interest_buttons(learner, _interest_button)), *_topic_row(learner, _interest_button), (done,))
     return Screen("\n\n".join(parts), rows)
 
 
 def _topic_row(learner: Learner, button: Callable[[str, str], Button]) -> list[tuple[Button, ...]]:
-    """The row of his own topic, marked once he has one; none in a course no topic is written for."""
+    """The row of his own topic, green and marked once he has one; none in a course no topic is written for."""
     if not topic_offered(learner):
         return []
     t = _texts(learner)
-    return [(button(_picked(t.INTEREST_CUSTOM, learner.custom_interest is not None, t), _CUSTOM),)]
+    topic = button(_picked(t.INTEREST_CUSTOM, learner.custom_interest is not None, t), _CUSTOM)
+    return [(replace(topic, colour=GREEN),)]
 
 
 def _games_screen(learner: Learner) -> Screen:
@@ -578,8 +580,8 @@ def _picked(label: str, picked: bool, t: ModuleType) -> str:
     return marked if picked else label
 
 
-def _button(text: str, key: str, value: str) -> Button:
-    return Button(text, Onb(k=key, v=value).pack())
+def _button(text: str, key: str, value: str, colour: str | None = None) -> Button:
+    return Button(text, Onb(k=key, v=value).pack(), colour=colour)
 
 
 def _interest_button(text: str, value: str) -> Button:

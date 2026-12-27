@@ -11,7 +11,7 @@ from coach.engine.levels import Level
 from coach.engine.notebook import Streak
 from coach.engine.session import new_notebook, next_request, set_paused
 from coach.flow import daily, days
-from coach.flow.out import Button, Screen, Send, sends_from_json
+from coach.flow.out import BLUE, Button, Screen, Send, sends_from_json
 from coach.pipeline import night
 from coach.render import texts_ru
 from coach.render.callbacks import Ans, Menu, Misc
@@ -298,7 +298,7 @@ async def test_the_reminder_instant(pool, content, contents, local, boundary, no
     )
     assert (await tick(pool, contents, at)).reminders == count
     rows = await queued(pool, lr.id)
-    today = Button(texts_ru.MENU_BUTTON_TODAY, Menu(k="today").pack())  # one tap from the reminder to the question
+    today = Button(texts_ru.MENU_BUTTON_TODAY, Menu(k="today").pack(), colour=BLUE)  # one tap to the question
     assert [(r["kind"], r["sends"]) for r in rows] == [
         ("reminder", (Send(Screen(texts_ru.REMINDER.format(left=2), ((today,),))),))
     ] * count
@@ -394,7 +394,7 @@ async def test_one_followup_24_hours_after_he_left_the_start_flow(pool, content,
     lr = await make_learner(pool, content, onboarding_step=step, onboarding_at=T0, next_boundary_at=None)
     assert [(await tick(pool, contents, at)).followups for at in (T0 + DAY - SEC, T0 + DAY, T0 + 3 * DAY)] == [0, 1, 0]
     (row,) = await queued(pool, lr.id)
-    button = Button(texts_ru.FOLLOWUP_CONTINUE, Misc(k="cont", v="1").pack())
+    button = Button(texts_ru.FOLLOWUP_CONTINUE, Misc(k="cont", v="1").pack(), colour=BLUE)
     assert (row["kind"], row["sends"], row["expires_at"]) == (
         "notice",
         (Send(Screen(texts_ru.FOLLOWUP, rows=((button,),))),),

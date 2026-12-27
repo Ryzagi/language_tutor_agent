@@ -561,6 +561,23 @@ async def test_a_value_its_step_does_not_list_is_an_old_button(harness, data):
     assert await events(harness.pool, "language_wanted") == []
 
 
+def coloured(calls):
+    """The coloured buttons on the last message with buttons: (text, colour)."""
+    markup = [c.reply_markup for c in calls if getattr(c, "reply_markup", None) is not None][-1]
+    return [(b.text, b.style) for row in markup.inline_keyboard for b in row if b.style is not None]
+
+
+async def test_start_done_and_next_share_one_colour_and_answers_have_none(harness):  # founder, 2026-12-27
+    assert coloured(await harness.say(UID, "/start")) == [(texts_ru.ONB_GO, "primary")]
+    await tap(harness, onb("greeting", "go"))
+    interests = [(texts_ru.INTEREST_CUSTOM, "success"), (texts_ru.ONB_INTERESTS_DONE, "primary")]
+    assert coloured(await tap(harness, onb("language", "en"))) == interests
+    assert (
+        coloured(await tap(harness, onb("interests", "travel"))) == interests
+    )  # a picked topic is marked, not coloured
+    assert coloured(await tap(harness, onb("interests", "done"))) == []  # the levels are answers
+
+
 async def test_the_questions_screen_shows_the_pace_and_recommends_three_and_five(harness):
     calls = await at_step(harness, "questions")  # §7 step 6, §16: the pace per option, 3 or 5 recommended
     signs = {"1": "1️⃣", "3": "3️⃣", "5": "5️⃣", "10": "🔟"}

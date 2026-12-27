@@ -19,7 +19,7 @@ import psycopg
 
 from coach.engine.session import next_request
 from coach.flow import daily, days, weekly
-from coach.flow.out import Button, Screen, Send
+from coach.flow.out import BLUE, Button, Screen, Send
 from coach.render import texts
 from coach.render.callbacks import Menu, Misc
 from coach.store import outbox
@@ -71,7 +71,7 @@ def _missed_screen(t: ModuleType) -> Screen:
 
 def _followup_screen(t: ModuleType) -> Screen:
     """The follow-up to a learner who left the start flow, with the button that goes on with it."""
-    return Screen(t.FOLLOWUP, rows=((Button(t.FOLLOWUP_CONTINUE, Misc(k="cont", v="1").pack()),),))
+    return Screen(t.FOLLOWUP, rows=((Button(t.FOLLOWUP_CONTINUE, Misc(k="cont", v="1").pack(), colour=BLUE),),))
 
 
 @dataclass(frozen=True)
@@ -234,7 +234,8 @@ async def _reminder(tx: LearnerTx, now: datetime) -> Counter[str]:
     done_elsewhere = learner.course_done_day == nb.day  # his day is done, in a language he left today
     if left > 0 and not nb.paused and not tx.course_away and not done_elsewhere:
         t = texts.of(learner.language_code)
-        question = Button(t.MENU_BUTTON_TODAY, Menu(k="today").pack())  # the menu's button: one tap to the question
+        # the menu's button: one tap to the question
+        question = Button(t.MENU_BUTTON_TODAY, Menu(k="today").pack(), colour=BLUE)
         await _enqueue(tx, "reminder", [Send(Screen(t.REMINDER.format(left=left), ((question,),)))], nb.day, now)
         counted["reminders"] += 1
     tx.update(reminder_day=nb.day)

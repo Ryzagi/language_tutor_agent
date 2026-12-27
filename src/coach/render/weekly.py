@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from types import ModuleType
 
 from coach.engine.rules import RULES
-from coach.flow.out import Button, Screen
+from coach.flow.out import BLUE, Button, Screen
 from coach.render import markup, texts
 from coach.render.callbacks import Menu, Rule
 
@@ -60,7 +60,7 @@ def note_screen(week: Week, t: ModuleType, lang: str = "en") -> Screen:
         place, total = week.place
         ahead.append(t.WEEKLY_PLACE.format(place=place, total=total))
     blocks = [[t.WEEKLY_TITLE], _counts(week, t), _topics(week, t), ahead, [_closing(week, t, lang)]]
-    rows = [(Button(t.MENU_BUTTON_TODAY, Menu(k="today").pack()),)]
+    rows = [(Button(t.MENU_BUTTON_TODAY, Menu(k="today").pack(), colour=BLUE),)]
     if mistake is not None and mistake.serial is not None:
         rows.append((Button(t.BUTTON_RULE, Rule(s=mistake.serial).pack()),))
     return Screen("\n\n".join("\n".join(block) for block in blocks if block), tuple(rows))

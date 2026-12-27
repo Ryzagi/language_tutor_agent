@@ -323,5 +323,5 @@ def _keyboard(screen: Screen) -> InlineKeyboardMarkup | None:
 def _key(button: Button) -> InlineKeyboardButton:
     """A link button opens its URL; any other sends its callback data."""
     if button.url is not None:
-        return InlineKeyboardButton(text=button.text, url=button.url)
-    return InlineKeyboardButton(text=button.text, callback_data=button.data)
+        return InlineKeyboardButton(text=button.text, url=button.url, style=button.colour)
+    return InlineKeyboardButton(text=button.text, callback_data=button.data, style=button.colour)

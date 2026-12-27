@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from coach.flow.out import Button, Out, Screen, Send, Toast
+from coach.flow.out import RED, Button, Out, Screen, Send, Toast
 from coach.render import texts
 from coach.render.callbacks import Misc
 from coach.store.learners import LearnerTx
@@ -14,7 +14,7 @@ async def delete(tx: LearnerTx, now: datetime, step: str) -> list[Out]:
     delete him and every row of his on exit. Any other step is an old button."""
     t = texts.of(tx.learner.language_code)
     if step == "ask":
-        yes = Button(t.BUTTON_DELETE_YES, Misc(k="del", v="yes").pack())
+        yes = Button(t.BUTTON_DELETE_YES, Misc(k="del", v="yes").pack(), colour=RED)
         no = Button(t.BUTTON_DELETE_NO, Misc(k="del", v="no").pack())
         return [Send(Screen(t.DELETE_CONFIRM, rows=((yes, no),)))]
     if step == "no":

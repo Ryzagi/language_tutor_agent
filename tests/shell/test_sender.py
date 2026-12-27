@@ -6,7 +6,7 @@ from aiogram.methods import AnswerCallbackQuery, EditMessageText, SendMessage
 from coach.bot.sender import Sender
 from coach.engine.session import next_request
 from coach.flow import daily
-from coach.flow.out import Button, Edit, Screen, Send, Toast
+from coach.flow.out import BLUE, RED, Button, Edit, Screen, Send, Toast
 from coach.render import texts_ru
 from coach.store.learners import learner_tx
 from tests.shell.conftest import T0, FakeTime, RecordingSession, make_learner
@@ -107,6 +107,13 @@ async def test_a_link_button_opens_its_url_and_sends_no_data(bot, session, sende
     [[share], [next_]] = send.reply_markup.inline_keyboard
     assert (share.text, share.url, share.callback_data) == ("Share", link, None)
     assert (next_.text, next_.url, next_.callback_data) == ("Next", None, "n")
+
+
+async def test_a_button_goes_in_its_colour_and_any_other_names_none(bot, session, sender):
+    rows = ((Button("Next", "n", colour=BLUE), Button("Rule", "r:1")), (Button("Delete", "x", colour=RED),))
+    assert await sender.deliver(bot, CHAT, 0, [Send(Screen("card", rows))]) is True
+    sent = session.calls[0].reply_markup.model_dump(exclude_none=True)["inline_keyboard"]
+    assert [[b.get("style") for b in row] for row in sent] == [["primary", None], ["danger"]]  # Telegram's names
 
 
 async def test_a_silent_send_goes_without_sound_and_any_other_as_before(bot, session, sender):

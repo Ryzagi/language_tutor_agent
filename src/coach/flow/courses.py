@@ -16,7 +16,7 @@ from coach.engine.session import day_completed
 from coach.flow import daily
 from coach.flow import placement as placement_flow
 from coach.flow.onboarding import _declarable, _in_place, _language_labels, _pairs, _picked, _taught, _texts
-from coach.flow.out import Button, Out, Screen, Send, Toast
+from coach.flow.out import BLUE, Button, Out, Screen, Send, Toast
 from coach.render import texts
 from coach.render.callbacks import Prof
 from coach.store import courses, outbox, placement_runs
@@ -106,7 +106,7 @@ async def _change(tx: LearnerTx, now: datetime, lang: str, level: Level = Level.
     template = t.COURSE_NEW if held is None else t.COURSE_BACK
     told = template.format(**names, level=level_label(lang, tx.nb.level))
     if tx.nb.paused:
-        resume = Button(t.PROFILE_BUTTON_RESUME, Prof(k="pause", v="0").pack())
+        resume = Button(t.PROFILE_BUTTON_RESUME, Prof(k="pause", v="0").pack(), colour=BLUE)
         return [Send(Screen(f"{told}\n\n{t.PROFILE_PAUSED_LINE}", ((resume,),)))]
     return [Send(Screen(told)), *await daily.serve_next(tx, now, resend=True)]
 

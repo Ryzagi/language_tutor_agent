@@ -8,7 +8,7 @@ from coach.engine.levels import Level
 from coach.engine.notebook import DayState, LevelUpCheck, SideKind, ThemeState, progress_of, with_progress
 from coach.engine.session import answer_level_up_offer, new_notebook
 from coach.engine.slots import day_slots
-from coach.flow.out import Button, Send
+from coach.flow.out import BLUE, Button, Send
 from coach.render import cards, markup, texts_ru
 from coach.render.callbacks import Easy, Hard, More
 from coach.store.learners import learner_tx
@@ -173,4 +173,4 @@ async def test_the_day_card_says_when_the_extras_still_wait(pool, content, conte
         texts_ru.DAY_CARD_DONE.format(done=3),
         texts_ru.DAY_CARD_EXTRAS_WAITING.format(left=2),
     ]
-    assert card.rows[0] == (Button(texts_ru.BUTTON_EXTRAS, More().pack()),)
+    assert card.rows[0] == (Button(texts_ru.BUTTON_EXTRAS, More().pack(), colour=BLUE),)

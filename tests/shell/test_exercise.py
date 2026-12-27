@@ -311,6 +311,16 @@ def test_the_explanation_of_a_finished_day_offers_one_more_in_place_of_next():  
     assert ("n", texts_ru.BUTTON_NEXT) not in [b for row in buttons(screen) for b in row]
 
 
+def test_only_the_button_that_goes_on_is_coloured_and_no_answer_ever_is():  # a colour would hint at an answer
+    question = question_screen(ex(), 7, level=Level.B1, rule_button=True, t=texts_ru)
+    assert {b.colour for row in question.rows for b in row} == {None}
+    kwargs = {"theme_title": "t", "title_lang": "ru", "explain_lang": "ru", "level": Level.B1, "counter_line": None}
+    for more in (False, True):
+        card = explanation_screen(ex(), 0, serial=7, extras_due=True, t=texts_ru, more=more, **kwargs)
+        on = texts_ru.BUTTON_ONE_MORE if more else texts_ru.BUTTON_NEXT
+        assert [b.text for row in card.rows for b in row if b.colour] == [on]
+
+
 def test_an_expired_question_keeps_its_text_and_loses_its_buttons():
     screen = expired_screen(ex(LONG), t=texts_ru)
     assert screen.rows == ()

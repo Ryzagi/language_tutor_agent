@@ -46,7 +46,7 @@ from coach.engine.session import (
 )
 from coach.engine.slots import day_slots
 from coach.flow import controls, daily
-from coach.flow.out import Button, Edit, Screen, Send, Toast
+from coach.flow.out import BLUE, Button, Edit, Screen, Send, Toast
 from coach.render import callbacks, cards, markup, texts_ru
 from coach.render.callbacks import More
 from coach.render.exercise import expired_screen, explanation_screen, question_screen, rule_card_screen
@@ -378,7 +378,11 @@ async def test_a_used_up_set_ends_with_the_day_card_then_with_a_message_that_the
     await make_learner(pool, content, nb=set_done(content.tmap), day_card_day=card_day)
     async with learner_tx(pool, contents, 1001, T0) as tx:
         outs = await daily.serve_next(tx, T0, resend=resend)
-    done = Send(Screen(texts_ru.DAY_DONE.format(time="21:40"), ((Button(texts_ru.BUTTON_ONE_MORE, More().pack()),),)))
+    done = Send(
+        Screen(
+            texts_ru.DAY_DONE.format(time="21:40"), ((Button(texts_ru.BUTTON_ONE_MORE, More().pack(), colour=BLUE),),)
+        )
+    )
     assert outs == {"card": [DAY_END], "done": [done]}[expected]
     assert not any(isinstance(out, Toast) for out in outs)
 
@@ -410,7 +414,7 @@ async def test_the_explanation_offers_next_during_the_set_and_one_more_once_the_
     await make_learner(pool, content, nb=replace(nb, today=replace(nb.today, served_main=1, answered=1)))
     q, ex = await serve(pool, contents, T0)
     outs, _ = await tap(pool, contents, T0, q.sent_serial, right(ex))  # the second of three planned
-    assert first_button(outs[0]) == Button(texts_ru.BUTTON_NEXT, callbacks.Next().pack())
+    assert first_button(outs[0]) == Button(texts_ru.BUTTON_NEXT, callbacks.Next().pack(), colour=BLUE)
     q, ex = await serve(pool, contents, T0 + timedelta(minutes=1))
     outs, after = await tap(pool, contents, T0 + timedelta(minutes=2), q.sent_serial, right(ex))  # the last planned
     assert after.today.answered == 3
@@ -423,7 +427,7 @@ async def test_the_explanation_offers_next_during_the_set_and_one_more_once_the_
         sent = await stock.get_sent(tx, extra.sent_serial)
     outs, after = await tap(pool, contents, T0 + timedelta(minutes=4), sent.serial, right(sent.exercise))
     assert (sent.purpose, after.today.one_more_used) == (Purpose.ONE_MORE, 1)
-    assert first_button(outs[0]) == Button(texts_ru.BUTTON_ONE_MORE, More().pack())
+    assert first_button(outs[0]) == Button(texts_ru.BUTTON_ONE_MORE, More().pack(), colour=BLUE)
 
 
 async def test_the_last_extra_question_of_the_day_ends_on_next_which_says_the_day_is_done(pool, content, contents):
@@ -433,7 +437,7 @@ async def test_the_last_extra_question_of_the_day_ends_on_next_which_says_the_da
         sent = await stock.get_sent(tx, extra.sent_serial)
     outs, after = await tap(pool, contents, T0 + timedelta(minutes=1), sent.serial, right(sent.exercise))
     assert after.today.one_more_used == RULES.one_more_max
-    assert first_button(outs[0]) == Button(texts_ru.BUTTON_NEXT, callbacks.Next().pack())
+    assert first_button(outs[0]) == Button(texts_ru.BUTTON_NEXT, callbacks.Next().pack(), colour=BLUE)
     async with learner_tx(pool, contents, 1001, T0 + timedelta(minutes=2)) as tx:
         assert await daily.serve_next(tx, tx.now) == [Send(Screen(texts_ru.DAY_DONE_NO_MORE.format(time="21:40")))]
 

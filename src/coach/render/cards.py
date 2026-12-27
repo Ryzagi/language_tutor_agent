@@ -30,7 +30,7 @@ from coach.engine.notebook import LevelUpCheck, Notebook, Purpose, SideKind, pro
 from coach.engine.plan import active, effective_questions
 from coach.engine.rules import RULES
 from coach.engine.streak import close_day
-from coach.flow.out import Button, Out, Screen, Send
+from coach.flow.out import BLUE, Button, Out, Screen, Send
 from coach.render import markup, texts
 from coach.render.callbacks import Down, Easy, Hard, More, PassChoice, TestOut, Up, Wd
 from coach.store.learners import LearnerTx
@@ -142,7 +142,7 @@ def day_card(tx: LearnerTx, *, words_due: int = 0) -> Screen:
     if effective_questions(nb) == 1 and today.answered > 0 and _review_planned(nb):
         parts.append(t.DAY_CARD_REVIEWS_AT_ONE)
     parts.append(t.DAY_CARD_TOMORROW.format(time=_next_time(tx)))
-    more = Button(t.BUTTON_EXTRAS if today.extras_left > 0 else t.BUTTON_ONE_MORE, More().pack())
+    more = Button(t.BUTTON_EXTRAS if today.extras_left > 0 else t.BUTTON_ONE_MORE, More().pack(), colour=BLUE)
     level: list[Button] = []
     if too_hard_allowed(nb, tx.content.tmap):
         level.append(Button(t.BUTTON_TOO_HARD, Hard().pack()))

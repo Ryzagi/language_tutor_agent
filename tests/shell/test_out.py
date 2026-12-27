@@ -1,6 +1,6 @@
 import json
 
-from coach.flow.out import MAX_TEXT, Button, Screen, Send, sends_from_json, sends_to_json
+from coach.flow.out import BLUE, MAX_TEXT, Button, Screen, Send, sends_from_json, sends_to_json
 from tests.shell.telegram_html import assert_telegram_html
 
 
@@ -22,6 +22,13 @@ def test_a_link_button_survives_the_outbox_json_and_rows_stored_before_links_sti
     assert data[0]["rows"][0][1] == {"text": "B", "data": "b:1"}  # a callback button is stored as it always was
     old = [{"text": "q", "rows": [[{"text": "A", "data": "a:7:0"}]], "sent_serial": None, "marks": {}}]
     assert sends_from_json(old) == (Send(Screen("q", ((Button("A", "a:7:0"),),))),)
+
+
+def test_a_coloured_button_survives_the_outbox_json_and_a_plain_one_is_stored_as_it_always_was():
+    sends = [Send(Screen("q", ((Button("Next", "n", colour=BLUE), Button("B", "b:1")),)))]
+    data = sends_to_json(sends)
+    assert sends_from_json(json.loads(json.dumps(data))) == tuple(sends)
+    assert data[0]["rows"][0] == [{"text": "Next", "data": "n", "colour": "primary"}, {"text": "B", "data": "b:1"}]
 
 
 def test_a_silent_send_survives_the_outbox_json_and_rows_stored_before_it_load_with_sound():

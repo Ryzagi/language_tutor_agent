@@ -28,7 +28,7 @@ from coach.engine.placement import marks as placement_marks
 from coach.engine.rules import RULES
 from coach.engine.session import can_set_level, set_level
 from coach.flow import away, daily
-from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
+from coach.flow.out import BLUE, Button, Edit, Out, Screen, Send, Toast
 from coach.render import markup, texts
 from coach.render.callbacks import Plc, Prof
 from coach.render.exercise import option_html, option_rows, question_body, reading_open
@@ -96,7 +96,7 @@ async def resume(tx: LearnerTx, now: datetime) -> list[Out]:
     if _outdated(tx, run, pool):
         return await _dropped(tx, now, run)
     t = _texts(tx)
-    rows = [_choice(run.id, t.PLACEMENT_BTN_CONTINUE, _CONTINUE)]
+    rows = [_choice(run.id, t.PLACEMENT_BTN_CONTINUE, _CONTINUE, BLUE)]
     answered = len(run.pl.answers)
     if answered:
         asked = pool.get(run.open_item or "")
@@ -363,9 +363,9 @@ def _question_screen(
     return Screen("\n\n".join([title, *body]), tuple(rows))
 
 
-def _choice(run_id: int, text: str, option: int) -> tuple[Button, ...]:
+def _choice(run_id: int, text: str, option: int, colour: str | None = None) -> tuple[Button, ...]:
     """A row of the resume menu holding one choice."""
-    return (Button(text, Plc(r=run_id, q=_MENU, o=option).pack()),)
+    return (Button(text, Plc(r=run_id, q=_MENU, o=option).pack(), colour=colour),)
 
 
 def _edited(outs: list[Out], message_id: int) -> list[Out]:

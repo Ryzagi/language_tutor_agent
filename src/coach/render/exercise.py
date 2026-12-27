@@ -20,7 +20,7 @@ from types import ModuleType
 from coach.content.model import Exercise, ExerciseKind, Option, ThemeInfo
 from coach.content.tiles import Built, enough, joined, spare
 from coach.engine.levels import Level
-from coach.flow.out import Button, Screen
+from coach.flow.out import BLUE, Button, Screen
 from coach.render import markup, texts_ru
 from coach.render.callbacks import Ans, Ask, Later, More, Next, Report, Rule, Tile
 
@@ -155,7 +155,7 @@ def build_screen(
     if built:
         hand_in = [Button(t.BUTTON_BUILD_UNDO, Tile(s=serial, i=-1).pack())]
         if enough(ex, built):
-            hand_in.append(Button(t.BUTTON_BUILD_DONE, Ans(s=serial, o=_BUILT).pack()))
+            hand_in.append(Button(t.BUTTON_BUILD_DONE, Ans(s=serial, o=_BUILT).pack(), colour=BLUE))
         rows.append(tuple(hand_in))
     last = [Button(t.BUTTON_DONT_KNOW, Ans(s=serial, o=_DONT_KNOW).pack())]
     if rule_button:
@@ -301,7 +301,8 @@ def explanation_screen(
         parts.append(_others(others, explain_lang, t, built=in_words))
     if ex.gloss:
         parts.append(t.EXPLAIN_GLOSS.format(gloss=html.escape(ex.gloss)))
-    first = [Button(t.BUTTON_ONE_MORE, More().pack()) if more else Button(t.BUTTON_NEXT, Next().pack())]
+    on = (t.BUTTON_ONE_MORE, More().pack()) if more else (t.BUTTON_NEXT, Next().pack())
+    first = [Button(*on, colour=BLUE)]
     if extras_due:
         first.append(Button(t.BUTTON_LATER, Later().pack()))
     rows: tuple[tuple[Button, ...], ...] = (

@@ -58,7 +58,7 @@ from coach.flow.onboarding import (
     keep_topic,
     topic_offered,
 )
-from coach.flow.out import Button, Out, Screen, Send, Toast
+from coach.flow.out import BLUE, Button, Out, Screen, Send, Toast
 from coach.render import texts
 from coach.render.callbacks import Misc, Prof
 from coach.store import placement_runs
@@ -349,7 +349,7 @@ def _profile_screen(tx: LearnerTx) -> Screen:
         notes.append(t.PROFILE_PAUSED_LINE)
     if notes:
         text = "\n\n".join([text, "\n".join(notes)])
-    resume = [_button(t.PROFILE_BUTTON_RESUME, "pause", "0")] if nb.paused else []
+    resume = [_button(t.PROFILE_BUTTON_RESUME, "pause", "0", BLUE)] if nb.paused else []
     course = [_button(t.PROFILE_BUTTON_COURSE, courses.KEY, _MENU)] if courses.several(tx) else []
     items = [
         *course,
@@ -428,8 +428,8 @@ def _sub_screen(text: str, rows: list[tuple[Button, ...]], t: ModuleType) -> Scr
     return Screen(text, (*rows, (_button(t.PROFILE_BUTTON_BACK, "menu", "1"),)))
 
 
-def _button(text: str, key: str, value: str) -> Button:
-    return Button(text, Prof(k=key, v=value).pack())
+def _button(text: str, key: str, value: str, colour: str | None = None) -> Button:
+    return Button(text, Prof(k=key, v=value).pack(), colour=colour)
 
 
 def _interest_button(text: str, value: str) -> Button:

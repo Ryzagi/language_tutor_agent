@@ -12,7 +12,7 @@ from typing import Protocol
 from coach.ai.api import Usage
 from coach.ai.ask_prompt import ask_prompt
 from coach.content.languages import ENGLISH
-from coach.flow.out import MAX_TEXT, Button, Edit, Out, Screen, Send, Toast
+from coach.flow.out import BLUE, MAX_TEXT, Button, Edit, Out, Screen, Send, Toast
 from coach.render import texts
 from coach.render.callbacks import Ask, Next
 from coach.store import asks, stock
@@ -179,7 +179,7 @@ async def settle(tx: LearnerTx, limits: Limits, question: Question, outcome: Out
     if again:
         row.append(Button(t.BUTTON_ASK_AGAIN, Ask(k="ask", s=question.serial).pack()))
     if await _next_is_free(tx):
-        row.append(Button(t.BUTTON_NEXT, Next().pack()))
+        row.append(Button(t.BUTTON_NEXT, Next().pack(), colour=BLUE))
     return Send(Screen(text, (tuple(row),) if row else ()), reply_to=question.message_id)
 
 

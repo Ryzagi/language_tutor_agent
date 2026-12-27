@@ -66,11 +66,17 @@ def _cut_line(line: str) -> str:
     return line[:end] + _MORE + _closing(open_tags)
 
 
+BLUE = "primary"  # Telegram's names of the colours: the one button of a message that goes on
+GREEN = "success"  # his own topic, the one interest he writes himself
+RED = "danger"  # a button that deletes
+
+
 @dataclass(frozen=True)
 class Button:
     text: str
     data: str = ""  # the callback data a tap sends
     url: str | None = None  # a link button opens this instead and sends nothing
+    colour: str | None = None  # one of the three above, never on an answer; an old app shows the button plain
 
 
 @dataclass(frozen=True)
@@ -146,7 +152,7 @@ def sends_from_json(data: Sequence[Mapping[str, Any]]) -> tuple[Send, ...]:
 
 
 def _screen_from_json(data: Mapping[str, Any]) -> Screen:
-    rows = (tuple(Button(b["text"], b["data"], b.get("url")) for b in row) for row in data["rows"])
+    rows = (tuple(Button(b["text"], b["data"], b.get("url"), b.get("colour")) for b in row) for row in data["rows"])
     return Screen(data["text"], tuple(rows))
 
 
@@ -173,4 +179,6 @@ def _button_to_json(button: Button) -> dict[str, str]:
     stored = {"text": button.text, "data": button.data}
     if button.url is not None:
         stored["url"] = button.url
+    if button.colour is not None:
+        stored["colour"] = button.colour
     return stored

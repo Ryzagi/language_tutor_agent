@@ -32,7 +32,7 @@ from coach.engine.requests import KIND_FOR
 from coach.engine.rules import RULES
 from coach.engine.session import can_one_more, extras_later, extras_now, next_request, record_answer, skip_open
 from coach.flow import away, days, friends
-from coach.flow.out import Button, Edit, Out, Play, Screen, Send, Toast, Voice
+from coach.flow.out import BLUE, Button, Edit, Out, Play, Screen, Send, Toast, Voice
 from coach.render import cards, markup, texts
 from coach.render.callbacks import Misc, More
 from coach.render.exercise import build_screen, expired_screen, explanation_screen, question_screen, rule_card_screen
@@ -223,7 +223,7 @@ async def serve_next(tx: LearnerTx, now: datetime, *, resend: bool = False) -> l
         return outs + await day_end(tx)
     if not can_one_more(_nb(tx), tx.content.tmap):  # the day's extra questions are used up, or none can be served
         return [*outs, Send(Screen(t.DAY_DONE_NO_MORE.format(time=_next_time(tx))))]
-    more = Button(t.BUTTON_ONE_MORE, More().pack())
+    more = Button(t.BUTTON_ONE_MORE, More().pack(), colour=BLUE)
     return [*outs, Send(Screen(t.DAY_DONE.format(time=_next_time(tx)), ((more,),)))]
 
 

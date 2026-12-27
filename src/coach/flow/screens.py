@@ -17,7 +17,7 @@ from coach.engine.notebook import PASSED_STATES, Notebook, Origin, TagHit, Theme
 from coach.engine.rules import RULES
 from coach.engine.streak import close_day
 from coach.flow import away, courses
-from coach.flow.out import Button, Edit, Out, Screen, Send, Toast
+from coach.flow.out import BLUE, Button, Edit, Out, Screen, Send, Toast
 from coach.render import markup, texts
 from coach.render.callbacks import Menu, Misc, Prof, TestOut
 from coach.store import stock
@@ -262,8 +262,8 @@ async def stats(tx: LearnerTx, lang: str | None = None, message_id: int | None =
     return [Send(screen) if lang is None else _in_place(screen, message_id)]
 
 
-def _menu_button(text: str, key: str) -> Button:
-    return Button(text, Menu(k=key).pack())
+def _menu_button(text: str, key: str, colour: str | None = None) -> Button:
+    return Button(text, Menu(k=key).pack(), colour=colour)
 
 
 async def menu(tx: LearnerTx) -> list[Out]:
@@ -278,14 +278,14 @@ def _menu_screen(tx: LearnerTx) -> Screen:
     language = (_menu_button(t.MENU_BUTTON_UI_LANG, UI_LANG),)
     if tx.learner.onboarding_step != "done":
         rows: tuple[tuple[Button, ...], ...] = (
-            (_menu_button(t.MENU_BUTTON_CONTINUE, "cont"),),
+            (_menu_button(t.MENU_BUTTON_CONTINUE, "cont", BLUE),),
             (_menu_button(t.MENU_BUTTON_FRIENDS, "friends"), _menu_button(t.MENU_BUTTON_HELP, "help")),
             language,
         )
         return Screen(t.MENU_ONBOARDING, rows)
     learns = t.MENU_BUTTON_COURSE.format(language=courses.name(tx, tx.learner.lang)) if courses.several(tx) else None
     rows = (
-        (_menu_button(t.MENU_BUTTON_TODAY, "today"),),
+        (_menu_button(t.MENU_BUTTON_TODAY, "today", BLUE),),
         *(((_menu_button(learns, COURSE),),) if learns else ()),
         (_menu_button(t.MENU_BUTTON_PLAN, "plan"), _menu_button(t.MENU_BUTTON_STATS, "stats")),
         (_menu_button(t.MENU_BUTTON_WORDS, "words"), _menu_button(t.MENU_BUTTON_FRIENDS, "friends")),
