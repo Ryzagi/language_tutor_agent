@@ -157,7 +157,7 @@ async def test_the_setup_can_be_finished_while_the_language_is_away(harness):
     await tap(harness, onb("level", "beginner"))
     nb = await notebook(harness.pool)
     await load_courses(harness.pool, T0)
-    for key, value in (("questions", "3"), ("zone", "Europe/Moscow"), ("time", "0900")):
+    for key, value in (("questions", "3"), ("time", "0900"), ("zone", "Europe/Moscow")):
         await tap(harness, onb(key, value))
     assert harness.last(UID).text == AWAY and (await learner(harness.pool))["onboarding_step"] == "done"
     assert set((await notebook(harness.pool)).progress) == set(nb.progress)

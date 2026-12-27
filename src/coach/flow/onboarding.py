@@ -44,7 +44,8 @@ _COURSE_STEPS = frozenset({"interests", "level", "declared", "placement"})  # af
 _LOWEST_DECLARED = Level.A1  # up to ``placement.highest``: the course's last level, never C2 (§7, §10)
 _QUESTIONS = ("1", "3", "5", "10")
 _RECOMMENDED = frozenset({"3", "5"})
-ZONES: tuple[str, ...] = (  # the zones he picks from, by UTC offset, in page order, eight to a page
+ZONES: tuple[str, ...] = (  # the zones the profile offers, by UTC offset, in page order
+    "America/Los_Angeles",
     "America/New_York",
     "Europe/London",
     "Europe/Berlin",
@@ -58,15 +59,36 @@ ZONES: tuple[str, ...] = (  # the zones he picks from, by UTC offset, in page or
     "Europe/Samara",
     "Asia/Yekaterinburg",
     "Asia/Almaty",
+    "Asia/Omsk",
     "Asia/Novosibirsk",
     "Asia/Irkutsk",
+    "Asia/Yakutsk",
     "Asia/Vladivostok",
 )
-_ZONES_PER_PAGE = 8
+_ZONES_PER_PAGE = 10
+# The start asks what time it is for him, on one page: one city for each clock, two where the clocks change on
+# different days. The other cities of the same clock are left to the profile.
+START_ZONES: tuple[str, ...] = (
+    "America/Los_Angeles",
+    "America/New_York",
+    "Europe/London",
+    "Europe/Berlin",
+    "Europe/Riga",
+    "Asia/Jerusalem",
+    "Europe/Moscow",
+    "Asia/Tbilisi",
+    "Asia/Yekaterinburg",
+    "Asia/Omsk",
+    "Asia/Novosibirsk",
+    "Asia/Irkutsk",
+    "Asia/Yakutsk",
+    "Asia/Vladivostok",
+)
 _PAGES = {"p1": 1, "p2": 2}
 _TIMES = frozenset(f"{h:02d}{m:02d}" for h in range(24) for m in range(60))  # HHMM
 _GRID = tuple(f"{h:02d}{m:02d}" for h in range(24) for m in (0, 30))  # another time: the half hours
 _GRID_PER_ROW = 6
+_HOURS = tuple(f"{h:02d}00" for h in range(24))  # the start flow's grid: whole hours, the half ones are in the profile
 _KEYS: dict[str, tuple[str, frozenset[str]]] = {  # an Onb key: the step it counts on and its values
     "greeting": ("greeting", frozenset({"go", _OTHER_LANGUAGE})),
     "language": ("language", frozenset(_LANGUAGES)),
@@ -127,6 +149,7 @@ def interests_offered(learner: Learner) -> tuple[str, ...]:
 def _cities(t: ModuleType) -> dict[str, str]:
     """The city each zone's button names."""
     return {
+        "America/Los_Angeles": t.CITY_LOS_ANGELES,
         "America/New_York": t.CITY_NEW_YORK,
         "Europe/London": t.CITY_LONDON,
         "Europe/Berlin": t.CITY_BERLIN,
@@ -140,8 +163,10 @@ def _cities(t: ModuleType) -> dict[str, str]:
         "Europe/Samara": t.CITY_SAMARA,
         "Asia/Yekaterinburg": t.CITY_YEKATERINBURG,
         "Asia/Almaty": t.CITY_ALMATY,
+        "Asia/Omsk": t.CITY_OMSK,
         "Asia/Novosibirsk": t.CITY_NOVOSIBIRSK,
         "Asia/Irkutsk": t.CITY_IRKUTSK,
+        "Asia/Yakutsk": t.CITY_YAKUTSK,
         "Asia/Vladivostok": t.CITY_VLADIVOSTOK,
     }
 
@@ -162,8 +187,8 @@ def _interest_labels(t: ModuleType) -> dict[str, str]:
 
 
 def _paces(t: ModuleType) -> list[str]:
-    """The lines on how fast new themes come at each number of questions a day."""
-    return [t.PACE_1, t.PACE_3, t.PACE_5, t.PACE_10]
+    """The lines on how fast new themes come at each number of questions a day, under their title."""
+    return [t.PACE_TITLE, t.PACE_1, t.PACE_3, t.PACE_5, t.PACE_10]
 
 
 async def start(tx: LearnerTx, now: datetime, *, new: bool, payload: str | None = None) -> list[Out]:
@@ -315,10 +340,11 @@ async def begin_setup(
 
 
 async def _schedule(tx: LearnerTx, now: datetime, key: str, value: str, message_id: int | None) -> list[Out]:
-    """A tap on the setup's three steps: how many questions a day (1 first offers the fast start), his zone, his time.
-    The time ends onboarding: the closing message, then the first session (his first theme's rule card and the first
-    question), or the open question of a first session begun before the setup came first; once day 1's planned set
-    is used up, its card."""
+    """A tap on the setup's three steps: how many questions a day (1 first offers the fast start), when to send them, and
+    what time it is for him now, which gives his zone. The last one ends onboarding: the closing message, then the
+    first session (his first theme's rule card and the first question), or the open question of a first session begun
+    before the setup came first; once day 1's planned set is used up, its card. Until 2026-12-27 the zone came before
+    the time: one who has given only one of the two is asked the other."""
     t = _texts(tx.learner)
     if (key, value) == ("questions", "1"):
         rows = ((_button(t.FAST_YES, "fast", "1"),), (_button(t.FAST_NO, "fast", "0"),))
@@ -327,19 +353,22 @@ async def _schedule(tx: LearnerTx, now: datetime, key: str, value: str, message_
         n, fast_start = (1, value == "1") if key == "fast" else (int(value), False)
         tx.nb = set_questions(_nb(tx), n, fast_start=fast_start)
         tx.call("set_questions", n=n, fast_start=fast_start)
-        return await _to_step(tx, "zone", now)
-    if key == "zone" and value in _PAGES:
-        return [_in_place(_zone_page(_PAGES[value], now, t), message_id)]
-    if key == "zone":
-        tx.update(zone=value)
         return await _to_step(tx, "time", now)
+    if key == "zone" and value in _PAGES:  # a button of the two pages there were
+        return [_in_place(_zone_screen(now, t), message_id)]
     if value == "grid":
-        buttons = [_button(f"{hhmm[:2]}:{hhmm[2:]}", "time", hhmm) for hhmm in _GRID]
+        buttons = [_button(f"{hhmm[:2]}:{hhmm[2:]}", "time", hhmm) for hhmm in _HOURS]
         grid = tuple(tuple(buttons[i : i + _GRID_PER_ROW]) for i in range(0, len(buttons), _GRID_PER_ROW))
         return [_in_place(Screen(t.ONB_TIME_GRID, grid), message_id)]
-    zone = tx.learner.zone
-    assert zone is not None, "the time step comes after the zone step"
-    local = time(int(value[:2]), int(value[2:]))
+    if key == "zone":
+        tx.update(zone=value)
+    else:
+        tx.update(local_time=time(int(value[:2]), int(value[2:])))
+    zone, local = tx.learner.zone, tx.learner.local_time
+    if local is None:
+        return await _to_step(tx, "time", now)
+    if zone is None:
+        return await _to_step(tx, "zone", now)
     await days.reschedule(tx, local, zone, now)
     _set_step(tx, "done")
     done = Send(Screen(t.ONB_DONE.format(time=local.strftime("%H:%M"))))
@@ -413,7 +442,7 @@ def _ordered(picked: set[str]) -> tuple[str, ...]:
 
 
 async def _screen(tx: LearnerTx, now: datetime) -> Screen:
-    """The screen of his current onboarding step; the zones and the time show the clock at ``now``."""
+    """The screen of his current onboarding step; the zones show their clocks at ``now``."""
     learner, t = tx.learner, _texts(tx.learner)
     step, taught = learner.onboarding_step, _taught(tx.content)
     if step == "greeting":
@@ -434,16 +463,16 @@ async def _screen(tx: LearnerTx, now: datetime) -> Screen:
         text = "\n\n".join([t.ONB_QUESTIONS, "\n".join(_paces(t))])
         return Screen(text, (tuple(_button(_questions_label(n, t), "questions", n) for n in _QUESTIONS),))
     if step == "zone":
-        return _zone_page(1, now, t)
+        return _zone_screen(now, t)
     if step == "time":
-        assert learner.zone is not None, "the time step comes after the zone step"
-        clock = now.astimezone(ZoneInfo(learner.zone))
-        shown = clock.strftime("%H:%M")
-        rows = (
-            (_button(t.TIME_YES.format(time=shown), "time", clock.strftime("%H%M")),),
-            (_button(t.TIME_OTHER, "time", "grid"),),
+        offered = (
+            ("0900", t.TIME_MORNING),
+            ("1300", t.TIME_AFTERNOON),
+            ("1900", t.TIME_EVENING),
+            ("2200", t.TIME_NIGHT),
         )
-        return Screen(t.ONB_TIME.format(time=shown), rows)
+        times = [_button(label.format(time=f"{hhmm[:2]}:{hhmm[2:]}"), "time", hhmm) for hhmm, label in offered]
+        return Screen(t.ONB_TIME, (*_pairs(times), (_button(t.TIME_OTHER, "time", "grid"),)))
     raise ValueError(f"the onboarding step {step!r} has no screen of its own")
 
 
@@ -502,13 +531,9 @@ def _pairs(buttons: Sequence[Button]) -> tuple[tuple[Button, ...], ...]:
     return tuple(tuple(buttons[i : i + 2]) for i in range(0, len(buttons), 2))
 
 
-def _zone_page(page: int, now: datetime, t: ModuleType) -> Screen:
-    """Page 1 or 2 of the zones, two to a row, each showing its clock at ``now``, then the button to the other page."""
-    zones = ZONES[(page - 1) * _ZONES_PER_PAGE : page * _ZONES_PER_PAGE]
-    buttons = [_button(_zone_label(zone, now, t), "zone", zone) for zone in zones]
-    other = _button(t.ZONE_MORE, "zone", "p2") if page == 1 else _button(t.ZONE_BACK, "zone", "p1")
-    rows = tuple(tuple(buttons[i : i + 2]) for i in range(0, len(buttons), 2))
-    return Screen(t.ONB_ZONE, (*rows, (other,)))
+def _zone_screen(now: datetime, t: ModuleType) -> Screen:
+    """The clocks he picks his own from, two to a row, each as it stands at ``now``."""
+    return Screen(t.ONB_ZONE, _pairs([_button(_zone_label(zone, now, t), "zone", zone) for zone in START_ZONES]))
 
 
 def _zone_label(zone: str, now: datetime, t: ModuleType) -> str:

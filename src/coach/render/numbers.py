@@ -42,8 +42,8 @@ _STEPS = (  # each onboarding step in its order, with what it asks
     ("declared", "Naming a level (optional)"),
     ("placement", "Placement test (optional)"),
     ("questions", "Questions a day"),
-    ("zone", "Time zone"),
     ("time", "Daily time"),
+    ("zone", "Time zone"),
     ("done", "Finished"),
 )
 _MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")

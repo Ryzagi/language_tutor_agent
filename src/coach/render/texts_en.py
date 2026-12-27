@@ -121,8 +121,8 @@ BUTTON_TOO_EASY = "Too easy"
 
 PLACEMENT_QUESTION = "🧭 <b>Level test</b> · {n}/{total}"
 PLACEMENT_RESULT = (
-    "🧭 <b>Your level: {level}</b> (an estimate)\nFrom your second week, I'll sometimes check the basics below your "
-    "level too and tell you if something needs work."
+    "🧭 <b>Your level: {level}</b> (an estimate)\nFrom your second week, I'll sometimes check what you "
+    "know from lower levels too and tell you if something needs work."
 )
 PLACEMENT_DECLARED = "You said {declared}, and the test showed <b>{level}</b>. So we'll start with {level}."
 PLACEMENT_CHOSEN = "🎯 <b>Your level: {level}</b>"
@@ -147,25 +147,21 @@ PLACEMENT_DROPPED = (
 ONB_GREETING = (
     "👋 <b>Hi. I help you practice English.</b>\n\n"
     "• Every day, a few short questions with explanations.\n"
-    "• In your first week, you'll work through your first topic. From your second week, I'll sometimes check the "
-    "basics below your level too and tell you if something needs work.\n\n"
+    "• In your first week, you'll work through your first grammar topic. From your second week, I'll sometimes check "
+    "what you know from lower levels too and tell you if something needs work.\n\n"
     "It's daily practice that helps you improve your English and make it stick."
 )
 # the greeting once more than English is taught: it comes before he picks the language, so it promises none
 ONB_GREETING_LANGUAGES = (
     "👋 <b>Hi. I help you practice a foreign language.</b>\n\n"
     "• Every day, a few short questions with explanations.\n"
-    "• In your first week, you'll work through your first topic. From your second week, I'll sometimes check the "
-    "basics below your level too and tell you if something needs work.\n\n"
+    "• In your first week, you'll work through your first grammar topic. From your second week, I'll sometimes check "
+    "what you know from lower levels too and tell you if something needs work.\n\n"
     "It's daily practice that helps you improve the language and make it stick."
 )
 ONB_GO = "Start"
-BUTTON_OTHER_LANGUAGE = "🌐 Русский"
-ONB_INTERESTS = (
-    "🎯 <b>What should your sentences be about?</b>\n"
-    "The plan itself is grammar and word usage: the topic only decides what the sentences are about.\n\n"
-    "<i>Pick one or more topics and tap “Done”.</i>"
-)
+BUTTON_OTHER_LANGUAGE = "🌐 Интерфейс на русском"
+ONB_INTERESTS = "🎯 <b>What should your sentences be about?</b>\n<i>Pick one or more topics and tap “Done”.</i>"
 ONB_CUSTOM_LINE = "Your topic: <b>{custom}</b>"
 INTEREST_GENERAL = "A bit of everything"
 INTEREST_LOL = "League of Legends"
@@ -185,7 +181,7 @@ TOPIC_REJECTED = "I can't use “{topic}” as a topic for sentences, so they'll
 ONB_COURSE_AWAY = (
     "🛠 <b>The {language} course is being updated.</b>\nPick another language for now, or come back a little later."
 )
-ONB_LEVEL = "📶 <b>What's your {language} level right now?</b>\nIt decides which topics we start with."
+ONB_LEVEL = "📶 <b>What's your {language} level right now?</b>\nIt decides where we start."
 LEVEL_BEGINNER = "I'm starting from zero"
 LEVEL_KNOW = "I know my level ({levels})"
 LEVELS_RANGE = "{first} to {last}"  # the levels he may name, when there are several
@@ -202,32 +198,37 @@ CHECK_TAKE = "Take the test"
 CHECK_SKIP = "Start without the test"
 ONB_RESULT_BEGINNER = "🎯 <b>We'll start from the very beginning.</b>"
 ONB_RESULT_DECLARED = (
-    "🎯 <b>Your level: {level}</b> (as you said)\nFrom your second week, I'll sometimes check the basics below your "
-    "level too and tell you if something needs work."
+    "🎯 <b>Your level: {level}</b> (as you said)\nFrom your second week, I'll sometimes check what you "
+    "know from lower levels too and tell you if something needs work."
 )
 ONB_QUESTIONS = (
     "🔢 <b>How many questions a day should I send you?</b>\n"
     "I suggest 3 or 5. You can change this any time in your profile: it's in /menu."
 )
-PACE_1 = "• 1 a day: a new topic about every <b>3 to 5 weeks</b>"
-PACE_3 = "• 3 a day: a new topic about every <b>8 days</b>"
-PACE_5 = "• 5 a day: a new topic about every <b>4 to 5 days</b>"
-PACE_10 = "• 10 a day: a new topic about every <b>2 to 2.5 days</b>"
+PACE_TITLE = "The more questions, the sooner the next grammar topic:"
+PACE_1 = "• 1 a day: about every <b>3 to 5 weeks</b>"
+PACE_3 = "• 3 a day: about every <b>8 days</b>"
+PACE_5 = "• 5 a day: about every <b>4 to 5 days</b>"
+PACE_10 = "• 10 a day: about every <b>2 to 2.5 days</b>"
 QUESTIONS_BUTTON = "{n}"
 QUESTIONS_BUTTON_RECOMMENDED = "{n} ⭐"
 
 # Task 23
 
 ONB_FAST_START = (
-    "<b>At one question a day, the first topic goes slowly.</b>\nWant a quick start? For the first week I'll send "
+    "<b>At one question a day, the first grammar topic goes slowly.</b>\nWant a quick start? For the first week I'll send "
     "3 questions a day, and one a day after that."
 )
 FAST_YES = "Yes, quick start"
 FAST_NO = "No, one a day from the start"
-ONB_ZONE = "🌍 <b>What's your time zone?</b>\nTap the city whose clock shows the same time as yours right now."
+ONB_ZONE = (
+    "🕐 <b>What time is it for you now?</b>\nTap your time, so that questions come exactly by your clock. "
+    "The city next to it is only a hint."
+)
 ZONE_BUTTON = "{time} · {city}"
 ZONE_MORE = "More cities"
 ZONE_BACK = "Back"
+CITY_LOS_ANGELES = "California"
 CITY_NEW_YORK = "New York"
 CITY_LONDON = "London"
 CITY_BERLIN = "Berlin"
@@ -241,15 +242,20 @@ CITY_DUBAI = "Dubai"
 CITY_SAMARA = "Samara"
 CITY_YEKATERINBURG = "Yekaterinburg"
 CITY_ALMATY = "Almaty"
+CITY_OMSK = "Omsk"
 CITY_NOVOSIBIRSK = "Novosibirsk"
 CITY_IRKUTSK = "Irkutsk"
+CITY_YAKUTSK = "Yakutsk"
 CITY_VLADIVOSTOK = "Vladivostok"
-ONB_TIME = "⏰ <b>When should I send the question of the day?</b>\nTomorrow at this same time, <b>{time}</b>?"
-TIME_YES = "Yes, at {time}"
+ONB_TIME = "⏰ <b>When should I send your questions?</b>\nYou can change the time in your profile whenever you like."
+TIME_MORNING = "🌅 Morning, {time}"
+TIME_AFTERNOON = "☀️ Afternoon, {time}"
+TIME_EVENING = "🌆 Evening, {time}"
+TIME_NIGHT = "🌙 Night, {time}"
 TIME_OTHER = "Another time"
-ONB_TIME_GRID = "⏰ <b>Choose when to send the question of the day.</b>\nThe times here are on your own clock."
+ONB_TIME_GRID = "⏰ <b>Choose when to send your questions.</b>"
 ONB_DONE = (
-    "✅ <b>All set.</b>\nYour first topic starts right now: three questions today, and from tomorrow as many as you "
+    "✅ <b>All set.</b>\nYour first grammar topic starts right now: three questions today, and from tomorrow as many as you "
     "chose.\nThe question of the day will come at <b>{time}</b> your time. You can change the time, the number of "
     "questions and everything else in your profile: it's in /menu."
 )
@@ -507,7 +513,7 @@ EXPLAIN_HEARD_MISS = "👂 <i>A mistake by ear does not lower your progress in t
 EXPLAIN_TRANSLATION = "💬 <b>Translation:</b> {translation}"
 EXPLAIN_MISTAKES = "<b>Mistakes people make here</b>"
 QUESTION_TRANSLATION = "Translation: <tg-spoiler>{translation}</tg-spoiler>"
-RULE_CARD_TRAP = "⚠️ <b>Trap.</b> {trap}"
+RULE_CARD_TRAP = "❗️ <b>Trap.</b> {trap}"
 
 # Formatting task B
 

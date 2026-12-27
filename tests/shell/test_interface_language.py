@@ -372,7 +372,7 @@ async def test_a_stranger_whose_telegram_is_english_signs_up_into_english_onboar
     await harness.say(STRANGER, "/start", language_code="en-US")
     assert (await learner(harness.pool, STRANGER))["language_code"] == "en-US"  # kept as Telegram gave it
     greeting = harness.last(STRANGER)
-    assert (greeting.text, greeting.labels) == (texts_en.ONB_GREETING, [texts_en.ONB_GO, "🌐 Русский"])
+    assert (greeting.text, greeting.labels) == (texts_en.ONB_GREETING, [texts_en.ONB_GO, "🌐 Интерфейс на русском"])
     taps = [
         onb("greeting", "go"),
         onb("language", "en"),
@@ -386,17 +386,15 @@ async def test_a_stranger_whose_telegram_is_english_signs_up_into_english_onboar
         onb("check", "0"),
         onb("questions", "1"),
         onb("fast", "1"),
-        onb("zone", "p2"),
-        onb("zone", "p1"),
-        onb("zone", "Europe/Berlin"),
         onb("time", "grid"),
-        onb("time", "2130"),
+        onb("time", "2100"),
+        onb("zone", "Europe/Berlin"),
     ]
     for data in taps:
         await harness.tap(STRANGER, data, message_id=harness.last(STRANGER).message_id, language_code="en-US")
     assert (await learner(harness.pool, STRANGER))["onboarding_step"] == "done"
     shown = harness.chat(STRANGER)
-    assert any(s.text == texts_en.ONB_DONE.format(time="21:30") for s in shown)
+    assert any(s.text == texts_en.ONB_DONE.format(time="21:00") for s in shown)
     for message in shown:
         if not message.text.startswith(RULE_CARD):
             assert_english(message)
@@ -406,7 +404,7 @@ async def test_a_stranger_whose_telegram_is_english_signs_up_into_english_onboar
 async def test_any_other_stranger_signs_up_into_russian_onboarding(harness, code):
     await harness.say(STRANGER, "/start", language_code=code)
     greeting = harness.last(STRANGER)
-    assert (greeting.text, greeting.labels) == (texts_ru.ONB_GREETING, [texts_ru.ONB_GO, "🌐 English"])
+    assert (greeting.text, greeting.labels) == (texts_ru.ONB_GREETING, [texts_ru.ONB_GO, "🌐 Interface in English"])
     await harness.tap(STRANGER, onb("greeting", "go"), message_id=greeting.message_id, language_code="en")
     assert harness.last(STRANGER).text == texts_ru.ONB_LANGUAGE  # his stored code, not his Telegram's of the moment
 
@@ -419,7 +417,7 @@ async def test_the_greeting_s_own_button_switches_the_language_in_place_and_the_
     calls = await harness.tap(STRANGER, onb("greeting", "lang"), message_id=greeting.message_id, language_code="ru")
     switched = harness.last(STRANGER)
     assert (switched.message_id, switched.text) == (greeting.message_id, texts_en.ONB_GREETING)  # the same message
-    assert switched.labels == [texts_en.ONB_GO, "🌐 Русский"]  # each language named in itself
+    assert switched.labels == [texts_en.ONB_GO, "🌐 Интерфейс на русском"]  # each language named in itself
     assert [type(c) for c in calls if not isinstance(c, AnswerCallbackQuery)] == [EditMessageText]
     row = await learner(harness.pool, STRANGER)
     assert (row["language_code"], row["onboarding_step"]) == ("en", "greeting")
@@ -597,7 +595,10 @@ async def test_the_language_is_switched_from_the_onboarding_menu_and_the_setup_g
     assert (await learner(harness.pool, STRANGER))["language_code"] == "en"
     await harness.tap(STRANGER, Menu(k="cont").pack(), message_id=menu.message_id)
     step = harness.last(STRANGER)
-    assert (step.text, step.labels) == (texts_en.ONB_GREETING, [texts_en.ONB_GO, "🌐 Русский"])  # his step, in English
+    assert (step.text, step.labels) == (
+        texts_en.ONB_GREETING,
+        [texts_en.ONB_GO, "🌐 Интерфейс на русском"],
+    )  # his step, in English
     await harness.tap(STRANGER, LANG, message_id=menu.message_id)
     await harness.tap(STRANGER, TO_RU, message_id=menu.message_id)
     await harness.say(STRANGER, "/start", language_code="en")

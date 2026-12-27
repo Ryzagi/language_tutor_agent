@@ -185,12 +185,12 @@ async def level_path(h, path):
 
 
 async def settle(h, questions="3"):
-    """The setup's settings: ``questions`` a day, Moscow and the time offered; returns the calls of the last tap."""
+    """The setup's settings: ``questions`` a day, nine in the morning, Moscow; returns the calls of the last tap."""
     await tap(h, onb("questions", questions))
     if questions == "1":
         await tap(h, onb("fast", "1"))
-    await tap(h, onb("zone", "Europe/Moscow"))
-    return await tap(h, onb("time", "0900"))  # T0 is 09:00 in Moscow
+    await tap(h, onb("time", "0900"))
+    return await tap(h, onb("zone", "Europe/Moscow"))
 
 
 async def served(pool):
@@ -213,12 +213,12 @@ async def old_first_session(h, step, *, answered):
         right = await right_option(h, serial)
         async with learner_tx(h.pool, h.deps.contents, UID, T0 - timedelta(minutes=4)) as tx:
             await daily.answer(tx, tx.now, serial, right, 0)
-    zone = "Europe/Moscow" if step == "time" else None
+    local_time = "09:00" if step == "zone" else None
     async with h.pool.connection() as conn:
         await conn.execute(
-            "update coach.learner set onboarding_step = %s, zone = %s, local_time = null, next_boundary_at = null"
+            "update coach.learner set onboarding_step = %s, zone = null, local_time = %s, next_boundary_at = null"
             " where tg_user_id = %s",
-            (step, zone, UID),
+            (step, local_time, UID),
         )
     return serial
 
@@ -441,12 +441,12 @@ async def test_each_level_path_asks_the_settings_before_the_first_session(harnes
     result, asked = harness.chat(UID)[-2:]  # the test's result is edited into its last question
     assert result.text.endswith("\n\n" + texts_ru.ONB_SETTINGS_LEFT) and asked.buttons == QUESTIONS
     await tap(harness, onb("questions", "3"))
-    assert harness.last(UID).buttons[0] == onb("zone", "America/New_York")
-    await tap(harness, onb("zone", "Europe/Moscow"))
-    assert harness.last(UID).buttons == [onb("time", "0900"), onb("time", "grid")]
-    assert (await served(harness.pool), answer_buttons(harness)) == ([], [])  # nothing served before the time
-    assert (await learner(harness.pool))["onboarding_step"] == "time"
-    calls = await tap(harness, onb("time", "0900"))
+    assert harness.last(UID).buttons == TIMES
+    await tap(harness, onb("time", "0900"))
+    assert harness.last(UID).buttons == [onb("zone", z) for z in CLOCKS]
+    assert (await served(harness.pool), answer_buttons(harness)) == ([], [])  # nothing served before his clock
+    assert (await learner(harness.pool))["onboarding_step"] == "zone"
+    calls = await tap(harness, onb("zone", "Europe/Moscow"))
     nb = await notebook(harness.pool)
     card = rule_card_screen(harness.content.themes[nb.first_theme]).text
     sent = [m for m in calls if isinstance(m, SendMessage)]
@@ -575,26 +575,23 @@ async def test_the_questions_screen_shows_the_pace_and_recommends_three_and_five
     assert all(getattr(texts_ru, f"PACE_{n}") in harness.last(UID).text for n in (1, 3, 5, 10))
 
 
-ZONES_P1 = [  # by UTC offset; page 1
+CLOCKS = [  # the clocks the start offers, earliest first
+    "America/Los_Angeles",
     "America/New_York",
     "Europe/London",
     "Europe/Berlin",
     "Europe/Riga",
     "Asia/Jerusalem",
     "Europe/Moscow",
-    "Europe/Istanbul",
     "Asia/Tbilisi",
-]
-ZONES_P2 = [
-    "Asia/Yerevan",
-    "Asia/Dubai",
-    "Europe/Samara",
     "Asia/Yekaterinburg",
-    "Asia/Almaty",
+    "Asia/Omsk",
     "Asia/Novosibirsk",
     "Asia/Irkutsk",
+    "Asia/Yakutsk",
     "Asia/Vladivostok",
 ]
+TIMES = [onb("time", t) for t in ("0900", "1300", "1900", "2200", "grid")]
 
 
 def zone_button(zone):
@@ -617,8 +614,8 @@ async def test_three_five_or_ten_are_set_at_the_tap_and_apply_from_day_2(harness
     nb = await notebook(harness.pool)
     day_2, _ = begin_day(nb, harness.content.tmap)
     assert (nb.today.main_slots, day_2.today.main_slots) == (3, n)  # the first theme's week: every slot is main
-    assert (await learner(harness.pool))["onboarding_step"] == "zone"
-    assert harness.last(UID).buttons == [onb("zone", z) for z in ZONES_P1] + [onb("zone", "p2")]
+    assert (await learner(harness.pool))["onboarding_step"] == "time"
+    assert harness.last(UID).buttons == TIMES
 
 
 @pytest.mark.parametrize("accept, slots_on_day_2", [("1", 3), ("0", 1)])
@@ -637,33 +634,57 @@ async def test_one_a_day_offers_the_fast_start_and_sets_the_questions_once(harne
     assert day_2.today.main_slots == slots_on_day_2  # §7 step 6: 3 a day for the first week
 
 
-async def test_the_zones_show_their_local_time_on_two_pages(harness):
-    assert all(zone_ok(z) for z in ZONES_P1 + ZONES_P2)
-    calls = await at_step(harness, "zone")
-    assert keyboard(calls) == [zone_button(z) for z in ZONES_P1] + [(texts_ru.ZONE_MORE, onb("zone", "p2"))]
+async def test_he_is_asked_what_time_it_is_for_him_on_one_page_of_clocks(harness):
+    assert all(zone_ok(z) for z in CLOCKS) and tuple(CLOCKS) == onboarding.START_ZONES
+    assert set(CLOCKS) <= set(onboarding.ZONES) <= set(onboarding._cities(texts_ru))
+    offsets = [T0.astimezone(ZoneInfo(z)).utcoffset() for z in onboarding.ZONES]
+    assert offsets == sorted(offsets)  # in the profile too
+    assert {T0.astimezone(ZoneInfo(z)).utcoffset() for z in CLOCKS} == set(
+        offsets
+    )  # no clock of the profile's is missing
+    calls = await at_step(harness, "zone", local_time=time(19, 0))
+    assert keyboard(calls) == [zone_button(z) for z in CLOCKS] and harness.last(UID).text == texts_ru.ONB_ZONE
     message_id = harness.last(UID).message_id
-    calls = await tap(harness, onb("zone", "p2"))
-    assert harness.last(UID).message_id == message_id  # the page turns in place
-    assert keyboard(calls) == [zone_button(z) for z in ZONES_P2] + [(texts_ru.ZONE_BACK, onb("zone", "p1"))]
+    calls = await tap(harness, onb("zone", "p2"))  # a button of the two pages there were until 2026-12-27
+    assert harness.last(UID).message_id == message_id and keyboard(calls) == [zone_button(z) for z in CLOCKS]
     for forged in ("Europe/Paris", "Mars/Olympus"):  # a real zone outside the list is refused too
         assert toast(await tap(harness, onb("zone", forged))) == texts_ru.TOAST_OLD_BUTTON
-    await tap(harness, onb("zone", "Europe/Moscow"))
-    shown = harness.last(UID)
-    assert shown.text == texts_ru.ONB_TIME.format(time="09:00")  # T0 is 09:00 in Moscow
-    assert shown.buttons == [onb("time", "0900"), onb("time", "grid")]
+    await tap(harness, onb("zone", "Asia/Almaty"))  # and one only the profile offers is taken
     row = await learner(harness.pool)
-    assert (row["zone"], row["onboarding_step"], row["next_boundary_at"]) == ("Europe/Moscow", "time", None)
+    assert (row["zone"], row["local_time"], row["onboarding_step"]) == ("Asia/Almaty", time(19, 0), "done")
+    assert row["next_boundary_at"] == datetime(2026, 12, 7, 14, 0, tzinfo=UTC)
 
 
-async def test_another_time_is_a_grid_of_half_hours(harness):
-    await at_step(harness, "time", zone="Europe/Moscow")
+async def test_the_time_is_one_of_four_or_any_whole_hour(harness):
+    calls = await at_step(harness, "time")
+    assert harness.last(UID).text == texts_ru.ONB_TIME
+    assert [[text for text, _ in row] for row in layout(calls)] == [
+        ["🌅 Утро, 09:00", "☀️ День, 13:00"],
+        ["🌆 Вечер, 19:00", "🌙 Ночь, 22:00"],
+        ["Другое время"],
+    ]
     message_id = harness.last(UID).message_id
     await tap(harness, onb("time", "grid"))
     shown = harness.last(UID)
     assert shown.message_id == message_id
-    assert shown.buttons == [onb("time", f"{h:02d}{m:02d}") for h in range(24) for m in (0, 30)]
+    assert shown.buttons == [onb("time", f"{h:02d}00") for h in range(24)]
     assert toast(await tap(harness, onb("time", "2400"))) == texts_ru.TOAST_OLD_BUTTON
     assert (await learner(harness.pool))["onboarding_step"] == "time"
+    await tap(harness, onb("time", "2100"))
+    row = await learner(harness.pool)
+    assert (row["local_time"], row["zone"], row["onboarding_step"]) == (time(21, 0), None, "zone")
+    assert row["next_boundary_at"] is None and await served(harness.pool) == []
+
+
+@pytest.mark.parametrize("first, second", [("zone", "time"), ("time", "zone")])
+async def test_one_who_was_at_the_zone_when_it_came_before_the_time_is_asked_the_time_next(harness, first, second):
+    values = {"zone": "Europe/Moscow", "time": "0900"}
+    await at_step(harness, first)
+    await tap(harness, onb(first, values[first]))
+    assert (await learner(harness.pool))["onboarding_step"] == second
+    await tap(harness, onb(second, values[second]))
+    row = await learner(harness.pool)
+    assert (row["onboarding_step"], row["zone"], row["local_time"]) == ("done", "Europe/Moscow", time(9, 0))
 
 
 @pytest.mark.parametrize(
@@ -712,8 +733,8 @@ async def test_a_learner_back_at_any_setup_step_gets_that_step_and_no_question(h
         (onb("level", "know"), "declared"),
         (onb("declared", "B1"), "declared"),  # the test offer
         (onb("check", "0"), "questions"),
-        (onb("questions", "3"), "zone"),
-        (onb("zone", "Europe/Moscow"), "time"),
+        (onb("questions", "3"), "time"),
+        (onb("time", "0900"), "zone"),
     ]
     for data, step in walk:
         if data is not None:

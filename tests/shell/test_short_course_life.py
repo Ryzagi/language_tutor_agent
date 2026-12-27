@@ -28,8 +28,8 @@ SETUP = [
     ("interests", "done"),
     ("level", "beginner"),
     ("questions", "5"),
-    ("zone", "Europe/Moscow"),
     ("time", "0900"),
+    ("zone", "Europe/Moscow"),
 ]
 
 
