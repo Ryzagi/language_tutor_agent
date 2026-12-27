@@ -145,19 +145,19 @@ PLACEMENT_DROPPED = (
 # Task 22
 
 ONB_GREETING = (
-    "👋 <b>Hi. I help you practice English.</b>\n\n"
-    "• Every day, a few short questions with explanations.\n"
-    "• In your first week, you'll work through your first grammar topic. From your second week, I'll sometimes check "
-    "what you know from lower levels too and tell you if something needs work.\n\n"
-    "It's daily practice that helps you improve your English and make it stick."
+    "👋 <b>Hi! I help you learn English every day</b>\n\n"
+    "• A few short questions with explanations, at a time that suits you\n\n"
+    "• <b>I find gaps you don't know you have.</b> From your second week, I also check what you know from levels below "
+    "your current one. If something has slipped, I tell you and add it to your plan.\n\n"
+    "Let's pick your language, interests and level"
 )
 # the greeting once more than English is taught: it comes before he picks the language, so it promises none
 ONB_GREETING_LANGUAGES = (
-    "👋 <b>Hi. I help you practice a foreign language.</b>\n\n"
-    "• Every day, a few short questions with explanations.\n"
-    "• In your first week, you'll work through your first grammar topic. From your second week, I'll sometimes check "
-    "what you know from lower levels too and tell you if something needs work.\n\n"
-    "It's daily practice that helps you improve the language and make it stick."
+    "👋 <b>Hi! I help you learn languages every day</b>\n\n"
+    "• A few short questions with explanations, at a time that suits you\n\n"
+    "• <b>I find gaps you don't know you have.</b> From your second week, I also check what you know from levels below "
+    "your current one. If something has slipped, I tell you and add it to your plan.\n\n"
+    "Let's pick your language, interests and level"
 )
 ONB_GO = "Start"
 BUTTON_OTHER_LANGUAGE = "🌐 Интерфейс на русском"
