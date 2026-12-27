@@ -10,8 +10,8 @@ left, so a reply always finds one.
 
 A message with a recording (``Send.voice``) is sent after it. Telegram fetches a recording from the storage bucket
 (``audio_url``) once and gives it a file id, which every later message sends (``store.recordings``). A learner may take
-no voice messages, and a recording may be missing: the message then shows what the question asks in Russian. A recording
-on its own (``Play``) is left out then.
+no voice messages, and a recording may be missing: the message then shows what the question asks in Russian. An edit
+with a recording (``Edit.sound``) plays it inside the message, and keeps its text alone when that fails.
 
 The check-and-take has no ``await`` inside, so concurrent deliveries share the
 buckets safely."""
@@ -32,9 +32,20 @@ from aiogram.exceptions import (
     TelegramNetworkError,
     TelegramRetryAfter,
 )
-from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message, ReplyParameters
+from aiogram.types import (
+    InlineKeyboardButton,
+    InlineKeyboardMarkup,
+    InputMediaVoiceNote,
+    InputRichMessage,
+    InputRichMessageMedia,
+    Message,
+    ReplyParameters,
+    RichBlockVoiceNote,
+    URLInputFile,
+)
 
-from coach.flow.out import Button, Edit, Out, Play, Screen, Send, Toast, Voice
+from coach.flow.out import Button, Edit, Out, Screen, Send, Toast, Voice
+from coach.render.rich import SOUND, with_sound
 from coach.store import learners, recordings, stock
 from coach.store.db import Pool
 
@@ -64,7 +75,14 @@ class _Speech:
     """A voice message: Telegram's file id of a recording, or the address Telegram fetches it from."""
 
     source: str
-    caption: str | None = None
+
+
+@dataclass(frozen=True)
+class _Rich:
+    """An edit with a recording inside it: Telegram's file id of the recording, or the file to upload."""
+
+    edit: Edit
+    source: str | URLInputFile
 
 
 class Sender:
@@ -132,12 +150,12 @@ class Sender:
                 log.info("tap %s not answered: %s", callback_query_id, e.message)
         for out in _messages(outs, tapped=callback_query_id is not None):
             try:
-                if isinstance(out, Play):
-                    await self._recording(bot, chat_id, out.path, background, caption=out.caption)
-                    continue
                 if isinstance(out, Send) and out.voice is not None:
                     out = await self._speak(bot, chat_id, learner_id, out, out.voice, background)
-                message = await self._message(bot, chat_id, out, background)
+                if isinstance(out, Edit) and out.sound is not None:
+                    message = await self._edit_with_sound(bot, chat_id, out, out.sound, background)
+                else:
+                    message = await self._message(bot, chat_id, out, background)
             except TelegramForbiddenError:
                 if learner_id:
                     await self._block(learner_id)
@@ -178,9 +196,49 @@ class Sender:
             await stock.unheard(self._pool, learner_id, out.sent_serial)
         return replace(out, screen=voice.unheard, voice=None)
 
-    async def _recording(
-        self, bot: Bot, chat_id: int, path: str, background: bool, *, caption: str | None = None
-    ) -> bool:
+    async def _edit_with_sound(
+        self, bot: Bot, chat_id: int, out: Edit, path: str, background: bool
+    ) -> Message | bool | None:
+        """The edit ``out`` with the recording at ``path`` inside it. Telegram's copy goes in at once. Without one the
+        text goes first, so that nobody waits for a recording to learn whether he was right, and then once more with
+        the recording. The bot uploads that itself: Telegram, given its address, refused one in twelve (2026-12-27).
+        Whatever goes wrong with the recording, the text stands."""
+        copy = await recordings.file_id(self._pool, path)
+        if copy is not None:
+            shown = await self._rich(bot, chat_id, _Rich(out, copy), path, background)
+            if shown is not None:
+                return shown
+        plain = await self._message(bot, chat_id, out, background)
+        if plain is None or self._audio_url is None:
+            return plain
+        file = URLInputFile(f"{self._audio_url}/{path}", filename="sentence.ogg", timeout=VOICE_SECONDS)
+        await self._rich(bot, chat_id, _Rich(out, file), path, background)
+        return plain
+
+    async def _rich(self, bot: Bot, chat_id: int, out: _Rich, path: str, background: bool) -> Message | bool | None:
+        """``_message`` of an edit with a recording inside it: Telegram's copy of an uploaded one is kept, and only a
+        learner who has blocked the bot is an error."""
+        try:
+            message = await self._message(bot, chat_id, out, background)
+        except TelegramForbiddenError:
+            raise
+        except TelegramAPIError as e:  # no network, no answer in time, a second 429, a fault of Telegram's
+            log.warning("the recording %s failed inside a message of chat %s: %s", path, chat_id, e.message)
+            return None
+        if isinstance(message, Message) and message.rich_message is not None and not isinstance(out.source, str):
+            for block in message.rich_message.blocks:
+                if isinstance(block, RichBlockVoiceNote):
+                    await self._keep(path, block.voice_note.file_id)
+        return message
+
+    async def _keep(self, path: str, file_id: str) -> None:
+        """Store Telegram's copy of the recording at ``path``; without it the next message sends the file again."""
+        try:
+            await recordings.keep(self._pool, path, file_id)
+        except psycopg.Error:
+            log.warning("the file id of the recording %s was not stored", path, exc_info=True)
+
+    async def _recording(self, bot: Bot, chat_id: int, path: str, background: bool) -> bool:
         """Send the recording at ``path`` as a voice message: Telegram's copy, else from its address. False when it did
         not go out; only a learner who has blocked the bot is an error."""
         address = None if self._audio_url is None else f"{self._audio_url}/{path}"
@@ -188,7 +246,7 @@ class Sender:
             if source is None:
                 continue
             try:
-                message = await self._message(bot, chat_id, _Speech(source, caption), background)
+                message = await self._message(bot, chat_id, _Speech(source), background)
             except TelegramForbiddenError:
                 raise
             except TelegramAPIError as e:  # no network, no answer in time, a second 429, a fault of Telegram's
@@ -196,19 +254,17 @@ class Sender:
                 break
             if isinstance(message, Message):
                 if source == address and message.voice is not None:
-                    try:
-                        await recordings.keep(self._pool, path, message.voice.file_id)
-                    except psycopg.Error:
-                        log.warning("the file id of the recording %s was not stored", path, exc_info=True)
+                    await self._keep(path, message.voice.file_id)
                 return True
         why = "refused" if address is not None else "refused, or COACH_AUDIO_URL is not set"
         log.warning("the recording %s was not sent to chat %s: %s", path, chat_id, why)
         return False
 
     async def _message(
-        self, bot: Bot, chat_id: int, out: Send | Edit | _Speech, background: bool, *, board: bool = False
+        self, bot: Bot, chat_id: int, out: Send | Edit | _Speech | _Rich, background: bool, *, board: bool = False
     ) -> Message | bool | None:
-        """Telegram's answer to one message, or ``None`` when it refused it with a 400. A 429 is waited out once."""
+        """Telegram's answer to one message, True for an edit that would change nothing, or ``None`` when it refused
+        it with another 400. A 429 is waited out once."""
         retried = False
         while True:
             await self._take(chat_id, background, board=board)
@@ -220,8 +276,10 @@ class Sender:
                 retried = True
                 await self._sleep(e.retry_after)
             except TelegramBadRequest as e:
-                level = logging.DEBUG if _NOT_MODIFIED in e.message else logging.WARNING
-                log.log(level, "message to chat %s skipped: %s", chat_id, e.message)
+                if _NOT_MODIFIED in e.message:
+                    log.debug("message to chat %s skipped: %s", chat_id, e.message)
+                    return True
+                log.warning("message to chat %s skipped: %s", chat_id, e.message)
                 return None
 
     async def _record(self, learner_id: int, send: Send, message_id: int) -> None:
@@ -268,7 +326,7 @@ class Sender:
             await conn.execute(_BLOCK, {"at": self._clock(), "learner": learner_id})
 
 
-def _messages(outs: Sequence[Out], *, tapped: bool) -> Iterator[Send | Edit | Play]:
+def _messages(outs: Sequence[Out], *, tapped: bool) -> Iterator[Send | Edit]:
     """The messages of ``outs`` in order: a toast becomes a plain message only when there is no tap to answer."""
     for out in outs:
         if not isinstance(out, Toast):
@@ -277,16 +335,25 @@ def _messages(outs: Sequence[Out], *, tapped: bool) -> Iterator[Send | Edit | Pl
             yield Send(Screen(out.text))
 
 
-async def _call(bot: Bot, chat_id: int, out: Send | Edit | _Speech, seconds: int | None = None) -> Message | bool:
+async def _call(
+    bot: Bot, chat_id: int, out: Send | Edit | _Speech | _Rich, seconds: int | None = None
+) -> Message | bool:
     """One message: a silent send goes without sound, and so does a recording, whose question follows at once; any other
     as Telegram's default has it. An edit is waited for ``seconds``, as long as any other call when None."""
     if isinstance(out, _Speech):
         return await bot.send_voice(
             chat_id,
             out.source,
-            caption=out.caption,
-            parse_mode="HTML",
             disable_notification=True,
+            request_timeout=VOICE_SECONDS,
+        )
+    if isinstance(out, _Rich):
+        media = InputRichMessageMedia(id=SOUND, media=InputMediaVoiceNote(media=out.source))
+        return await bot.edit_message_text(
+            chat_id=chat_id,
+            message_id=out.edit.message_id,
+            rich_message=InputRichMessage(html=with_sound(out.edit.screen.text), media=[media]),
+            reply_markup=_keyboard(out.edit.screen),
             request_timeout=VOICE_SECONDS,
         )
     keyboard = _keyboard(out.screen)

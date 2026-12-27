@@ -12,6 +12,7 @@ import pytest
 from aiogram import Bot
 from aiogram.exceptions import TelegramNetworkError
 from aiogram.methods import EditMessageText, SendMessage, SendVoice
+from aiogram.types import URLInputFile
 from psycopg.types.json import Jsonb
 
 import coach.content.recordings as recordings_of
@@ -28,6 +29,7 @@ from coach.flow.out import Button, Screen, Send, Voice, sends_from_json, sends_t
 from coach.render import texts_en, texts_ru
 from coach.render.callbacks import Ans, Prof, Tile
 from coach.render.exercise import build_screen, meaning
+from coach.render.rich import with_sound
 from coach.settings import Settings
 from coach.store import recordings, stock
 from coach.store.content import replace_content
@@ -38,6 +40,8 @@ from tests.shell.test_build import ALSO, BUILT, RIGHT, UID, exercise, order, pra
 PATH = "en/0123456789abcdef0123.ogg"
 CUE = "Как сказать"
 SAID = "Мой ноутбук очень старый"
+NOT_MODIFIED = {"ok": False, "error_code": 400, "description": "Bad Request: message is not modified: the same"}
+INVALID = {"ok": False, "error_code": 400, "description": "Bad Request: RICH_MESSAGE_AUDIO_INVALID"}
 FORBIDDEN = {"ok": False, "error_code": 400, "description": "Bad Request: VOICE_MESSAGES_FORBIDDEN"}
 
 
@@ -261,23 +265,101 @@ async def test_a_mistake_by_ear_costs_him_no_progress_and_he_is_told_so(harness)
 # ---- the recording after the answer
 
 
-async def answered(harness: Any, text: str) -> list[Any]:
-    """He builds ``text`` in his first question, one to read; what the bot sent for his answer."""
+async def answered(harness: Any, text: str, refused: dict[str, Any] | None = None) -> list[Any]:
+    """He builds ``text`` in his first question, one to read; what the bot sent for his answer, the first edit of it
+    ``refused`` when that is given."""
     await recorded(harness.pool, harness.content)
     await make_learner(harness.pool, harness.content, nb=practised(harness.content))
     await harness.say(UID, "/today")
     await tap_words(harness, text)
     before = len(harness.calls)
+    if refused is not None:
+        harness.fail("editMessageText", 400, refused)
     await harness.tap(UID, Ans(s=1, o=BUILT).pack(), message_id=harness.last(UID).message_id)
     return [c for c in harness.calls[before:] if isinstance(c, EditMessageText | SendMessage | SendVoice)]
 
 
+def played(calls: list[Any]) -> list[str]:
+    """The recordings inside the messages of ``calls``: the address of an uploaded one, or Telegram's copy."""
+    media = [m.media.media for c in calls if getattr(c, "rich_message", None) for m in c.rich_message.media]
+    return [m.url if isinstance(m, URLInputFile) else m for m in media]
+
+
+async def copies(pool: Any) -> list[str]:
+    async with pool.connection() as conn:
+        found = await (await conn.execute("select tg_file_id from coach.recording")).fetchall()
+    return [row["tg_file_id"] for row in found]
+
+
 @pytest.mark.parametrize("text", [RIGHT, "very old laptop"])
-async def test_the_correct_sentence_is_played_after_his_answer_right_or_wrong(harness, text):
-    card, voice = await answered(harness, text)
+async def test_the_correct_sentence_plays_inside_the_explanation_right_or_wrong(harness, text):
+    """The text comes at once, and a moment later again with the recording Telegram had no copy of."""
+    card, rich = await answered(harness, text)
     assert isinstance(card, EditMessageText) and texts_ru.EXPLAIN_HEARD_MISS not in card.text
-    assert isinstance(voice, SendVoice) and voice.voice == f"{AUDIO_URL}/{PATH}" and voice.disable_notification
-    assert (voice.caption, voice.parse_mode) == ("My laptop is very old.", "HTML")
+    assert (rich.message_id, rich.text, rich.reply_markup) == (card.message_id, None, card.reply_markup)
+    assert played([rich]) == [f"{AUDIO_URL}/{PATH}"]
+    correct, player = "My laptop is very old.</b></blockquote>", '<audio src="tg://audio?id=sound"></audio>'
+    assert f"{correct}{player}<p>" in rich.rich_message.html  # right under the correct sentence
+    assert await copies(harness.pool) == [f"copy {AUDIO_URL}/{PATH}"]
+
+
+async def test_a_recording_telegram_has_is_in_the_explanation_at_once(harness):
+    async with harness.pool.connection() as conn:
+        await conn.execute("insert into coach.recording (path, tg_file_id) values (%s, 'kept')", (PATH,))
+    (rich,) = await answered(harness, RIGHT)
+    assert played([rich]) == ["kept"]
+    before = len(harness.calls)
+    harness.fail("editMessageText", 400, NOT_MODIFIED)
+    await harness.tap(UID, Ans(s=1, o=BUILT).pack(), message_id=rich.message_id)  # the same tap once more
+    again = [c for c in harness.calls[before:] if isinstance(c, EditMessageText | SendMessage | SendVoice)]
+    assert played(again) == ["kept"] and len(again) == 1  # the player is not taken out of the message
+
+
+async def test_a_copy_telegram_no_longer_takes_is_uploaded_again(harness):
+    async with harness.pool.connection() as conn:
+        await conn.execute("insert into coach.recording (path, tg_file_id) values (%s, 'gone')", (PATH,))
+    calls = await answered(harness, RIGHT, refused=INVALID)
+    assert [c.text is None for c in calls] == [True, False, True] and played(calls) == ["gone", f"{AUDIO_URL}/{PATH}"]
+    assert await copies(harness.pool) == [f"copy {AUDIO_URL}/{PATH}"]
+
+
+@pytest.mark.parametrize("kept", [False, True])
+@pytest.mark.parametrize("fault", ["network", 400, 429, 500])
+async def test_a_recording_that_fails_never_costs_him_the_explanation(harness, monkeypatch, fault, kept):
+    real, waited = harness.session.make_request, []
+
+    async def make_request(bot: Any, method: Any, timeout: int | None = None) -> Any:
+        if isinstance(method, EditMessageText) and method.rich_message is not None:
+            waited.append(timeout)
+            if fault == "network":
+                raise TelegramNetworkError(method=method, message="Request timeout error")
+            body = {"ok": False, "error_code": fault, "description": "x", "parameters": {"retry_after": 1}}
+            harness.fail("editMessageText", fault, body)
+        return await real(bot, method, timeout)
+
+    monkeypatch.setattr(harness.session, "make_request", make_request)
+    if kept:
+        async with harness.pool.connection() as conn:
+            await conn.execute("insert into coach.recording (path, tg_file_id) values (%s, 'kept')", (PATH,))
+    calls = await answered(harness, RIGHT)
+    [card] = [c for c in calls if c.text is not None]
+    assert texts_ru.EXPLAIN_RIGHT in card.text and texts_ru.BUTTON_NEXT in harness.last(UID).labels
+    assert harness.last(UID).text == card.text and set(waited) == {VOICE_SECONDS}
+    assert await copies(harness.pool) == (["kept"] if kept else [])
+
+
+async def test_a_copy_that_is_not_stored_does_not_cost_him_the_explanation(harness, monkeypatch):
+    async def keep(*args: Any) -> None:
+        raise psycopg.OperationalError("the connection is lost")
+
+    monkeypatch.setattr(recordings, "keep", keep)
+    assert played(await answered(harness, RIGHT)) == [f"{AUDIO_URL}/{PATH}"]
+
+
+async def test_without_an_address_of_the_recordings_the_explanation_is_its_text(harness):
+    harness.deps.sender._audio_url = None
+    [card] = await answered(harness, RIGHT)
+    assert texts_ru.EXPLAIN_RIGHT in card.text
 
 
 async def test_a_question_he_heard_is_not_played_again(harness):
@@ -285,7 +367,7 @@ async def test_a_question_he_heard_is_not_played_again(harness):
     await tap_words(harness, RIGHT)
     before = len(harness.calls)
     await harness.tap(UID, Ans(s=1, o=BUILT).pack(), message_id=harness.last(UID).message_id)
-    assert not [c for c in harness.calls[before:] if isinstance(c, SendVoice)]
+    assert played(harness.calls[before:]) == [] and texts_ru.EXPLAIN_RIGHT in harness.last(UID).text
 
 
 async def test_nothing_is_played_on_a_day_he_cannot_listen(harness):
@@ -295,7 +377,7 @@ async def test_nothing_is_played_on_a_day_he_cannot_listen(harness):
     before = len(harness.calls)
     await harness.tap(UID, Ans(s=1, o=BUILT).pack(), message_id=harness.last(UID).message_id)
     assert texts_ru.EXPLAIN_RIGHT in harness.last(UID).text
-    assert not [c for c in harness.calls[before:] if isinstance(c, SendVoice)]
+    assert played(harness.calls[before:]) == []
 
 
 async def test_a_recording_that_cannot_be_played_after_the_answer_is_left_out(harness):
@@ -345,12 +427,9 @@ async def test_a_line_he_replies_to_is_heard_and_its_text_is_hidden(harness):
     assert f"<tg-spoiler>{LINE}</tg-spoiler>" in asked.text and texts_ru.LISTEN_FIRST in asked.text
     labels = [b.text for row in asked.reply_markup.inline_keyboard for b in row]
     assert labels[:3] == [o.text for o in ORDER] and labels[-1] == texts_ru.BUTTON_CANNOT_LISTEN
-    card, reply = await answer(harness, 1)
+    card, rich = await answer(harness, 1)
     assert texts_ru.EXPLAIN_RIGHT in card.text
-    assert isinstance(reply, SendVoice) and (reply.voice, reply.caption) == (
-        f"{AUDIO_URL}/{PATH}",
-        "No, it&#x27;s old.",
-    )
+    assert played([rich]) == [f"{AUDIO_URL}/{PATH}"] and "No, it&#x27;s old." in rich.rich_message.html
 
 
 async def test_a_wrong_reply_counts_though_he_heard_the_line(harness):
@@ -369,7 +448,7 @@ async def test_a_line_he_cannot_listen_to_is_shown_and_nothing_more_is_played_th
     assert LINE in shown.text and "<tg-spoiler>" not in shown.text and texts_ru.LISTEN_FIRST not in shown.text
     assert texts_ru.BUTTON_CANNOT_LISTEN not in shown.labels
     assert await heard(harness.pool) is False
-    assert not [c for c in await answer(harness, 1) if isinstance(c, SendVoice)]
+    assert played(await answer(harness, 1)) == []
 
 
 async def test_a_line_whose_recording_is_refused_is_shown(harness):
@@ -401,10 +480,20 @@ async def test_with_the_sound_off_nothing_is_played(harness):
         await conn.execute("alter table coach.learner alter column sound set default false")
     (asked,) = await dialogue(harness)
     assert LINE in asked.text and "<tg-spoiler>" not in asked.text and await heard(harness.pool) is None
-    assert not [c for c in await answer(harness, 1) if isinstance(c, SendVoice)]
+    assert played(await answer(harness, 1)) == []
 
 
 # ---- the parts
+
+
+def test_an_explanation_becomes_a_rich_message_with_the_player_under_the_correct_sentence():
+    text = "a\nb\n\n<b>Right</b>\n<blockquote>It&#x27;s old.\nread</blockquote>\nwhy\n\n<blockquote expandable>c\n\nd</blockquote>"
+    player = '<audio src="tg://audio?id=sound"></audio>'
+    assert with_sound(text) == (
+        f"<p>a<br>b</p><p><b>Right</b></p><blockquote>It&#x27;s old.<br>read</blockquote>{player}<p>why</p>"
+        "<blockquote expandable>c<br><br>d</blockquote>"
+    )
+    assert with_sound("a\n\nb") == f"<p>a</p><p>b</p>{player}"  # no quote: under all of it
 
 
 def test_recordings_are_found_by_the_words_of_the_exercise(tmp_path, monkeypatch):

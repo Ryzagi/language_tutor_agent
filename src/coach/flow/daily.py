@@ -32,7 +32,7 @@ from coach.engine.requests import KIND_FOR
 from coach.engine.rules import RULES
 from coach.engine.session import can_one_more, extras_later, extras_now, next_request, record_answer, skip_open
 from coach.flow import away, days, friends
-from coach.flow.out import BLUE, Button, Edit, Out, Play, Screen, Send, Toast, Voice
+from coach.flow.out import BLUE, Button, Edit, Out, Screen, Send, Toast, Voice
 from coach.render import cards, markup, texts
 from coach.render.callbacks import Misc, More
 from coach.render.exercise import build_screen, expired_screen, explanation_screen, question_screen, rule_card_screen
@@ -252,8 +252,8 @@ async def answer(
     tx: LearnerTx, now: datetime, serial: int, option: int, message_id: int, *, ask: bool = False
 ) -> list[Out]:
     """His tap on ``option`` (9 for "I don't know", 8 to hand in the sentence he built) of the question with this
-    serial, in the message ``message_id``: the explanation edited into that message, then the recording of the correct sentence,
-    when there is one that he has not heard in the question, then the messages the answer's effects bring and the day's end. A tap before he is done with onboarding, on no question of his, on no option of
+    serial, in the message ``message_id``: the explanation edited into that message, with the recording of the correct
+    sentence inside it when there is one that he has not heard in the question, then the messages the answer's effects bring and the day's end. A tap before he is done with onboarding, on no question of his, on no option of
     it, or on an older copy of it is an old button; a question answered before gets its explanation again and counts
     once; one neither open today nor kept from yesterday has expired; one of a language he has left since is not
     answered here. ``ask``: the explanation carries the button that asks the coach a question."""
@@ -277,7 +277,7 @@ async def answer(
         set_done = today.answered + today.skipped >= today.main_slots + today.side_slots
         carded = set_done and sent.request.planned  # the day card stands under it, or comes now
         card = _explanation(tx, sent, sent.option_index, sent.handed_in, serial, line, ask=ask, carded=carded)
-        outs: list[Out] = [Edit(message_id, card), Toast(t.TOAST_ALREADY_ANSWERED)]
+        outs: list[Out] = [Edit(message_id, card, await _sound(tx, sent)), Toast(t.TOAST_ALREADY_ANSWERED)]
         if tx.learner.day_card_day < nb.day and set_done:
             outs += await day_end(tx)
         return outs
@@ -351,9 +351,8 @@ async def answer(
     else:
         line = _counter_line(new, ex.theme_id, counter_before, counter_after, t)
     day_over = any(isinstance(effect, DayComplete) for effect in effects)
-    outs = [Edit(message_id, _explanation(tx, sent, chosen, built, serial, line, ask=ask, carded=day_over))]
-    if ex.audio is not None and not sent.by_ear and await stock.can_listen(tx, nb.day):
-        outs.append(Play(ex.audio, html.escape(ex.full_sentence)))
+    card = _explanation(tx, sent, chosen, built, serial, line, ask=ask, carded=day_over)
+    outs = [Edit(message_id, card, await _sound(tx, sent))]
     outs += await present_effects(tx, effects, cause=cause)
     after = _nb(tx)
     passed_by_test_out = any(isinstance(effect, ThemePassed) and effect.by_test_out for effect in effects)
@@ -401,6 +400,14 @@ async def present_effects(tx: LearnerTx, effects: Sequence[Effect], *, cause: st
         no = Button(t.ENGLISH_NO, Misc(k="en", v="0").pack())
         outs.append(Send(Screen(t.ENGLISH_OFFER, rows=((yes, no),))))
     return outs
+
+
+async def _sound(tx: LearnerTx, sent: SentExercise) -> str | None:
+    """The recording his explanation plays: the correct sentence, unless he heard it in the question or cannot listen
+    today. It stands inside the message: on its own under it, it looked like one that came late (founder,
+    2026-12-27)."""
+    audio = sent.exercise.audio
+    return audio if audio is not None and not sent.by_ear and await stock.can_listen(tx, _nb(tx).day) else None
 
 
 def _is_option(sent: SentExercise, option: int) -> bool:

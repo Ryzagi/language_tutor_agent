@@ -111,6 +111,7 @@ class Send:
 class Edit:
     message_id: int
     screen: Screen
+    sound: str | None = None  # a recording to play inside the message, by its path in the storage bucket
 
 
 @dataclass(frozen=True)
@@ -118,15 +119,7 @@ class Toast:
     text: str = ""  # the answerCallbackQuery text
 
 
-@dataclass(frozen=True)
-class Play:
-    """A recording on its own, with its sentence under it. One that cannot be sent is left out."""
-
-    path: str  # in the storage bucket
-    caption: str  # HTML
-
-
-Out = Send | Edit | Toast | Play
+Out = Send | Edit | Toast
 
 
 def sends_to_json(sends: Sequence[Send]) -> list[dict[str, Any]]:
