@@ -13,7 +13,7 @@ from coach.engine.levels import Level
 from coach.engine.schedule import zone_ok
 from coach.engine.session import begin_day, new_notebook
 from coach.flow import daily, onboarding
-from coach.render import texts_ru
+from coach.render import texts_en, texts_ru
 from coach.render.callbacks import Ans, Later, Misc, More, Next, Onb, Plc
 from coach.render.exercise import rule_card_screen
 from coach.store.content import get_exercise
@@ -563,16 +563,13 @@ async def test_a_value_its_step_does_not_list_is_an_old_button(harness, data):
 
 async def test_the_questions_screen_shows_the_pace_and_recommends_three_and_five(harness):
     calls = await at_step(harness, "questions")  # §7 step 6, §16: the pace per option, 3 or 5 recommended
-    assert keyboard(calls) == [
-        (
-            texts_ru.QUESTIONS_BUTTON_RECOMMENDED.format(n=n)
-            if n in ("3", "5")
-            else texts_ru.QUESTIONS_BUTTON.format(n=n),
-            onb("questions", n),
-        )
-        for n in ("1", "3", "5", "10")
-    ]
-    assert all(getattr(texts_ru, f"PACE_{n}") in harness.last(UID).text for n in (1, 3, 5, 10))
+    signs = {"1": "1️⃣", "3": "3️⃣", "5": "5️⃣", "10": "🔟"}
+    assert keyboard(calls) == [(sign, onb("questions", n)) for n, sign in signs.items()]
+    text = harness.last(UID).text
+    for n, sign in signs.items():  # the line of a number opens with the sign of its button
+        assert getattr(texts_ru, f"PACE_{n}") in text
+        assert all(getattr(t, f"PACE_{n}").startswith(sign) for t in (texts_ru, texts_en))
+    assert "Я советую 3 или 5." in text and "⭐" not in text  # a star reads as Telegram Stars
 
 
 CLOCKS = [  # the clocks the start offers, earliest first

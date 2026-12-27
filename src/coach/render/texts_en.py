@@ -202,16 +202,14 @@ ONB_RESULT_DECLARED = (
     "know from lower levels too and tell you if something needs work."
 )
 ONB_QUESTIONS = (
-    "🔢 <b>How many questions a day should I send you?</b>\n"
+    "📬 <b>How many questions a day should I send you?</b>\n"
     "I suggest 3 or 5. You can change this any time in your profile: it's in /menu."
 )
 PACE_TITLE = "The more questions, the sooner the next grammar topic:"
-PACE_1 = "• 1 a day: about every <b>3 to 5 weeks</b>"
-PACE_3 = "• 3 a day: about every <b>8 days</b>"
-PACE_5 = "• 5 a day: about every <b>4 to 5 days</b>"
-PACE_10 = "• 10 a day: about every <b>2 to 2.5 days</b>"
-QUESTIONS_BUTTON = "{n}"
-QUESTIONS_BUTTON_RECOMMENDED = "{n} ⭐"
+PACE_1 = "1️⃣ about every <b>3 to 5 weeks</b>"
+PACE_3 = "3️⃣ about every <b>8 days</b>"
+PACE_5 = "5️⃣ about every <b>4 to 5 days</b>"
+PACE_10 = "🔟 about every <b>2 to 3 days</b>"
 
 # Task 23
 
@@ -404,11 +402,11 @@ PROFILE_BUTTON_BACK = "Back to profile"
 PROFILE_INTERESTS = "🎯 <b>What should your sentences be about?</b>\n<i>Tap a topic to turn it on or off.</i>"
 PROFILE_TOAST_ONE_INTEREST = "Keep at least one topic."
 PROFILE_QUESTIONS = (
-    "🔢 <b>How many questions a day should I send you?</b>\n"
+    "📬 <b>How many questions a day should I send you?</b>\n"
     "The new number starts with your next question of the day: {when}."
 )
 PROFILE_QUESTIONS_TODAY = (
-    "🔢 <b>How many questions a day should I send you?</b>\n"
+    "📬 <b>How many questions a day should I send you?</b>\n"
     "Today's questions haven't started yet, so the new number starts right away."
 )
 PROFILE_QUESTIONS_SET = (

@@ -36,6 +36,7 @@ from coach.flow.onboarding import (
     _GAMES_BUTTON,
     _GRID,
     _GRID_PER_ROW,
+    _NUMBER_SIGNS,
     _PAGES,
     _QUESTIONS,
     _TIMES,
@@ -49,7 +50,6 @@ from coach.flow.onboarding import (
     _ordered,
     _paces,
     _pairs,
-    _questions_label,
     _texts,
     _topic_row,
     _zone_label,
@@ -190,7 +190,7 @@ def _questions(tx: LearnerTx, value: str, message_id: int | None) -> list[Out]:
             t.PROFILE_QUESTIONS_TODAY if setting_starts_today(_nb(tx)) else t.PROFILE_QUESTIONS.format(when=_when(tx))
         )
         text = "\n\n".join([head, "\n".join(_paces(t))])
-        row = tuple(_button(_questions_label(n, t), "q", n) for n in _QUESTIONS)
+        row = tuple(_button(_NUMBER_SIGNS[n], "q", n) for n in _QUESTIONS)
         return [_in_place(_sub_screen(text, [row], t), message_id)]
     if value not in _QUESTIONS:
         return _old(tx)

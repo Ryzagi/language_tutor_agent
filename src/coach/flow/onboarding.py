@@ -43,7 +43,7 @@ _FIRST_SCREEN: tuple[str, ...] = tuple(dict.fromkeys(_GAMES_BUTTON if name in GA
 _COURSE_STEPS = frozenset({"interests", "level", "declared", "placement"})  # after the language, before his notebook
 _LOWEST_DECLARED = Level.A1  # up to ``placement.highest``: the course's last level, never C2 (§7, §10)
 _QUESTIONS = ("1", "3", "5", "10")
-_RECOMMENDED = frozenset({"3", "5"})
+_NUMBER_SIGNS = {"1": "1️⃣", "3": "3️⃣", "5": "5️⃣", "10": "🔟"}  # on the buttons and before the paces
 ZONES: tuple[str, ...] = (  # the zones the profile offers, by UTC offset, in page order
     "America/Los_Angeles",
     "America/New_York",
@@ -461,7 +461,7 @@ async def _screen(tx: LearnerTx, now: datetime) -> Screen:
         return await _declared_screen(tx)
     if step == "questions":
         text = "\n\n".join([t.ONB_QUESTIONS, "\n".join(_paces(t))])
-        return Screen(text, (tuple(_button(_questions_label(n, t), "questions", n) for n in _QUESTIONS),))
+        return Screen(text, (tuple(_button(_NUMBER_SIGNS[n], "questions", n) for n in _QUESTIONS),))
     if step == "zone":
         return _zone_screen(now, t)
     if step == "time":
@@ -576,12 +576,6 @@ async def _declared_screen(tx: LearnerTx) -> Screen:
 def _picked(label: str, picked: bool, t: ModuleType) -> str:
     marked: str = t.ONB_PICKED.format(label=label)
     return marked if picked else label
-
-
-def _questions_label(n: str, t: ModuleType) -> str:
-    template = t.QUESTIONS_BUTTON_RECOMMENDED if n in _RECOMMENDED else t.QUESTIONS_BUTTON
-    label: str = template.format(n=n)
-    return label
 
 
 def _button(text: str, key: str, value: str) -> Button:
