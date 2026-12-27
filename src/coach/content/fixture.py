@@ -82,7 +82,7 @@ _ROWS = (
         "Plurals: -s & -es",
         RuleCard(
             "Если предметов больше одного, к слову обычно добавляется -s или -es.",
-            "слово + -s / -es",
+            "слово + -s/-es",
             ("two *cats*", "three *boxes*", "many *books*"),
             "После числа или many окончание всё равно нужно — «two book» так не говорят.",
         ),
@@ -99,7 +99,7 @@ _ROWS = (
         RuleCard(
             "Present Simple — для привычек и того, что верно всегда. После he, she и it к глаголу добавляется -s или"
             " -es.",
-            "he/she/it + глагол + -s (-es: goes, watches; have → has)",
+            "I/you/we/they — work · he/she/it — works · go → goes · watch → watches · have → has",
             ("She *works* here.", "He *likes* tea.", "It *rains* a lot."),
             "«He work» — окончание легко потерять, ведь в других лицах его нет.",
         ),
@@ -115,7 +115,7 @@ _ROWS = (
         "Questions & negatives with do/does",
         RuleCard(
             "В вопросах и отрицаниях Present Simple нужен помощник do или does. После does глагол идёт без -s.",
-            "do / does (+ not) + глагол без -s",
+            "Do you work…? · Does she work…? · I don't work · she doesn't work",
             ("*Do* you like coffee?", "*Does* she work here?", "I *don't* know."),
             "В русском вопросе и отрицании нет помощника, поэтому тянет сказать «Where you live?» или «He not like"
             " coffee».",
@@ -135,7 +135,10 @@ _ROWS = (
             " или ясен из ситуации.",
             None,
             ("I saw a dog. *The* dog was huge.", "Close *the* door, please."),
-            "Оставить a там, где предмет уже знаком.",
+            (
+                "Когда предмет уже знаком, по привычке повторяют a: «I saw a dog. A dog was huge». Нужно The dog "
+                "was huge."
+            ),
         ),
     ),
     _Row(
@@ -166,7 +169,7 @@ _ROWS = (
         RuleCard(
             "Past Simple — для законченных действий в прошлом. Правильные глаголы получают -ed, неправильные надо"
             " знать.",
-            "глагол + -ed · или неправильная форма",
+            "правильные: work → worked · неправильные: go → went",
             ("*worked*, *played*", "go → *went*, see → *saw*, buy → *bought*"),
             "«I goed» или «Yesterday I go» — форма прошедшего времени обязательна.",
         ),
@@ -181,9 +184,11 @@ _ROWS = (
         "Вопросы о прошлом: did & базовая форма",
         "Past questions: did & the base form",
         RuleCard(
-            "В вопросах и отрицаниях о прошлом с обычным глаголом нужен did, а сам глагол остаётся в базовой форме. С"
-            " was и were did не ставят.",
-            "did (+ not) + базовая форма",
+            (
+                "В вопросах и отрицаниях о прошлом с обычным глаголом нужен did, а сам глагол остаётся в базовой "
+                "форме, как в словаре: go, see. С was и were did не ставят."
+            ),
+            "Did you go…? · Where did you go? · I didn't go",
             ("*Did* you *see* it?", "I *didn't go*.", "Where *did* she *work*?"),
             "Двойное прошедшее — «Did you saw?» или «I didn't went».",
         ),
@@ -199,9 +204,9 @@ _ROWS = (
         "Comparatives: bigger & more interesting",
         RuleCard(
             "Короткие прилагательные сравнивают через -er, длинные — через more. У good и bad свои формы.",
-            "короткое + -er · more + длинное",
+            "короткие: cheap → cheaper · длинные: more expensive · good → better · bad → worse",
             ("*bigger*, *faster*, *cheaper*", "*more interesting*, *more expensive*", "good → *better*, bad → *worse*"),
-            "Смешать оба способа — «more bigger».",
+            "Смешивают оба способа: «more bigger». Нужно просто bigger.",
         ),
     ),
     _Row(
@@ -214,7 +219,10 @@ _ROWS = (
         "In, on & at со временем",
         "In, on & at for time",
         RuleCard(
-            "At — для точного времени, on — для дней и дат, in — для месяцев, лет и частей дня.",
+            (
+                "At — для точного времени, on — для дней и дат, in — для месяцев, лет и частей дня. Но «ночью» — "
+                "at night."
+            ),
             "at + время · on + день · in + месяц, год",
             ("*at* 5 o'clock, *at* night", "*on* Monday, *on* May 5th", "*in* July, *in* 2020, *in* the morning"),
             "Русское «в» тянет к in — «in Monday» так не говорят.",
@@ -232,7 +240,7 @@ _ROWS = (
         RuleCard(
             "Present Perfect связывает прошлое с настоящим: опыт за жизнь, результат, который виден сейчас, и то, что"
             " длится до сих пор (since, for).",
-            "have / has + третья форма",
+            "have/has + третья форма",
             ("I *have been* to London.", "She *has lost* her keys.", "I *haven't seen* him since Monday."),
             "В русском одно прошедшее время, поэтому с since тянет к Past Simple: «I didn't see him since Monday».",
         ),
@@ -314,8 +322,10 @@ _ROWS = (
         "Глагол + doing & to do",
         "Verb patterns: doing & to do",
         RuleCard(
-            "После одних глаголов идёт -ing, после других — to + глагол. Enjoy, finish, mind → doing. Want, decide,"
-            " hope → to do.",
+            (
+                "После enjoy, finish, mind глагол стоит с -ing: enjoy reading. После want, decide, hope — to + "
+                "глагол: want to read."
+            ),
             "enjoy + doing · want + to do",
             ("I *enjoy reading*.", "I *want to read*."),
             "Русский инфинитив тянет к to — «I enjoy to read» так не говорят.",
@@ -348,7 +358,7 @@ _ROWS = (
         "Third conditional: had known & would have",
         RuleCard(
             "Третье условное — о прошлом, которое уже не изменить.",
-            "if + had + третья форма, would have + третья форма",
+            "условие: if + had + третья форма · итог: would have + третья форма",
             ("If I *had known*, I *would have come*.", "If she *had asked*, I *would have helped*."),
             "Поставить would в часть с if — «If I would have known».",
         ),
@@ -364,9 +374,12 @@ _ROWS = (
         "Reported speech: said & backshift",
         RuleCard(
             "Когда пересказываешь чужие слова после said или told, время обычно сдвигается на шаг назад.",
-            "am / is → was · will → would",
+            "am/is → was · will → would",
             ("«I am tired» → He said he *was* tired.", "«I will help» → She said she *would* help."),
-            "В русском время не сдвигается, и в английском этот шаг легко забыть.",
+            (
+                "В русском время не сдвигается («сказала, что поможет»), поэтому шаг забывают: «She said she "
+                "will help, but she didn't». Нужно She said she would help."
+            ),
         ),
     ),
     _Row(
@@ -414,7 +427,7 @@ _ROWS = (
         RuleCard(
             "Если never, rarely, not only или little в начале фразы относятся ко всему действию, дальше порядок слов"
             " как в вопросе.",
-            "never / not only + вспомогательный глагол + подлежащее",
+            "Never + have I + третья форма · Not only + did he + глагол",
             ("Never *have I* seen such a mess.", "Not only *did he* lie, he also left."),
             "Оставить обычный порядок — «Never I have seen».",
         ),
@@ -429,8 +442,11 @@ _ROWS = (
         "Смешанные условные: прошлое & настоящее",
         "Mixed conditionals: past & present",
         RuleCard(
-            "Смешанное условное связывает прошлое условие с настоящим результатом или настоящее условие с прошлым"
-            " результатом.",
+            (
+                "Смешанное условное соединяет разное время. Условие в прошлом, результат сейчас: had + третья "
+                "форма, потом would + глагол. Условие сейчас, результат в прошлом: Past Simple, потом would have "
+                "+ третья форма."
+            ),
             None,
             ("If I *had studied* medicine, I *would be* a doctor now.", "If I *were* braver, I *would have said* it."),
             "Поставить would have, хотя результат сейчас: «If I had studied medicine, I would have been a doctor now».",
@@ -447,7 +463,7 @@ _ROWS = (
         "Cleft sentences: what & it",
         RuleCard(
             "Чтобы выделить главное, начни с what или it.",
-            "What … is … · It was … who …",
+            "What I need is + главное · It was + главное + who called",
             ("*What* I need *is* time.", "*It was* Anna *who* called."),
             "Потерять is — «What I need time».",
         ),
@@ -464,7 +480,7 @@ _ROWS = (
         RuleCard(
             "Когда suggest, insist, recommend или demand + that выражают совет или требование, глагол стоит в базовой"
             " форме для всех лиц. Верно и should + глагол, а в британском английском — и обычное время.",
-            "suggest / insist that + подлежащее + базовая форма",
+            "suggest/insist that he + be/leave",
             ("I suggest he *be* on time.", "They insisted that she *leave*."),
             "Русское «чтобы» тянет к прошедшему времени — «I suggest he was on time».",
         ),

@@ -12,8 +12,8 @@
    "title_en": "Ya había empezado: what had happened earlier",
    "risk": "medium",
    "rule_card": {
-    "summary": "Había + форма на -ado, -ido — для того, что случилось до другого момента в прошлом. По лицам меняется только había. Если результат важен сейчас — he, ha, han.",
-    "pattern": "había, habías, había, habíamos, habíais, habían + llamado, comido, visto",
+    "summary": "Что было до другого события в прошлом: había + форма на -ado, -ido. Важен результат сейчас — he, ha, han.",
+    "pattern": "yo/él/ella — había visto · tú — habías visto · nosotros — habíamos visto · vosotros — habíais visto · ellos/ellas — habían visto",
     "examples": [
      "Cuando llegué, la película ya *había empezado*. — Когда я пришёл, фильм уже начался.",
      "Nunca *había visto* el mar antes de aquel viaje. — До той поездки я никогда не видел моря.",
@@ -294,7 +294,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "Время меняет перевод. Sabía — знал, умел, supe — узнал. Podía — мог, pude — смог, получилось. Имперфект — как было, претерит — что произошло.",
-    "pattern": "supe, supiste, supo, supimos, supisteis, supieron",
+    "pattern": "знал: sabía · узнал: supe · мог: podía · смог: pude",
     "examples": [
      "Yo todavía no lo *sabía*. — Я этого ещё не знал.",
      "Lo *supe* ayer, cuando me llamó Ana. — Я узнал это вчера, когда мне позвонила Ана.",
@@ -747,7 +747,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "Estar a punto de — действие вот-вот случится. Acabar de — только что случилось. Ponerse a — вдруг начать. После всех трёх глагол стоит в начальной форме.",
-    "pattern": "está a punto de salir → acaba de salir · se puso a llorar",
+    "pattern": "está a punto de salir · acaba de salir · se puso a llorar",
     "examples": [
      "El tren *está a punto de* salir. — Поезд вот-вот отправится.",
      "*Acabo de* comer. — Я только что поел.",
@@ -1049,7 +1049,7 @@
      "Hoy *me siento* muy cansada. — Сегодня я чувствую себя очень уставшей.",
      "Mañana *he quedado* con Ana. — Завтра я встречаюсь с Аной."
     ],
-    "trap": "«Похожа на маму» — в русском нет -ся, и говорят Ana parece a su madre. Нужны и se, и a: se parece a su madre."
+    "trap": "«Похожа на маму» — в русском нет -ся, отсюда ошибка: Ana parece a su madre. Нужны и se, и a: se parece a su madre."
    },
    "notes": {
     "tests": "Choosing between ir and irse, sentir and sentirse, parecer and parecerse a, quedar and quedarse by the meaning the sentence settles.",
@@ -1484,13 +1484,13 @@
    "risk": "high",
    "rule_card": {
     "summary": "Одно прилагательное, два смысла: ser говорит, какой человек вообще, estar — что с ним сейчас. Es listo — умный, está listo — готов. Es rico — богатый, está rico — вкусно. Es aburrido — скучный, está aburrido — ему скучно. «Уверен, что…» — это estar: estoy seguro de que…",
-    "pattern": "es listo: умный · está listo: готов",
+    "pattern": "умный: es listo · готов: está listo",
     "examples": [
      "Un momento, todavía no *estoy listo*. — Минутку, я ещё не готов.",
      "Mi hermano *es* muy *listo*. — Мой брат очень умный.",
      "*Estoy seguro* de que Ana vive aquí. — Я уверен, что Ана живёт здесь."
     ],
-    "trap": "«Я уверен» и «я готов» обходятся без глагола, и рука тянется к soy. Но soy listo значит «я умный»."
+    "trap": "«Я уверен» и «я готов» без глагола, и рука тянется к soy. Но soy listo — «я умный», а «я готов» — estoy listo."
    },
    "notes": {
     "tests": "Choosing ser or estar by the meaning of the adjective: listo (clever or ready), aburrido (boring or bored), rico (wealthy), seguro (sure).",
@@ -1934,7 +1934,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "Что-то забылось, сломалось, упало нечаянно: se + с кем это случилось (me, te, le, nos, les) + глагол. Глагол зависит от вещи: se me ha roto el vaso, se me han roto los platos. Так же приходит идея: se me ha ocurrido. А с gustar se не нужно: me gusta.",
-    "pattern": "se + me, te, le, nos, les + ha roto / han roto",
+    "pattern": "se me ha roto el vaso · se le han roto los platos",
     "examples": [
      "*Se me han olvidado* las llaves en casa. — Я забыл ключи дома.",
      "A Luis *se le rompió* el móvil ayer. — У Луиса вчера сломался телефон.",
@@ -2233,7 +2233,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "Para называет ещё и срок (к понедельнику), мнение (по-моему) и сравнение с ожиданием (для ребёнка). А до какого дня что-то длится, говорит hasta: dura hasta el lunes. А кому что нравится — это a mí: y a mí también.",
-    "pattern": "para el lunes · para mí, es · para un niño",
+    "pattern": "para el lunes · para mí, es caro · para un niño",
     "examples": [
      "Tienes que entregar el informe *para el lunes*. — Ты должен сдать отчёт к понедельнику.",
      "*Para mí*, esta película es la mejor del año. — По-моему, это лучший фильм года.",
@@ -2534,7 +2534,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "Маленькое слово между двумя глаголами зависит от первого. Помогать, учить, приглашать — a. Стараться (tratar) — de. Долго не делать (tardar) — en. После decidir, conseguir нет ничего. Второй глагол — в начальной форме.",
-    "pattern": "ayudar a · tratar de · tardar en · decidir + cocinar",
+    "pattern": "ayudar a + cocinar · tratar de + dormir · tardar en + llegar · decidir + esperar",
     "examples": [
      "Mis hijos me ayudan *a cocinar*. — Мои дети помогают мне готовить.",
      "Trato *de dormir* ocho horas. — Я стараюсь спать восемь часов.",
@@ -3134,7 +3134,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "«Всё лучше», «всё больше» — cada vez и сравнение: cada vez mejor, cada vez más. «Чем больше…, тем…» — cuanto más…, más… Перед существительным cuanto меняется, как cuántos: cuantas más cosas.",
-    "pattern": "cada vez + más / menos / mejor / peor · cuanto más…, más / mejor…",
+    "pattern": "cada vez + más/menos/mejor/peor · cuanto más…, más/mejor…",
     "examples": [
      "Hablas español *cada vez mejor*. — Ты говоришь по-испански всё лучше.",
      "*Cuanto más* leo, *más* palabras aprendo. — Чем больше я читаю, тем больше слов запоминаю.",
@@ -3273,7 +3273,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "«Даже» — incluso или hasta: vinieron todos, incluso mi abuela. «Даже не» — ni siquiera, и второго no перед глаголом нет. «Ни… ни…» после глагола требует no впереди: no tengo ni coche ni moto.",
-    "pattern": "incluso / hasta + кто-то, что-то · ni siquiera + глагол · no … ni … ni …",
+    "pattern": "incluso/hasta + mi abuela · ni siquiera + глагол · no … ni … ni …",
     "examples": [
      "Pasó a mi lado y *ni siquiera* me saludó. — Он прошёл мимо и даже не поздоровался.",
      "Vinieron todos, *incluso* mi abuela. — Пришли все, даже бабушка.",
@@ -3545,7 +3545,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "Sin embargo: вышло не так, как ждали. Por lo tanto: второе следует из первого. En cambio: сравниваем двоих или две вещи. Каждое отделяют запятыми.",
-    "pattern": "sin embargo = однако · por lo tanto = поэтому · en cambio = а вот",
+    "pattern": "однако: sin embargo · поэтому: por lo tanto · а вот: en cambio",
     "examples": [
      "Estudió mucho. *Sin embargo*, suspendió. — Он много занимался. Однако экзамен не сдал.",
      "No tengo carné. *Por lo tanto*, no puedo conducir. — У меня нет прав. Поэтому водить мне нельзя.",
@@ -3816,8 +3816,8 @@
    "title_en": "Yo que tú hablaría con ella: I would",
    "risk": "medium",
    "rule_card": {
-    "summary": "«Я бы…» в совете или мечте — форма на -ía: hablaría, harías. Решённый план или обещание — будущее: hablaré. Короткая основа та же, что в будущем: haré и haría.",
-    "pattern": "hablar + ía, ías, ía, íamos, íais, ían · har-, tendr-, podr-, dir-",
+    "summary": "«Я бы…» в совете или мечте — форма на -ía. Решённый план или обещание — будущее: hablaré. Короткая основа та же, что в будущем: haré и haría.",
+    "pattern": "yo/él/ella — hablaría · tú — hablarías · nosotros — hablaríamos · vosotros — hablaríais · ellos/ellas — hablarían",
     "examples": [
      "Yo que tú *hablaría* con ella hoy mismo. — На твоём месте я поговорил бы с ней сегодня же.",
      "¿Qué *harías* tú con un millón de euros? — Что бы ты сделал с миллионом евро?",
@@ -4348,8 +4348,8 @@
    "title_en": "Quiere que trabajes: the first subjunctive",
    "risk": "high",
    "rule_card": {
-    "summary": "После quiere que нужна особая форма глагола, сослагательная. Гласная меняется: глаголы на -ar берут -e (trabajas → trabajes), на -er и -ir берут -a (comes → comas). После sé que, creo que остаётся обычная форма.",
-    "pattern": "trabaje, trabajes, trabajemos, trabajéis, trabajen · coma, comas, comamos…",
+    "summary": "После quiere que нужна особая форма, сослагательная (субхунтив). Гласная меняется: глаголы на -ar берут -e, на -er и -ir — -a. После sé que, creo que форма обычная.",
+    "pattern": "yo/él/ella — hable, coma · tú — hables, comas · nosotros — hablemos, comamos · vosotros — habléis, comáis · ellos/ellas — hablen, coman",
     "examples": [
      "El médico quiere que *trabajes* menos. — Врач хочет, чтобы ты меньше работал.",
      "Mi madre quiere que yo *coma* más fruta. — Мама хочет, чтобы я ел больше фруктов.",
@@ -4483,7 +4483,7 @@
      "Quiero que me *digas* la verdad. — Хочу, чтобы ты сказал мне правду.",
      "Mi jefe quiere que yo *vaya* a Lima. — Начальник хочет, чтобы я поехал в Лиму."
     ],
-    "trap": "Рука тянется к обычной форме: quiero que vienes. А после ya sé que как раз нужна она: ya sé que vienes."
+    "trap": "Рука тянется к обычной форме: quiero que vienes. Нужно: quiero que vengas. А после ya sé que форма обычная: ya sé que vienes."
    },
    "notes": {
     "tests": "Building and choosing the irregular present subjunctive (digas, tengas, vayas, seas, sepas) after querer que, against the plain present, which stays after saber que.",
@@ -4743,7 +4743,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "Dice que + обычная форма: сообщает, «говорит, что». Dice que + особая форма: велит, «говорит, чтобы». После pide que и recomienda que всегда особая форма.",
-    "pattern": "dice que vuelve (новость) · dice que vuelva (просьба, приказ)",
+    "pattern": "новость: dice que vuelve · просьба, приказ: dice que vuelva",
     "examples": [
      "Mi madre me dice que *vuelva* pronto. — Мама говорит, чтобы я вернулся пораньше.",
      "La pantalla dice que el tren *llega* a las dos. — На табло написано, что поезд приходит в два.",
@@ -4874,7 +4874,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "Своё пожелание строим так: que + особая форма для того, кому желаем: que tengas suerte, а нескольким que lo paséis bien. В que te vaya bien глагол не меняется, меняется te. После veo que, sé que пожелания нет, и форма обычная: veo que tienes suerte.",
-    "pattern": "¡Que + tengas / tengáis / tenga…!",
+    "pattern": "¡Que tengas/tengáis/tenga suerte!",
     "examples": [
      "¡*Que tengas* mucha suerte mañana! — Удачи тебе завтра!",
      "Chicos, ¡*que lo paséis* bien en la playa! — Ребята, хорошо вам отдохнуть на море!",
@@ -5569,7 +5569,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "«Если» и «когда» о будущем. После si («если») глагол в обычном настоящем: si tengo tiempo. После cuando («когда») нужна особая форма: cuando tenga tiempo. В другой половине будущее или просьба: te llamaré, llámame.",
-    "pattern": "si + tengo · cuando + tenga · … te llamaré",
+    "pattern": "si tengo tiempo · cuando tenga tiempo",
     "examples": [
      "Si *tengo* tiempo mañana, te *llamaré*. — Если завтра будет время, я тебе позвоню.",
      "Cuando *tenga* tiempo mañana, te *llamaré*. — Когда завтра будет время, я тебе позвоню.",

@@ -77,7 +77,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "О человеке говорят he (он) или she (она), а о вещи всегда it, даже если по-русски она «он» или «она». И it не пропускают.",
-    "pattern": "человек → he/she · вещь → it · несколько → they",
+    "pattern": "человек: he/she · вещь: it · несколько: they",
     "examples": [
      "My bag is new. *It* is red.",
      "Where is my phone? *It* is here.",
@@ -247,8 +247,8 @@
    "title_en": "This, that, these and those",
    "risk": "high",
    "rule_card": {
-    "summary": "This и that говорят об одном предмете, с is; these и those о нескольких, с are. This и these про то, что рядом, that и those про то, что дальше.",
-    "pattern": "this / that + is · these / those + are",
+    "summary": "This и that — об одном предмете, после них is. These и those — о нескольких, после них are. This и these — то, что рядом, that и those — то, что дальше.",
+    "pattern": "this/that + is · these/those + are",
     "examples": [
      "*This is* my bag.",
      "*These are* my friends.",
@@ -469,14 +469,14 @@
    "risk": "high",
    "rule_card": {
     "summary": "Вопросительное слово ставят первым, за ним is или are, и только потом того, о ком спрашивают. «Как тебя зовут?» по-английски: What is your name?",
-    "pattern": "where / what / who / how + is / are + подлежащее",
+    "pattern": "Where is…? · What is…? · Who is…? · How are…?",
     "examples": [
      "*Where is* he?",
      "*What is* your name?",
      "*How are* you?",
      "*Who is* that man?"
     ],
-    "trap": "«Где он?» тянет сказать «Where he?» или «Where he is?». Нужно Where is he? А имя и слово спрашивают с what: What is your name?, What is this in English?, а не «How is…?»."
+    "trap": "«Где он?» тянет сказать «Where he?» или «Where he is?». Нужно Where is he? А об имени и о слове спрашивают через what, а не how: What is your name? What is this in English?"
    },
    "notes": {
     "tests": "Putting the question word first, then is or are to match the subject, then the subject, and asking for a name or a word with what, not how.",
@@ -654,7 +654,7 @@
      "Anna is with *her* brother.",
      "*Their* house is big."
     ],
-    "trap": "Русское «свою» не говорит, чья сестра, и выбирают по предмету: «Tom is with her sister». А «его» путают с him: «him sister»."
+    "trap": "«Том со своей сестрой» тянет сказать «Tom is with her sister», ведь сестра — «она». Но выбирают по Тому: his sister. И «его сестра» — his sister, а не «him sister»."
    },
    "notes": {
     "tests": "Choosing my, your, his, her, our or their by the owner, before a noun.",
@@ -794,7 +794,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "Возраст и состояния (холодно, жарко, голоден, устал) говорят через am, is, are: I am 20, I am cold.",
-    "pattern": "I am + возраст · I am + cold, hungry, tired",
+    "pattern": "I am + возраст · I am + cold/hungry/tired",
     "examples": [
      "I *am* 20.",
      "She *is* ten years old.",
@@ -866,7 +866,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "О погоде, времени и расстоянии говорят через it is: It's cold. It's late. В русском тут нет подлежащего, а в английском без it нельзя.",
-    "pattern": "It is + cold / late / five o'clock / far",
+    "pattern": "погода: It's cold · время: It's five o'clock · расстояние: It's far",
     "examples": [
      "*It's* cold today.",
      "*It's* five o'clock.",
@@ -1006,14 +1006,14 @@
    "risk": "medium",
    "rule_card": {
     "summary": "In значит «внутри», on «на поверхности», under «под», next to «рядом», near «недалеко». Русское «на» не всегда on: на фото по-английски in the photo.",
-    "pattern": "in · on · under · next to · near",
+    "pattern": "внутри: in · на поверхности: on · под: under · рядом: next to · недалеко: near",
     "examples": [
      "The cat is *in* the box.",
      "My phone is *on* the table.",
      "Who is *in* the photo?",
      "The bank is *near* my house."
     ],
-    "trap": "«На фото», «на кухне», «на небе» тянут к on, а нужно in: in the photo, in the kitchen, in the sky. А «в интернете» по-английски on the internet. И «недалеко от» не даёт from: near my house."
+    "trap": "«На фото», «на кухне», «на небе» тянут к on, а нужно in: in the photo, in the kitchen, in the sky. А «в интернете» по-английски on the internet. И «недалеко от дома» — просто near my house, без from."
    },
    "notes": {
     "tests": "Choosing in, on, under, next to or near for where a thing is: above all in, not on or at, for what is in a photo, a picture, the kitchen or the sky, on, not in, for what is on the internet, and near with no from.",
@@ -1104,7 +1104,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "Просьба или команда начинается с глагола: Sit down! Запрет начинается с don't: Don't run! Перед прилагательным нужен be: Don't be late!",
-    "pattern": "глагол… · don't + глагол… · don't be + прилагательное",
+    "pattern": "просьба: Sit down! · запрет: Don't run! · запрет: Don't be late!",
     "examples": [
      "*Sit down*, please.",
      "*Don't run*!",
@@ -1190,7 +1190,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "Can значит «могу» и «умею». После can сразу идёт глагол, без to, и can для всех одинаково. Вопрос: Can you…?, отрицание: can't.",
-    "pattern": "can / can't + глагол · Can you + глагол?",
+    "pattern": "can/can't + глагол · Can you + глагол?",
     "examples": [
      "I *can swim*.",
      "She *can't drive*.",

@@ -14,7 +14,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "Глаголы на -ar (trabajar, hablar, estudiar) меняют окончание: по нему видно, кто это делает. Поэтому yo и tú часто не говорят.",
-    "pattern": "yo -o · tú -as · él / ella -a · nosotros -amos · vosotros -áis · ellos -an",
+    "pattern": "yo — trabajo · tú — trabajas · él/ella — trabaja · nosotros — trabajamos · vosotros — trabajáis · ellos/ellas — trabajan",
     "examples": [
      "*Trabajo* en un banco. — Я работаю в банке.",
      "Mi hermana *estudia* español. — Моя сестра учит испанский.",
@@ -113,7 +113,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "Глаголы на -er и -ir меняются почти одинаково. Расходятся они только в формах для «мы» и «вы»: comemos, но vivimos; coméis, но vivís.",
-    "pattern": "yo -o · tú -es · él -e · nosotros -emos / -imos · vosotros -éis / -ís · ellos -en",
+    "pattern": "yo — como, vivo · tú — comes, vives · él/ella — come, vive · nosotros — comemos, vivimos · vosotros — coméis, vivís · ellos/ellas — comen, viven",
     "examples": [
      "*Vivo* en Madrid. — Я живу в Мадриде.",
      "Mis padres *leen* mucho. — Мои родители много читают.",
@@ -499,7 +499,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "Цвет, национальность, форма и тип стоят после предмета, а не перед ним: сначала «что», потом «какое».",
-    "pattern": "un + предмет + какой: un coche rojo",
+    "pattern": "предмет + какой: un coche rojo",
     "examples": [
      "Tengo un *coche rojo*. — У меня красная машина.",
      "Trabajo en una *empresa española*. — Я работаю в испанской компании.",
@@ -610,7 +610,7 @@
      "Marta es una *buena* profesora. — Марта хорошая учительница.",
      "Ana canta muy *bien*. — Ана очень хорошо поёт."
     ],
-    "trap": "«Хороший» по-русски не сокращается, поэтому говорят «un bueno amigo». Перед amigo нужно короткое buen."
+    "trap": "«Хороший» по-русски не сокращается, отсюда ошибка: un bueno amigo. Перед amigo нужно короткое buen: un buen amigo."
    },
    "notes": {
     "tests": "Choosing bien for how something is done, and for what a person or thing is like bueno or buena, with the short buen only before a masculine singular noun.",
@@ -869,7 +869,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "Чтобы сказать «чей» или «чего», поставь сначала предмет, потом de, потом хозяина. De + el сливаются в del.",
-    "pattern": "предмет + de + хозяин · de + el = del",
+    "pattern": "предмет + de + хозяин · de + el → del",
     "examples": [
      "El coche *de Ana* es rojo. — Машина Аны красная.",
      "La puerta *del hotel* es grande. — Дверь отеля большая.",
@@ -1012,7 +1012,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "Куда идёшь или едешь: ir + a. Где ты: en. A + el сливаются в al. Запомни пару: voy a casa, estoy en casa.",
-    "pattern": "yo — voy · tú — vas · él/ella — va · nosotros — vamos · vosotros — vais · ellos/ellas — van · a + el = al",
+    "pattern": "yo — voy · tú — vas · él/ella — va · nosotros — vamos · vosotros — vais · ellos/ellas — van · a + el → al",
     "examples": [
      "*Voy a* Madrid. — Я еду в Мадрид.",
      "*Vamos al* cine. — Мы идём в кино.",
@@ -1292,7 +1292,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "Hay вводит новое: что вообще есть в этом месте. Está и están говорят, где находится то, что мы уже знаем: el, mi или имя.",
-    "pattern": "hay + un, dos, leche · el, mi, Ana + está",
+    "pattern": "что есть: hay un banco, hay leche · где это: el pan está en la mesa",
     "examples": [
      "En mi calle *hay* un banco. — На моей улице есть банк.",
      "El banco *está* en la calle Mayor. — Банк находится на улице Майор.",
@@ -1416,7 +1416,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "Чтобы сказать, где что-то находится, после «рядом», «далеко», «под» ставь de: cerca de, lejos de, debajo de. De + el и здесь сливаются в del.",
-    "pattern": "cerca, lejos, al lado, delante (перед), detrás (за), debajo (под), encima (на) + de",
+    "pattern": "рядом: cerca de, al lado de · далеко: lejos de · перед: delante de · за: detrás de · под: debajo de · на: encima de",
     "examples": [
      "El hotel está *cerca de* la estación. — Отель рядом с вокзалом.",
      "El gato está *debajo del* sofá. — Кот под диваном.",
@@ -1705,7 +1705,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "Профессия женщины обычно кончается на -a: profesora, cocinera. А слова на -ista и cantante одинаковы для мужчин и женщин: кто это, показывает артикль.",
-    "pattern": "-or / -ora · -ero / -era · el, la + -ista · el, la cantante",
+    "pattern": "el profesor → la profesora · el cocinero → la cocinera · el dentista → la dentista · el cantante → la cantante",
     "examples": [
      "Mi madre es *profesora*. — Моя мама учительница.",
      "Mi hermana es *programadora*. — Моя сестра программист.",
@@ -1858,7 +1858,7 @@
      "La casa es *muy* grande. — Дом очень большой.",
      "Tengo *muchas* amigas en Madrid. — У меня много подруг в Мадриде."
     ],
-    "trap": "«Много» не меняется, поэтому говорят Tengo mucho amigas. Но слово подстраивается под amigas: muchas amigas."
+    "trap": "«Много» не меняется, отсюда ошибка: Tengo mucho amigas. Но слово подстраивается под amigas: muchas amigas."
    },
    "notes": {
     "tests": "Choosing muy before an adjective or adverb, unchanged mucho after a verb, and mucho, mucha, muchos or muchas before a noun to match it.",
@@ -1990,7 +1990,7 @@
      "Hay *mucha gente* en el metro. — В метро много людей.",
      "*Todo el mundo habla* inglés. — Все говорят по-английски."
     ],
-    "trap": "«Люди» — множественное число, поэтому говорят La gente son. Правильно: La gente es."
+    "trap": "«Люди» — множественное число, отсюда ошибка: La gente son. Правильно: La gente es."
    },
    "notes": {
     "tests": "Using a singular verb with la gente and todo el mundo, and a feminine singular adjective or mucha with gente.",
@@ -2131,7 +2131,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "У некоторых глаголов особая только форма «я»: hago, pongo, salgo, traigo, conozco, veo, doy, sé. В остальных лицах никакого -g- нет: Ana hace, Ana sale.",
-    "pattern": "hacer: hago, haces, hace · salir: salgo, sales, sale",
+    "pattern": "yo — hago, salgo, sé · tú — haces, sales, sabes · él/ella — hace, sale, sabe",
     "examples": [
      "*Hago* la cena en casa. — Я готовлю ужин дома.",
      "Yo *salgo* de casa y Ana *sale* del trabajo. — Я выхожу из дома, а Ана выходит с работы.",
@@ -2242,7 +2242,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "В этих глаголах меняется гласная: querer — quiero, poder — puedo, pedir — pido. С nosotros и vosotros она прежняя: queremos, podéis. Второй глагол после quiero и puedo не меняется: quiero dormir.",
-    "pattern": "quiero, quieres, quiere, queremos, queréis, quieren",
+    "pattern": "yo — quiero, puedo · tú — quieres, puedes · él/ella — quiere, puede · nosotros — queremos, podemos · vosotros — queréis, podéis · ellos/ellas — quieren, pueden",
     "examples": [
      "Ana *duerme* mucho. — Ана много спит.",
      "Hoy no *podemos* venir. — Сегодня мы не можем прийти.",
@@ -2663,7 +2663,7 @@
    "title_en": "El café, los gatos: the article for things in general",
    "risk": "high",
    "rule_card": {
-    "summary": "Когда говоришь о чём-то вообще, ставь el, la, los, las: после me gusta и в начале предложения. А в café con leche, té sin azúcar, bebo café артикля нет: речь о каком-то количестве.",
+    "summary": "Когда говоришь о чём-то вообще, ставь el, la, los, las: после me gusta и в начале предложения. Сразу после con и sin артикля обычно нет: con leche, sin azúcar. Нет его и в bebo café: речь о каком-то количестве.",
     "pattern": "me gusta + el café · los gatos + duermen · con leche, sin azúcar",
     "examples": [
      "Me gusta *el café con leche*. — Мне нравится кофе с молоком.",
@@ -2814,7 +2814,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "Чтобы сказать, кому нравится, назови человека с a и добавь le (одному) или les (нескольким). «Нам» — nos, «вам» — os. Так же работают encantar и interesar.",
-    "pattern": "a mi madre le gusta · a mis padres les gusta · nos, os gusta",
+    "pattern": "a mi madre le gusta · a mis padres les gusta · nos gusta, os gusta",
     "examples": [
      "*A mi madre le gusta* el té. — Моей маме нравится чай.",
      "*A mis padres les gusta* viajar. — Моим родителям нравится путешествовать.",
@@ -2957,7 +2957,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "Doler работает как gustar: me duele, если болит что-то одно, me duelen, если несколько. Часть тела называют с el или la. О голове можно сказать и tengo dolor de cabeza.",
-    "pattern": "me, te, le duele + la cabeza · me duelen + los pies",
+    "pattern": "me/te/le duele + la cabeza · me/te/le duelen + los pies",
     "examples": [
      "*Me duele la* cabeza. — У меня болит голова.",
      "A mi hijo *le duelen los* pies. — У моего сына болят ноги.",
@@ -3105,7 +3105,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "«Тоже» после фразы без no это también, после фразы с no это tampoco. Начало ответа зависит от фразы собеседника: после tengo, vivo, soy говори yo, после me gusta говори a mí.",
-    "pattern": "yo / a mí + también (да) · tampoco (нет)",
+    "pattern": "без no: yo también, a mí también · с no: yo tampoco, a mí tampoco",
     "examples": [
      "Vivo en Madrid. - *Yo también*. — Я живу в Мадриде. - Я тоже.",
      "Me gusta el té. - *A mí también*. — Мне нравится чай. - Мне тоже.",
@@ -3229,7 +3229,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "«Сколько» перед предметом меняется вместе с ним: cuánto, cuánta, cuántos, cuántas. А в вопросе о цене слово не меняется: всегда cuánto.",
-    "pattern": "¿cuántos / cuántas + предметы + глагол? · ¿cuánto cuesta / cuestan?",
+    "pattern": "cuánto café, cuánta agua · cuántos años, cuántas hermanas · ¿cuánto cuesta/cuestan…?",
     "examples": [
      "¿*Cuántas* hermanas tienes? — Сколько у тебя сестёр?",
      "¿*Cuántos* años tienes? — Сколько тебе лет?",
@@ -3745,7 +3745,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "«В понедельник» по-испански el lunes, «по понедельникам» los lunes. Предлог не нужен, всё делает артикль, а все дни мужского рода. «Сегодня понедельник» говорят без артикля: hoy es lunes.",
-    "pattern": "el lunes = в понедельник · los lunes = по понедельникам",
+    "pattern": "в понедельник: el lunes · по понедельникам: los lunes",
     "examples": [
      "*El lunes* voy al médico. — В понедельник я иду к врачу.",
      "*Los domingos* no trabajo. — По воскресеньям я не работаю.",
@@ -4009,7 +4009,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "«Каждый день» это todos los días или cada día. «Раз в неделю» это una vez a la semana. Артикль los или la здесь обязателен, только cada обходится без него.",
-    "pattern": "todos los días · cada día · una vez / dos veces a la semana, al mes",
+    "pattern": "todos los días · cada día · una vez a la semana · dos veces al mes",
     "examples": [
      "Trabajo *todos los días*. — Я работаю каждый день.",
      "Corro *dos veces a la semana*. — Я бегаю два раза в неделю.",
@@ -4154,7 +4154,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "У глаголов вроде levantarse (вставать) есть словечко, похожее на «-ся». Оно стоит перед глаголом, и у каждого оно своё: у yo это me, у tú это te.",
-    "pattern": "me levanto · te levantas · se levanta · nos levantamos · os levantáis · se levantan",
+    "pattern": "yo — me levanto · tú — te levantas · él/ella — se levanta · nosotros — nos levantamos · vosotros — os levantáis · ellos/ellas — se levantan",
     "examples": [
      "*Me levanto* a las siete. — Я встаю в семь.",
      "¿A qué hora *te acuestas*? — Во сколько ты ложишься?",
@@ -4263,13 +4263,13 @@
    "risk": "medium",
    "rule_card": {
     "summary": "О погоде говорят с глаголом hace: hace frío, hace calor, hace sol. Дождь и снег это сразу глаголы: llueve, nieva.",
-    "pattern": "hace + frío / calor / sol / viento / buen tiempo · llueve · nieva",
+    "pattern": "холодно: hace frío · жарко: hace calor · солнечно: hace sol · ветрено: hace viento · хорошая погода: hace buen tiempo · идёт дождь: llueve · идёт снег: nieva",
     "examples": [
      "Hoy *hace frío* y *llueve*. — Сегодня холодно и идёт дождь.",
      "*Hace mucho calor*. — Очень жарко.",
      "En Moscú *nieva* mucho. — В Москве выпадает много снега."
     ],
-    "trap": "В «Сегодня холодно» глагола нет, поэтому говорят Hoy frío или Hoy es frío. По-испански нужен hace: Hoy hace frío."
+    "trap": "В «Сегодня холодно» глагола нет, отсюда ошибки: Hoy frío, Hoy es frío. По-испански нужен hace: Hoy hace frío."
    },
    "notes": {
     "tests": "Speaking of the weather with hace and frío, calor, sol, viento or buen tiempo, with the verbs llueve and nieva, with mucho, not muy, before frío and calor, and with muy, not mucho, before buen tiempo.",
@@ -4389,7 +4389,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "Nunca, nadie и nada могут стоять после глагола, и тогда перед глаголом нужно no. Если они стоят перед глаголом, no не нужно.",
-    "pattern": "no + глагол + nada / nadie / nunca · nunca / nadie + глагол",
+    "pattern": "no + глагол + nada/nadie/nunca · nunca/nadie + глагол",
     "examples": [
      "*Nunca* como carne. — Я никогда не ем мясо.",
      "*Nadie* sabe la respuesta. — Никто не знает ответа.",
@@ -4488,7 +4488,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "Видишь, ждёшь, ищешь, знаешь или зовёшь конкретного человека — перед ним стоит a. Перед вещью после этих же глаголов a не нужно. После tener a обычно тоже нет.",
-    "pattern": "veo a Ana · veo la casa · llamo al médico (a + el = al)",
+    "pattern": "veo a Ana · veo la casa · llamo al médico (a + el → al)",
     "examples": [
      "Espero *a* Ana. — Я жду Ану.",
      "Llamo *al* médico. — Я звоню врачу.",
@@ -4616,14 +4616,14 @@
    "risk": "medium",
    "rule_card": {
     "summary": "«Знать» по-испански — два глагола. Saber — знать факт или уметь что-то делать. Conocer — быть знакомым с человеком, местом или вещью.",
-    "pattern": "sé qué, dónde, cuántos · sé nadar · conozco a Ana · conozco Madrid",
+    "pattern": "факт: sé dónde vive · умение: sé nadar · человек: conozco a Ana · место: conozco Madrid",
     "examples": [
      "*Conozco* a Marta. — Я знаю Марту.",
      "No *sé* dónde vive. — Я не знаю, где она живёт.",
      "¿*Conoces* Madrid? — Ты знаешь Мадрид?",
      "Mi hija *sabe* nadar. — Моя дочь умеет плавать."
     ],
-    "trap": "«Знаю Марту» и «знаю ответ» — один глагол, поэтому говорят Sé a Marta. О знакомстве с человеком: Conozco a Marta."
+    "trap": "«Знаю Марту» и «знаю ответ» — один глагол, отсюда ошибка: Sé a Marta. О знакомстве с человеком: Conozco a Marta."
    },
    "notes": {
     "tests": "Choosing conocer for a person or place one knows and saber for a fact (dónde, cuántos, qué hora) or, with an infinitive, for a learnt skill.",
@@ -4763,14 +4763,14 @@
    "risk": "medium",
    "rule_card": {
     "summary": "«Мне надо», «я должен» — tener que и глагол в начальной форме. Кто должен, показывает форма tener: tengo, tienes, tiene. Если надо вообще, без указания кому, — hay que. А после necesito que не нужно.",
-    "pattern": "tengo / tienes / tiene + que + trabajar · necesito + dormir",
+    "pattern": "tengo/tienes/tiene que + trabajar · надо вообще: hay que trabajar · necesito + dormir",
     "examples": [
      "*Tengo que* trabajar mañana. — Мне надо завтра работать.",
      "Ana *tiene que* estudiar. — Ане надо заниматься.",
      "*Hay que* comprar pan. — Надо купить хлеба.",
      "*Necesito dormir*. — Мне нужно поспать."
     ],
-    "trap": "«Надо» не меняется по лицам, поэтому говорят Yo hay que trabajar. Если ясно, кому надо, нужно tener: Yo tengo que trabajar."
+    "trap": "«Надо» не меняется по лицам, отсюда ошибка: Yo hay que trabajar. Если ясно, кому надо, нужно tener: Yo tengo que trabajar."
    },
    "notes": {
     "tests": "Building a named person's duty with the right form of tener, que and the infinitive, now and then hay que for a duty of nobody in particular, and, as the near neighbour, necesito with a plain infinitive and no que.",
@@ -4895,7 +4895,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "О планах и ближайшем будущем говорят так: ir в нужной форме + a + глагол в начальной форме. Это и «собираюсь поесть», и «буду есть».",
-    "pattern": "voy / vas / va / vamos / vais / van + a + comer",
+    "pattern": "yo — voy a comer · tú — vas a comer · él/ella — va a comer · nosotros — vamos a comer · vosotros — vais a comer · ellos/ellas — van a comer",
     "examples": [
      "Mañana *voy a comer* con Ana. — Завтра я буду обедать с Аной.",
      "¿Qué *vas a hacer* hoy? — Что ты будешь делать сегодня?",
@@ -5126,7 +5126,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "По-русски играют и в футбол, и на гитаре, а по-испански это разные глаголы. Игра — jugar a, инструмент — tocar без предлога, а йога, плавание, спорт вообще — hacer.",
-    "pattern": "jugar al fútbol / a las cartas · tocar la guitarra · hacer deporte / yoga",
+    "pattern": "jugar al fútbol / a las cartas · tocar la guitarra · hacer deporte/yoga",
     "examples": [
      "*Juego al* fútbol los sábados. — По субботам я играю в футбол.",
      "Mi hermana *toca la* guitarra. — Моя сестра играет на гитаре.",
@@ -5377,7 +5377,7 @@
    "risk": "high",
    "rule_card": {
     "summary": "Чтобы не повторять уже названное, говорят lo (его), la (её), los и las (их). Слово выбирают по роду испанского существительного и ставят перед глаголом.",
-    "pattern": "lo quiero · la conozco · los tengo · las compro",
+    "pattern": "el café → lo quiero · la mesa → la compro · los libros → los tengo · las llaves → las tengo",
     "examples": [
      "¿El café? *Lo* quiero con leche. — Кофе? Я хочу его с молоком.",
      "¿Tienes mis llaves? Sí, *las* tengo. — Мои ключи у тебя? Да, у меня.",
@@ -5499,7 +5499,7 @@
    "risk": "low",
    "rule_card": {
     "summary": "Что происходит прямо сейчас: estar в нужной форме + глагол на -ando (от -ar) или -iendo (от -er и -ir). Особые формы: leyendo, durmiendo.",
-    "pattern": "estoy / estás / está + trabajando, comiendo, escribiendo",
+    "pattern": "yo — estoy trabajando · tú — estás trabajando · él/ella — está trabajando · trabajar → trabajando · comer → comiendo · escribir → escribiendo",
     "examples": [
      "Ahora *estoy trabajando*. — Сейчас я работаю.",
      "Ana *está comiendo*. — Ана ест.",
@@ -5617,7 +5617,7 @@
    "risk": "medium",
    "rule_card": {
     "summary": "Просьба к другу — та же форма, что у él: espera, pasa, come. Есть и короткие формы: haz, pon, ven, di, sal. Me пишут слитно, в конце: dime, espérame.",
-    "pattern": "espera · come · haz, pon, ven, di, sal · di + me = dime",
+    "pattern": "esperar → espera · comer → come · hacer → haz · poner → pon · venir → ven · decir → di · salir → sal · di + me → dime",
     "examples": [
      "*Espera* un momento, por favor. — Подожди минутку, пожалуйста.",
      "*Ven* aquí, Ana. — Иди сюда, Ана.",
@@ -5735,14 +5735,14 @@
    "title_en": "Hoy he trabajado: the first past",
    "risk": "medium",
    "rule_card": {
-    "summary": "О том, что уже сделано сегодня, на этой неделе или хоть раз в жизни: he, has, ha, hemos, habéis, han + форма на -ado (от -ar) или -ido (от -er, -ir). Особые: hecho, visto, escrito.",
-    "pattern": "he / has / ha / hemos / habéis / han + trabajado, comido",
+    "summary": "О том, что уже сделано сегодня, на этой неделе или хоть раз в жизни: he, has, ha… + форма на -ado (от -ar) или -ido (от -er, -ir). Особые: hecho, visto, escrito.",
+    "pattern": "yo — he trabajado · tú — has trabajado · él/ella — ha trabajado · nosotros — hemos trabajado · vosotros — habéis trabajado · ellos/ellas — han trabajado · comer → comido",
     "examples": [
      "Hoy *he trabajado* mucho. — Сегодня я много работал.",
      "Ana *ha llegado* a casa. — Ана пришла домой.",
      "¿*Has visto* a mi hermano? — Ты видел моего брата?"
     ],
-    "trap": "«Пришла», «пришли» меняются, поэтому говорят Ana ha llegada. Но после ha форма одна для всех: Ana ha llegado."
+    "trap": "«Пришла», «пришли» меняются, отсюда ошибка: Ana ha llegada. Но после ha форма одна для всех: Ana ha llegado."
    },
    "notes": {
     "tests": "Building the perfect: the right person of haber, straight after it the participle, which never changes, and the irregular hecho, visto, escrito. Form only, never the choice of tense.",
