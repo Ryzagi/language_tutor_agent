@@ -683,23 +683,24 @@ TOAST_ASK_NONE_LEFT = "На сегодня вопросы закончились
 TOAST_ASK_NO_MORE = "Сегодня больше не получится задать вопрос. Новые появятся завтра."  # three have failed
 TOAST_ASK_CLOSED = "Сейчас не могу ответить. Попробуй позже."
 
-# The line over the day's first question (2026-12-29, coach.flow.day_line). {when} is one of the first two.
+# The line over the day's first question (2026-12-29, coach.flow.day_line), its fact alone: coach.render.day_tails ends
+# it. {when} is one of the first two.
 
 DAY_LINE_YESTERDAY = "Вчера"
 DAY_LINE_LAST_TIME = "В прошлый раз"
 DAY_LINE_SECOND_DAY = "👋 <b>Второй день.</b>"
 DAY_LINE_SAME_DATE = "👋 <b>Второй заход.</b>"  # the second set on the date he joined
-DAY_LINE_SECOND = "{when} получилось {right} из {total}, идём дальше."
-DAY_LINE_SECOND_NONE = "Первые вопросы позади, идём дальше."
-DAY_LINE_STREAK = "🥵 <b>{days} дней подряд!</b> Ответь сегодня, и будет {next}."  # 7, 14, 30, 50, every hundred
-DAY_LINE_NEW_THEME = "🎉 <b>Прошлая тема выучена!</b> Сегодня начинаем новую."
-DAY_LINE_REVIEW = "🔁 <b>Этой теме уже {weeks}.</b> Проверим, что осталось в памяти."
+DAY_LINE_SECOND = "{when} получилось {right} из {total}."
+DAY_LINE_SECOND_NONE = "Первые вопросы позади."
+DAY_LINE_STREAK = "🥵 <b>{days} дней подряд!</b>"  # 7, 14, 30, 50, every hundred
+DAY_LINE_NEW_THEME = "🎉 <b>Прошлая тема выучена!</b>"
+DAY_LINE_REVIEW = "🔁 <b>Этой теме уже {weeks}.</b>"
 DAY_LINE_ALMOST_ONE = "🏁 <b>Ещё один верный ответ</b>, и тема выучена."
 DAY_LINE_ALMOST = "🏁 <b>Ещё {n} верных ответа</b>, и тема выучена."  # 2 or 3
-DAY_LINE_MISSED_ONLY = "🎯 <b>{when} вопрос не поддался.</b> Сегодня новая попытка."
-DAY_LINE_MISSED_ONE = "🎯 <b>{when} {n} вопрос из {total} не поддался.</b> Сегодня новая попытка."
-DAY_LINE_MISSED_FEW = "🎯 <b>{when} {n} вопроса из {total} не поддались.</b> Сегодня новая попытка."
-DAY_LINE_MISSED_MANY = "🎯 <b>{when} {n} вопросов из {total} не поддались.</b> Сегодня новая попытка."
+DAY_LINE_MISSED_ONLY = "🎯 <b>{when} вопрос не поддался.</b>"
+DAY_LINE_MISSED_ONE = "🎯 <b>{when} {n} вопрос из {total} не поддался.</b>"
+DAY_LINE_MISSED_FEW = "🎯 <b>{when} {n} вопроса из {total} не поддались.</b>"
+DAY_LINE_MISSED_MANY = "🎯 <b>{when} {n} вопросов из {total} не поддались.</b>"
 WEEK = "неделя"  # one alone: "уже неделя"
 WEEKS_ONE = "{n} неделя"
 WEEKS_FEW = "{n} недели"

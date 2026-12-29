@@ -230,7 +230,9 @@ async def serve_next(tx: LearnerTx, now: datetime, *, resend: bool = False) -> l
         got = await reserve_open(tx, "extras_now", extras_now)
     if got is not None:
         first = tx.learner.notified_day < _nb(tx).day
-        header = (await first_question_header(tx) or await day_line(tx, got[0])) if first else ""
+        header = (
+            (await first_question_header(tx) or await day_line(tx, got[0], got[1].exercise.interest)) if first else ""
+        )
         return outs + await question_outs(tx, *got, header=header)
     if tx.learner.day_card_day < _nb(tx).day:  # 3
         return outs + await _day_end_again(tx)
