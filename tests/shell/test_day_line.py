@@ -68,28 +68,28 @@ async def line(pool, content, contents, nb, outcomes="", *, at=T0 - DAY, req=Non
             T0 - DAY,
             T0 - DAY,
             "👋 <b>Второй день.</b> Вчера получилось 2 из 3. Идём дальше!",
-            "👋 <b>Day two.</b> You got 2 of 3 right yesterday. Let's go on!",
+            "👋 <b>Day two.</b> You got 2 of 3 right yesterday. Let's keep going!",
         ),
         (  # joined in the morning and chose an evening hour: "yesterday" would be wrong
             "rrr",
             T0 - timedelta(hours=6),
             T0 - timedelta(hours=6),
             "👋 <b>Второй заход.</b> В прошлый раз получилось 3 из 3. Идём дальше!",
-            "👋 <b>Round two.</b> You got 3 of 3 right last time. Let's go on!",
+            "👋 <b>Round two.</b> You got 3 of 3 right last time. Let's keep going!",
         ),
         (  # joined in the evening and answered the next morning
             "rwd",
             T0 - DAY,
             T0 - timedelta(hours=2),
             "👋 <b>Второй день.</b> В прошлый раз получилось 1 из 3. Идём дальше!",
-            "👋 <b>Day two.</b> You got 1 of 3 right last time. Let's go on!",
+            "👋 <b>Day two.</b> You got 1 of 3 right last time. Let's keep going!",
         ),
         (
             "wd",
             T0 - DAY,
             T0 - DAY,
             "👋 <b>Второй день.</b> Первые вопросы позади. Идём дальше!",
-            "👋 <b>Day two.</b> The first questions are behind you. Let's go on!",
+            "👋 <b>Day two.</b> The first questions are behind you. Let's keep going!",
         ),
         ("", T0 - DAY, T0 - DAY, "", ""),  # he answered nothing on his first day
     ],
@@ -160,32 +160,32 @@ async def test_a_theme_almost_learned(pool, content, contents, counter, days, te
 @pytest.mark.parametrize(
     "outcomes, at, ru, en",
     [
-        ("w", T0 - DAY, "Вчера вопрос не поддался.", "Your question got away yesterday.</b>"),
-        ("rrw", T0 - DAY, "Вчера 1 вопрос из 3 не поддался.", "1 of 3 got away yesterday.</b>"),
+        ("w", T0 - DAY, "Вчера вопрос не поддался.", "That was a tricky question yesterday.</b>"),
+        ("rrw", T0 - DAY, "Вчера 1 вопрос из 3 не поддался.", "1 of 3 was tricky yesterday.</b>"),
         (
             "rwd",
             T0 - timedelta(hours=2),
             "В прошлый раз 2 вопроса из 3 не поддались.",
-            "2 of 3 got away last time.</b>",
+            "2 of 3 were tricky last time.</b>",
         ),
         (
             "wwwwwrrrrr",
             T0 - DAY,
             "Вчера 5 вопросов из 10 не поддались.",
-            "5 of 10 got away yesterday.</b>",
+            "5 of 10 were tricky yesterday.</b>",
         ),
     ],
 )
 async def test_what_he_missed(pool, content, contents, outcomes, at, ru, en):
     nb = on_day(content, 5)
     text = await line(pool, content, contents, nb, outcomes, at=at)
-    assert text == f"🎯 <b>{ru}</b> Ошибки тоже учат, идём дальше."
+    assert text == f"🎯 <b>{ru}</b> Ничего страшного, идём дальше."
     async with pool.connection() as conn:
         await conn.execute("update coach.learner set language_code = 'en'")
     async with learner_tx(pool, contents, TG, T0) as tx:
         assert (
             await day_line(tx, ExerciseRequest(nb.first_theme, Purpose.MAIN), "general")
-            == f"🎯 <b>{en} Mistakes teach too, so let's go on."
+            == f"🎯 <b>{en} No big deal, let's keep going."
         )
 
 
@@ -207,7 +207,7 @@ async def test_the_line_opens_the_day_s_first_message_and_no_other(pool, content
     nb = on_day(content, 5)
     learner = await make_learner(pool, content, nb=nb, notified_day=4)
     await answered(pool, learner.id, 4, "rrw", T0 - DAY)
-    said = "🎯 <b>Вчера 1 вопрос из 3 не поддался.</b> Ошибки тоже учат, идём дальше."
+    said = "🎯 <b>Вчера 1 вопрос из 3 не поддался.</b> Ничего страшного, идём дальше."
     async with learner_tx(pool, contents, TG, T0) as tx:
         first = await daily.serve_next(tx, T0)
         again = await daily.serve_next(tx, T0, resend=True)

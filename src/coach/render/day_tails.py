@@ -22,7 +22,7 @@ GENERAL = "general"
 
 TAILS: Mapping[str, Mapping[str, tuple[tuple[str, str], ...]]] = {
     GENERAL: {
-        SECOND: (("Идём дальше!", "Let's go on!"),),
+        SECOND: (("Идём дальше!", "Let's keep going!"),),
         STREAK: (("Ответь сегодня, и будет {next}.", "Answer today and it's {next}."),),
         NEW_THEME: (("Сегодня начинаем новую.", "A new one starts today."),),
         REVIEW: (("Проверим, что осталось в памяти.", "Let's see what stuck."),),
@@ -30,21 +30,24 @@ TAILS: Mapping[str, Mapping[str, tuple[tuple[str, str], ...]]] = {
         MISSED: (
             ("Сегодня новая попытка.", "Today's another chance."),
             ("Сегодня разберёмся.", "Let's sort it out today."),
-            ("Ошибки тоже учат, идём дальше.", "Mistakes teach too, so let's go on."),
+            ("Ничего страшного, идём дальше.", "No big deal, let's keep going."),
         ),
     },
     "travel": {
         SECOND: (
             ("Чемодан собран, едем дальше!", "Bags are packed, let's keep moving!"),
-            ("Первая остановка позади, впереди вторая.", "One stop behind us, the next one is ahead."),
+            ("Первая остановка позади, едем ко второй.", "First stop done, on to the second."),
         ),
         STREAK: (
-            ("Ответь сегодня, следующая остановка: {next}.", "Answer today. Next stop: {next}."),
+            (
+                "Следующая остановка: {next}. Ответь сегодня, и мы там.",
+                "Next stop: {next}. Answer today and we're there.",
+            ),
             ("Ответь сегодня, и билет на день {next} твой.", "Answer today and you've got a ticket to day {next}."),
         ),
         NEW_THEME: (
-            ("Ставим штамп в паспорт, сегодня едем в новую.", "Stamp your passport, we're off to a new one today."),
-            ("Сегодня новая, как новый город на карте.", "A new one today, like a new city on the map."),
+            ("Ставим штамп в паспорт и едем дальше.", "Stamp your passport, we're moving on."),
+            ("Сегодня новая остановка на карте.", "There's a new stop on the map today."),
         ),
         REVIEW: (
             ("Заглянем туда ещё раз, ненадолго.", "Let's go back for a quick visit."),
@@ -55,31 +58,31 @@ TAILS: Mapping[str, Mapping[str, tuple[tuple[str, str], ...]]] = {
             ("Отель уже видно из окна.", "You can already see the hotel."),
         ),
         MISSED: (
-            ("Этот рейс улетел, сегодня летим следующим.", "That flight has gone, so let's take the next one."),
+            ("Этот рейс улетел, летим следующим.", "We missed that flight, let's catch the next one."),
             ("Сегодня перестроим маршрут.", "Let's find a better route today."),
-            ("Багаж задержался, сегодня заберём.", "The luggage is late, so let's pick it up today."),
+            ("Багаж задержался, сегодня заберём.", "The luggage got delayed, let's pick it up today."),
         ),
     },
     "medicine": {
         SECOND: (
-            ("Пациент идёт на поправку, продолжаем.", "The patient is doing well, let's carry on."),
-            ("Пульс в норме, идём дальше.", "Your pulse is fine, let's go on."),
+            ("Пациент идёт на поправку!", "The patient is getting better!"),
+            ("Пульс в норме, можно продолжать.", "Pulse looks good, you can carry on."),
         ),
         STREAK: (
             ("Прими сегодняшнюю дозу, и будет {next}.", "Take today's dose and it's {next}."),
-            ("Соблюдай режим, и будет {next}.", "Follow the doctor's orders and it's {next}."),
+            ("Доктор велел: ответь сегодня, и будет {next}.", "Doctor's orders: answer today and it's {next}."),
         ),
         NEW_THEME: (
-            ("Её выписываем, следующая уже в приёмной.", "It can go home, and the next one is in the waiting room."),
-            ("Сегодня на приёме новая.", "Today we're seeing a new one."),
+            ("Эту вылечили. Следующая!", "That one's cured. Next, please!"),
+            ("Сегодня принимаем новую.", "Today we're seeing a new one."),
         ),
         REVIEW: (
             ("Пора на плановый осмотр.", "Time for a check-up."),
             ("Проверим рефлексы.", "Let's test your reflexes."),
         ),
         ALMOST: (
-            ("Скоро выписка.", "It can go home soon."),
-            ("Курс почти пройден.", "The treatment is almost over."),
+            ("Скоро на выписку.", "Almost ready to go home."),
+            ("Осталось чуть-чуть долечить.", "Just a little more treatment."),
         ),
         MISSED: (
             ("Сегодня повторный приём.", "Today is the follow-up visit."),
@@ -102,7 +105,7 @@ TAILS: Mapping[str, Mapping[str, tuple[tuple[str, str], ...]]] = {
         ),
         REVIEW: (
             ("Прогоним тесты: вдруг что-то сломалось.", "Let's run the tests and see if anything broke."),
-            ("Проверим резервную копию у тебя в голове.", "Let's check the backup in your head."),
+            ("Проверим, всё ли сохранилось.", "Let's see if everything was saved."),
         ),
         ALMOST: (
             ("Осталось пройти ревью.", "Only the review is left."),
@@ -117,7 +120,7 @@ TAILS: Mapping[str, Mapping[str, tuple[tuple[str, str], ...]]] = {
     "interviews": {
         SECOND: (
             ("Тебя зовут на второй этап!", "You're through to the second round!"),
-            ("Знакомство состоялось, продолжаем разговор.", "We've met, so let's keep talking."),
+            ("Познакомились, теперь поговорим.", "We've met, now let's talk."),
         ),
         STREAK: (
             (
@@ -131,8 +134,8 @@ TAILS: Mapping[str, Mapping[str, tuple[tuple[str, str], ...]]] = {
         ),
         NEW_THEME: (
             (
-                "Испытательный срок пройден, сегодня берём новую.",
-                "It passed its trial period, and a new one starts today.",
+                "Испытательный срок пройден! Сегодня новая.",
+                "You passed probation! A new one starts today.",
             ),
             ("Добавь её в резюме, а сегодня начнём новую.", "Add it to your CV, and let's start a new one today."),
         ),
@@ -170,17 +173,17 @@ TAILS: Mapping[str, Mapping[str, tuple[tuple[str, str], ...]]] = {
             ("Сегодня поболтаем о новой.", "Let's chat about a new one today."),
         ),
         REVIEW: (
-            ("Напомни, на чём мы тогда остановились?", "Remind me, where did we leave it?"),
+            ("Напомни, на чём мы тогда остановились?", "Remind me, where did we leave off?"),
             ("Пролистаем переписку вверх.", "Let's scroll up the chat."),
         ),
         ALMOST: (
-            ("Мы почти договорили.", "We've almost finished this chat."),
-            ("Осталось попрощаться.", "Time to say goodbye to it soon."),
+            ("Мы почти договорили.", "We're almost done talking about it."),
+            ("Ещё пара слов, и всё.", "Just a few more words."),
         ),
         MISSED: (
             ("Сегодня попробуем сказать иначе.", "Let's put it another way today."),
             ("Сообщение не дошло, отправим ещё раз.", "The message didn't go through, let's send it again."),
-            ("С кем не бывает, поговорим ещё.", "It happens to everyone, so let's talk some more."),
+            ("С кем не бывает! Поговорим ещё.", "It happens! Let's talk some more."),
         ),
     },
     "lol": {
@@ -196,12 +199,12 @@ TAILS: Mapping[str, Mapping[str, tuple[tuple[str, str], ...]]] = {
             ("Копи стаки: ответь сегодня, и будет {next}.", "Keep stacking: answer today and it's {next}."),
         ),
         NEW_THEME: (
-            ("Башня упала, сегодня идём к следующей.", "Tower down, and we go for the next one today."),
-            ("Дракон наш, сегодня появится новый.", "The dragon is ours, and a new one spawns today."),
+            ("Башня упала, идём к следующей.", "Tower down, on to the next one."),
+            ("Дракон наш, сегодня будет новый.", "Dragon's ours, and a new one spawns today."),
         ),
         REVIEW: (
             ("Проверим, стоит ли ещё тот вард.", "Let's see if that ward is still up."),
-            ("Лагерь в лесу появился снова, зачистим его.", "The jungle camp is back, let's clear it again."),
+            ("Лагерь в лесу снова ожил, зачистим?", "The jungle camp is back up. Shall we clear it?"),
         ),
         ALMOST: (
             ("Нексус уже открыт.", "The Nexus is open."),
@@ -210,7 +213,7 @@ TAILS: Mapping[str, Mapping[str, tuple[tuple[str, str], ...]]] = {
         MISSED: (
             ("Респаун готов, возвращаемся на линию.", "You've respawned, so back to lane."),
             ("Закупаемся на базе и снова в бой.", "Buy your items and get back in the fight."),
-            ("Враг ушёл со вспышкой, сегодня догоним.", "They flashed away. Let's catch them today."),
+            ("Враг флешнул и ушёл, сегодня догоним.", "They flashed away. Let's catch them today."),
         ),
     },
     "overwatch": {
@@ -223,8 +226,8 @@ TAILS: Mapping[str, Mapping[str, tuple[tuple[str, str], ...]]] = {
             ("Заряжай ульту: ответь сегодня, и будет {next}.", "Charge your ultimate: answer today and it's {next}."),
         ),
         NEW_THEME: (
-            ("Матч за нами, сегодня новая карта.", "We won that match, and there's a new map today."),
-            ("Меняем героя, сегодня начинаем новую.", "Swap heroes, a new one starts today."),
+            ("Матч за нами! Сегодня новая карта.", "We won that one! New map today."),
+            ("Меняем героя: сегодня новая тема.", "Time to swap heroes: new topic today."),
         ),
         REVIEW: (
             ("Вернёмся на старую карту.", "Let's go back to an old map."),
@@ -232,18 +235,18 @@ TAILS: Mapping[str, Mapping[str, tuple[tuple[str, str], ...]]] = {
         ),
         ALMOST: (
             ("Груз почти у цели.", "The payload is almost there."),
-            ("Дополнительное время, держим точку!", "Overtime, hold the point!"),
+            ("Овертайм, держим точку!", "Overtime, hold the point!"),
         ),
         MISSED: (
             ("Перегруппируемся и зайдём ещё раз.", "Let's regroup and go in again."),
             ("Выходим с респауна и пробуем снова.", "Out of spawn and back to the point."),
-            ("Сегодня сменим тактику и возьмём точку.", "New tactics today, and we take the point."),
+            ("Новый план: сегодня берём точку.", "New plan: today we take the point."),
         ),
     },
     "marvel_rivals": {
         SECOND: (
-            ("Команда в сборе, продолжаем!", "The team is ready, let's go on!"),
-            ("Первая миссия позади, впереди вторая.", "One mission done, here comes the second."),
+            ("Команда в сборе, погнали!", "The team's all here, let's go!"),
+            ("Первая миссия позади, впереди вторая.", "One mission down, here comes the next."),
         ),
         STREAK: (
             (
@@ -253,14 +256,14 @@ TAILS: Mapping[str, Mapping[str, tuple[tuple[str, str], ...]]] = {
             ("У героев нет выходных: ответь, и будет {next}.", "Heroes don't take days off: answer and it's {next}."),
         ),
         NEW_THEME: (
-            ("Злодей повержен, сегодня появится новый.", "The villain is beaten, and a new one appears today."),
+            ("Злодей повержен, но уже идёт новый.", "Villain down, but here comes another."),
             ("Сегодня открываем новый выпуск комикса.", "Let's open a new issue of the comic today."),
         ),
         REVIEW: (
-            ("Вернёмся в прошлое и проверим.", "Let's travel back in time and check."),
+            ("Слетаем в прошлое и проверим.", "Let's hop back in time and check."),
             (
                 "Старый злодей вернулся, покажи ему, кто тут герой.",
-                "An old villain is back, so show them who the hero is.",
+                "An old villain is back. Show them who's the hero.",
             ),
         ),
         ALMOST: (
@@ -270,7 +273,7 @@ TAILS: Mapping[str, Mapping[str, tuple[tuple[str, str], ...]]] = {
         MISSED: (
             ("Герои тоже падают. Сегодня реванш.", "Heroes fall too. Today is the rematch."),
             ("Собираем команду и пробуем снова.", "Let's get the team together and try again."),
-            ("Злодей сбежал, сегодня поймаем.", "The villain got away, so let's catch them today."),
+            ("Злодей сбежал, сегодня поймаем.", "The villain got away. Let's catch them today."),
         ),
     },
 }
