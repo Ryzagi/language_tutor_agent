@@ -7,6 +7,7 @@ Every engine call assigns ``tx.nb`` and is logged under its own name. Every inte
 
 import html
 from collections.abc import Callable, Sequence
+from dataclasses import replace
 from datetime import datetime, timedelta
 from types import ModuleType
 from typing import Any
@@ -32,6 +33,7 @@ from coach.engine.requests import KIND_FOR
 from coach.engine.rules import RULES
 from coach.engine.session import can_one_more, extras_later, extras_now, next_request, record_answer, skip_open
 from coach.flow import away, days, friends
+from coach.flow.day_line import day_line
 from coach.flow.out import BLUE, Button, Edit, Out, Screen, Send, Toast, Voice
 from coach.render import cards, markup, texts
 from coach.render.callbacks import Misc, More
@@ -117,16 +119,25 @@ def _run_line(nb: Notebook, purpose: Purpose, t: ModuleType) -> str:
 
 
 async def question_outs(tx: LearnerTx, req: ExerciseRequest, sent: SentExercise, *, header: str = "") -> list[Send]:
-    """The messages of a question: its theme's rule card first when the request shows it, then the question under
-    ``header``, its run line and, on an exercise he was sent before, a line that says so. Marks the day notified, and stops waiting for a topic he was asked to type: what he
+    """The messages of a question: its theme's rule card first when the request shows it, then the question under its
+    run line and, on an exercise he was sent before, a line that says so. ``header`` opens the first of them, which is
+    the one his phone's notification shows. Marks the day notified, and stops waiting for a topic he was asked to type: what he
     types after a question is no topic."""
     nb = _nb(tx)
     outs: list[Send] = []
     if req.show_rule_card:
-        outs.append(Send(rule_card_screen(tx.content.themes[sent.exercise.theme_id])))
+        card = rule_card_screen(tx.content.themes[sent.exercise.theme_id])
+        outs.append(Send(replace(card, text=f"{header}\n\n{card.text}") if header else card))
+        header = ""
     t = _texts(tx)
     over = "\n".join(
-        part for part in (header, _run_line(nb, req.purpose, t), t.QUESTION_REPEATED if sent.repeated else "") if part
+        part
+        for part in (
+            header and header + "\n",
+            _run_line(nb, req.purpose, t),
+            t.QUESTION_REPEATED if sent.repeated else "",
+        )
+        if part
     )
     rule_button, voice = req.purpose in _RULE_PURPOSES, None
     if sent.built is not None:
@@ -218,7 +229,8 @@ async def serve_next(tx: LearnerTx, now: datetime, *, resend: bool = False) -> l
     if got is None and _nb(tx).today.extras_left:  # extras put off, once the planned set is used up
         got = await reserve_open(tx, "extras_now", extras_now)
     if got is not None:
-        header = await first_question_header(tx) if tx.learner.notified_day < _nb(tx).day else ""
+        first = tx.learner.notified_day < _nb(tx).day
+        header = (await first_question_header(tx) or await day_line(tx, got[0])) if first else ""
         return outs + await question_outs(tx, *got, header=header)
     if tx.learner.day_card_day < _nb(tx).day:  # 3
         return outs + await _day_end_again(tx)

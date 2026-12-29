@@ -19,6 +19,7 @@ import psycopg
 
 from coach.engine.session import next_request
 from coach.flow import daily, days, weekly
+from coach.flow.day_line import day_line
 from coach.flow.out import BLUE, Button, Screen, Send
 from coach.render import texts
 from coach.render.callbacks import Menu, Misc
@@ -170,7 +171,7 @@ async def _first_question(tx: LearnerTx, now: datetime) -> Counter[str]:
             got = await daily.reserve_open(tx, "next_request", lambda n: next_request(n, tx.content.tmap))
             if got is not None:
                 req, sent = got
-                header = await daily.first_question_header(tx)
+                header = await daily.first_question_header(tx) or await day_line(tx, req)
                 sends = await daily.question_outs(tx, req, sent, header=header)  # sets notified_day, notified_at
                 await _enqueue(tx, "question", sends, nb.day, now, serial=sent.serial)
                 queued = True

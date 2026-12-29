@@ -169,13 +169,13 @@ async def test_the_days_first_question_carries_the_streak_line_once(pool, conten
     now = T0 + timedelta(hours=15)  # day 1 closed unfinished: the streak broke, or a freeze kept it
     async with learner_tx(pool, contents, 1001, now) as tx:
         await daily.enter(tx, now)
-        q = questions(await daily.serve_next(tx, now))[0]
+        card, q = await daily.serve_next(tx, now)
         sent = await stock.get_sent(tx, q.sent_serial)
         assert tx.learner.streak_note is None
     header = getattr(texts_ru, name).format(longest=7)
-    assert q.screen == question_screen(
-        sent.exercise, sent.serial, level=Level.B1, rule_button=True, t=texts_ru, header=header
-    )
+    plain = rule_card_screen(content.themes[sent.exercise.theme_id])
+    assert card.screen == replace(plain, text=f"{header}\n\n{plain.text}")  # it opens the day's first message
+    assert q.screen == question_screen(sent.exercise, sent.serial, level=Level.B1, rule_button=True, t=texts_ru)
 
 
 async def test_the_first_question_comes_under_its_rule_card(pool, content, contents):

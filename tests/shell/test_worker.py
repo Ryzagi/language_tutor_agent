@@ -265,7 +265,7 @@ async def test_the_workers_first_question_carries_the_broken_streak_line(pool, c
     )  # no freeze: day 1 breaks it
     await tick(pool, contents, B1)
     (p,), (b,) = await queued(pool, plain.id), await queued(pool, broken.id)
-    plain_text, broken_text = p["sends"][-1].screen.text, b["sends"][-1].screen.text
+    plain_text, broken_text = p["sends"][0].screen.text, b["sends"][0].screen.text
     assert plain_text in broken_text and plain_text != broken_text
     assert (await learner_row(pool, broken.id))["streak_note"] is None
 

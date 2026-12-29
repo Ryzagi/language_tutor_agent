@@ -142,6 +142,11 @@ _COUNTS = (
     " from coach.sent s join coach.exercise e on e.id = s.exercise_id"
     " where s.learner_id = %(learner)s and s.answered_at is not null and e.lang = %(lang)s"
 )
+_DAY_ANSWERS = (
+    "select count(*) as total, count(*) filter (where s.outcome = 'right') as right_answers, max(s.answered_at) as at"
+    " from coach.sent s join coach.exercise e on e.id = s.exercise_id"
+    " where s.learner_id = %s and s.learner_day = %s and s.answered_at is not null and e.lang = %s"
+)
 _OPEN = "answered_at is null and not expired"
 _EXPIRE_BEFORE = f"update coach.sent set expired = true where learner_id = %s and learner_day < %s and {_OPEN}"
 _EXPIRE = f"update coach.sent set expired = true where learner_id = %s and serial = %s and {_OPEN}"
@@ -319,6 +324,22 @@ async def answer_counts(tx: LearnerTx, learner_day: int, lang: str) -> AnswerCou
     ).fetchone()
     assert row is not None, "an aggregate always gives one row"
     return AnswerCounts(row["today"], row["today_right"], row["total"], row["total_right"])
+
+
+@dataclass(frozen=True)
+class DayAnswers:
+    """The answers to the questions of one learner-day: how many, how many right, and when the last was given."""
+
+    right: int
+    total: int
+    at: datetime | None
+
+
+async def day_answers(tx: LearnerTx, learner_day: int, lang: str) -> DayAnswers:
+    """His answers to the questions of ``learner_day`` in the course of ``lang``."""
+    row = await (await tx.conn.execute(_DAY_ANSWERS, (tx.learner.id, learner_day, lang))).fetchone()
+    assert row is not None, "an aggregate always gives one row"
+    return DayAnswers(row["right_answers"], row["total"], row["at"])
 
 
 async def mark_answered(

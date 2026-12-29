@@ -61,16 +61,28 @@ def languages(codes: Sequence[str], t: ModuleType) -> str:
 
 def questions(n: int, t: ModuleType) -> str:
     """``n`` questions, the noun in the form the number asks for in the language of ``t``."""
+    return counted(n, t, (t.QUESTIONS_ONE, t.QUESTIONS_FEW, t.QUESTIONS_MANY))
+
+
+def weeks(n: int, t: ModuleType) -> str:
+    """``n`` weeks, as in "3 weeks ago"; the number is left out of one alone."""
+    alone: str = t.WEEK
+    return alone if n == 1 else counted(n, t, (t.WEEKS_ONE, t.WEEKS_FEW, t.WEEKS_MANY))
+
+
+def counted(n: int, t: ModuleType, forms: tuple[str, str, str], **others: object) -> str:
+    """The one of ``forms`` that the number ``n`` asks for in the language of ``t``, filled in: for 1, for 2 to 4 and
+    for the rest, where Russian has 21 like 1 and 22 like 2, and English has only one and the rest."""
+    one, few, many = forms
     if t is texts_en:
-        form = t.QUESTIONS_ONE if n == 1 else t.QUESTIONS_MANY
+        form = one if n == 1 else many
     elif n % 10 == 1 and n % 100 != 11:
-        form = t.QUESTIONS_ONE
+        form = one
     elif n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
-        form = t.QUESTIONS_FEW
+        form = few
     else:
-        form = t.QUESTIONS_MANY
-    counted: str = form.format(n=n)
-    return counted
+        form = many
+    return form.format(n=n, **others)
 
 
 def day(when: date, language_code: str | None) -> str:

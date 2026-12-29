@@ -687,3 +687,25 @@ ASK_FAILED_LAST = "I couldn't answer that. This question wasn't counted."
 TOAST_ASK_NONE_LEFT = "You've used today's questions. New ones come tomorrow."
 TOAST_ASK_NO_MORE = "You can't ask any more questions today. New ones come tomorrow."
 TOAST_ASK_CLOSED = "I can't answer right now. Try again later."
+
+# The line over the day's first question (2026-12-29, coach.flow.day_line). {when} is one of the first two.
+
+DAY_LINE_YESTERDAY = "yesterday"
+DAY_LINE_LAST_TIME = "last time"
+DAY_LINE_SECOND_DAY = "👋 <b>Day two.</b>"
+DAY_LINE_SAME_DATE = "👋 <b>Round two.</b>"  # the second set on the date he joined
+DAY_LINE_SECOND = "You got {right} of {total} right {when}, let's go on."
+DAY_LINE_SECOND_NONE = "The first questions are behind you, let's go on."
+DAY_LINE_STREAK = "🥵 <b>{days} days in a row!</b> Answer today and it's {next}."  # 7, 14, 30, 50, every hundred
+DAY_LINE_NEW_THEME = "🎉 <b>You've finished the last topic!</b> A new one starts today."
+DAY_LINE_REVIEW = "🔁 <b>You learned this {weeks} ago.</b> Let's see what stuck."
+DAY_LINE_ALMOST_ONE = "🏁 <b>One more right answer</b> and this topic is done."
+DAY_LINE_ALMOST = "🏁 <b>{n} more right answers</b> and this topic is done."  # 2 or 3
+DAY_LINE_MISSED_ONLY = "🎯 <b>Your question got away {when}.</b> Let's catch one today."
+DAY_LINE_MISSED_ONE = "🎯 <b>{n} of {total} got away {when}.</b> Let's catch it today."
+DAY_LINE_MISSED_FEW = "🎯 <b>{n} of {total} got away {when}.</b> Let's catch them today."
+DAY_LINE_MISSED_MANY = "🎯 <b>{n} of {total} got away {when}.</b> Let's catch them today."
+WEEK = "a week"  # one alone: "a week ago"
+WEEKS_ONE = "{n} week"
+WEEKS_FEW = "{n} weeks"
+WEEKS_MANY = "{n} weeks"
