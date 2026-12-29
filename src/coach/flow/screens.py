@@ -1,6 +1,6 @@
-"""The menu and the screens behind its Plan, Statistics and Help buttons, and the credits under the help: each one
-message, read from his notebook without changing it. The menu's last button is his interface language, which the menu
-lets him change in its own message.
+"""The menu and the screens behind its Plan, Statistics and Help buttons: each one message, read from his notebook
+without changing it. The menu's last button is his interface language, which the menu lets him change in its own
+message.
 
 Theme titles go through ``html.escape`` in the text and stay raw on buttons; a heading shows only over a list that is
 not empty. Every text, theme titles too, is in his interface language (``texts.of``)."""
@@ -318,14 +318,8 @@ def _in_place(screen: Screen, message_id: int | None) -> Out:
 
 
 async def help(tx: LearnerTx) -> list[Out]:
-    """The help, with the credits button under it. It names the language he learns once he has picked it."""
+    """The help. It names the language he learns once he has picked it."""
     t = _texts(tx)
-    credits_button = Button(t.HELP_BUTTON_CREDITS, Misc(k="credits", v="1").pack())
     chosen = tx.learner.onboarding_step not in ("greeting", "language")
     language = texts.language_of(tx.learner.lang if chosen else None, t)
-    return [Send(Screen(t.HELP.format(language=language), rows=((credits_button,),)))]
-
-
-async def credits(tx: LearnerTx) -> list[Out]:
-    """The credits (§18), from the button under the help."""
-    return [Send(Screen(_texts(tx).CREDITS))]
+    return [Send(Screen(t.HELP.format(language=language)))]

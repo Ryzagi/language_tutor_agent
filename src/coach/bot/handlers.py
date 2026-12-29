@@ -383,9 +383,6 @@ def build_router(deps: "Deps") -> Router:
         """/help works at any step."""
         await _say(deps, bot, message, lambda tx, now: screens.help(tx))
 
-    async def on_credits(query: CallbackQuery, callback_data: Misc, bot: Bot) -> None:
-        await _tap(deps, bot, query, lambda tx, now: screens.credits(tx))
-
     async def on_profile(message: Message, bot: Bot) -> None:
         await _say(deps, bot, message, lambda tx, now: _onboarded(tx, now, profile.show))
 
@@ -485,7 +482,6 @@ def build_router(deps: "Deps") -> Router:
     router.callback_query.register(on_up, Up.filter())
     router.callback_query.register(on_test_out, TestOut.filter())
     router.callback_query.register(on_pass_choice, PassChoice.filter())
-    router.callback_query.register(on_credits, Misc.filter(F.k == "credits"))
     router.callback_query.register(on_prof, Prof.filter())
     router.callback_query.register(on_missed, Misc.filter(F.k == "missed"))
     router.callback_query.register(on_english, Misc.filter(F.k == "en"))

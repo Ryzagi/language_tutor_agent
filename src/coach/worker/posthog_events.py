@@ -54,7 +54,7 @@ PROPERTIES: Mapping[str, tuple[str, ...]] = MappingProxyType(
         "report": ("result",),  # not the exercise nor its serial
         "returned": ("days",),
         "server_error": ("logger", "func", "line", "type"),
-        "signup": ("via",),  # not his Telegram client's language code
+        "signup": ("via", "source"),  # not his Telegram client's language code
         "tap": ("b",),
         "theme_passed": ("theme_id", "by_test_out"),
         "too_easy": (),

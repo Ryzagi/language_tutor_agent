@@ -12,7 +12,7 @@ from coach.engine.session import new_notebook
 from coach.flow import placement
 from coach.flow.out import Edit, Out, Send, Toast
 from coach.render import markup, texts_ru
-from coach.render.callbacks import Onb, Plc
+from coach.render.callbacks import Plc
 from coach.store import placement_runs
 from coach.store.content import placement_pool
 from coach.store.learners import Learner, NewLearner, learner_tx
@@ -127,7 +127,7 @@ async def test_an_option_too_long_for_a_button_lists_the_options_answered_by_let
     assert_telegram_html(send.screen.text)
 
 
-async def test_ten_answers_then_the_result_and_questions_a_day(pool, contents):
+async def test_ten_answers_then_the_result_and_the_first_question(pool, contents):
     await newcomer(pool, contents)
     await start_run(pool, contents)
     items, outs = await walk(pool, contents, "right")
@@ -142,14 +142,14 @@ async def test_ten_answers_then_the_result_and_questions_a_day(pool, contents):
         assert isinstance(edit, Edit) and edit.message_id == 50
         assert texts_ru.PLACEMENT_QUESTION.format(n=n, total=10) in edit.screen.text
         assert edit.screen.text.startswith(calibration(n) + "\n\n")
-    result, settings = outs[9]
+    result, _card, question = outs[9]
     assert isinstance(result, Edit) and result.message_id == 50  # the tapped message becomes the result
     assert texts_ru.PLACEMENT_RESULT.format(level="C1") in result.screen.text
     assert texts_ru.PLACEMENT_MISSED_HEADER not in result.screen.text
-    assert result.screen.text.endswith("\n\n" + texts_ru.ONB_SETTINGS_LEFT)
-    assert settings.sent_serial is None and data(settings) == [Onb(k="questions", v=n).pack() for n in QUESTIONS]
+    assert result.screen.text.endswith("\n\n" + texts_ru.ONB_FIRST_QUESTIONS)
+    assert question.sent_serial == 1
     learner, nb = await learner_now(pool, contents)
-    assert (learner.onboarding_step, learner.last_placement_at) == ("questions", T0)  # no question before the setup
+    assert (learner.onboarding_step, learner.setup_step, learner.last_placement_at) == ("done", "first", T0)
     assert nb is not None and nb.level is Level.C1
     below = [by_id[i].item.theme_id for i in items if by_id[i].item.level < Level.C1]
     assert below and all(nb.progress[t].state is ThemeState.CHECKED_ONCE for t in below)  # §10 marks apply
@@ -244,8 +244,7 @@ async def test_resume_with_answers_offers_continue_and_the_estimate(pool, conten
     learner, nb = await learner_now(pool, contents)
     assert isinstance(outs[0], Edit) and texts_ru.PLACEMENT_RESULT.format(level="A1") in outs[0].screen.text
     assert nb is not None and nb.level is Level.A1  # the estimate rounded down, not result()
-    assert learner.onboarding_step == "questions" and outs[-1].sent_serial is None  # the setup, no question
-    assert data(outs[-1]) == [Onb(k="questions", v=n).pack() for n in QUESTIONS]
+    assert (learner.onboarding_step, learner.setup_step) == ("done", "first") and outs[-1].sent_serial == 1
 
 
 async def test_resume_with_no_answers_can_start_at_the_declared_level(pool, contents, content):

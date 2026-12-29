@@ -1,9 +1,13 @@
 """Onboarding (§7, in the order the founder set on 2026-12-08, with the language added on 2026-12-09): the greeting,
-the language he learns (each one with live themes; the others are shown as coming soon), his interests, his level
-by one of three paths, which gives him his notebook, then the setup: how many questions a day, his time zone and his
-daily time. The first session starts when he picks his time, after the closing message; no question is served before.
+the language he learns (each one with live themes; the others are shown as coming soon), his interests and his level
+by one of three paths, which gives him his notebook. There the start ends (``onboarding_step`` is done) and his first
+questions come at once. The settings are asked after them (founder, 2026-12-29): how many questions a day, his daily
+time and his time zone, one after another by ``setup_step``. Until he has told them the next question comes at the
+moment he began, a day later, so one who leaves before the settings is still asked again.
 A tap counts only while he is on its step, so a tap on a passed step, or one redelivered, is an old button. /start,
 /today and the follow-up's button show his current step again; onboarding never creates a notebook when he has one.
+A learner who was at a setting when they came before the first questions has it as his ``onboarding_step`` and goes
+through them in that order.
 
 The interests screen keeps the games behind one button, which switches the same message to the list of games and
 back; the profile builds its interests screen from the same parts.
@@ -42,6 +46,10 @@ _BACK = "back"  # the value of the games' button back to the interests screen, i
 # the interests screen's items: the built-in interests with the games behind one button, at the first game's place
 _FIRST_SCREEN: tuple[str, ...] = tuple(dict.fromkeys(_GAMES_BUTTON if name in GAMES else name for name in INTERESTS))
 _COURSE_STEPS = frozenset({"interests", "level", "declared", "placement"})  # after the language, before his notebook
+FIRST = "first"  # setup_step while his first questions are under way
+SETTINGS = ("questions", "time", "zone")  # setup_step while he is asked one of the settings
+_ASSUMED_ZONE = "Europe/Moscow"  # his zone until he tells it: most who start in Russian are near it
+_ASSUMED_FROM, _ASSUMED_UNTIL = time(9), time(22)  # and the clock there between which his time is assumed
 _LOWEST_DECLARED = Level.A1  # up to ``placement.highest``: the course's last level, never C2 (§7, §10)
 _QUESTIONS = ("1", "3", "5", "10")
 _NUMBER_SIGNS = {"1": "1️⃣", "3": "3️⃣", "5": "5️⃣", "10": "🔟"}  # on the buttons and before the paces
@@ -199,7 +207,8 @@ async def start(tx: LearnerTx, now: datetime, *, new: bool, payload: str | None 
     his open question again, or the next one."""
     step = tx.learner.onboarding_step
     if new:
-        tx.event("signup", language_code=tx.learner.language_code, via=await friends.came_by(tx, payload))
+        via, source = await friends.came_by(tx, payload), friends.source_in(payload)
+        tx.event("signup", language_code=tx.learner.language_code, via=via, source=source)
     if step != "done":
         tx.update(onboarding_at=now)
     if _course_gone(tx):
@@ -219,7 +228,7 @@ async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_
     grid of times edit the tapped message. What his course cannot offer (``_offered``) is an old button too."""
     learner, t = tx.learner, _texts(tx.learner)
     step, values = _KEYS.get(key, ("", frozenset()))
-    if step != learner.onboarding_step or value not in values:
+    if step != _step(learner) or value not in values:
         return [Toast(t.TOAST_OLD_BUTTON)]
     if _course_gone(tx):
         return await _language_again(tx, now)
@@ -327,25 +336,42 @@ def keep_topic(tx: LearnerTx, text: str) -> None:
 async def begin_setup(
     tx: LearnerTx, now: datetime, level: Level, result: Sequence[str], marks: Mapping[str, ThemeState] | None = None
 ) -> list[Out]:
-    """The end of the level step, by any of its paths: his notebook at ``level``, with the placement's ``marks``, and
-    the setup's first step. Sends the ``result`` parts as one message, ending with the line that two quick settings
-    are left, then the questions-a-day screen; no question is served before he picks his time."""
+    """The end of the level step, by any of its paths, and of the start: his notebook at ``level``, with the
+    placement's ``marks``, and the time his next question comes at until he tells his own. Sends the ``result`` parts
+    as one message, ending with the line that three questions come first and the settings after them, then his first
+    theme's rule card and the first question."""
     if tx.nb is not None:
         raise RuntimeError("onboarding never replaces a notebook")
     marks = marks or {}
     tx.nb = new_notebook(level, tx.content.tmap, marks=marks)
     tx.call("new_notebook", level=int(level), marks={theme_id: state.value for theme_id, state in marks.items()})
-    tx.update(onboarding_at=now)
-    left = _texts(tx.learner).ONB_SETTINGS_LEFT
-    return [Send(Screen("\n\n".join([*result, left]))), *await _to_step(tx, "questions", now)]
+    await days.reschedule(tx, _assumed_time(now), _ASSUMED_ZONE, now)
+    tx.update(onboarding_at=now, setup_step=FIRST)
+    _set_step(tx, "done")
+    begin = _texts(tx.learner).ONB_FIRST_QUESTIONS
+    return [Send(Screen("\n\n".join([*result, begin]))), *await daily.serve_next(tx, now, resend=True)]
+
+
+def _assumed_time(now: datetime) -> time:
+    """The daily time of one who has not told his own: the clock he began at, so that his next question comes a day
+    later, when he is likely to be there; one who began at night is asked in the morning or late in the evening."""
+    local = now.astimezone(ZoneInfo(_ASSUMED_ZONE)).time().replace(second=0, microsecond=0)
+    return min(max(local, _ASSUMED_FROM), _ASSUMED_UNTIL)
+
+
+async def ask_settings(tx: LearnerTx, now: datetime) -> list[Send]:
+    """The setting he is asked now: the first of them once his first questions are done, else the one he stopped at."""
+    if tx.learner.setup_step == FIRST:
+        _set_step(tx, SETTINGS[0])
+    return [Send(await _screen(tx, now))]
 
 
 async def _schedule(tx: LearnerTx, now: datetime, key: str, value: str, message_id: int | None) -> list[Out]:
     """A tap on the setup's three steps: how many questions a day (1 first offers the fast start), when to send them, and
-    what time it is for him now, which gives his zone. The last one ends onboarding: the closing message, then the
-    first session (his first theme's rule card and the first question), or the open question of a first session begun
-    before the setup came first; once day 1's planned set is used up, its card. Until 2026-12-27 the zone came before
-    the time: one who has given only one of the two is asked the other."""
+    what time it is for him now, which gives his zone. After the last one the closing message comes and, when his day's
+    questions are done, the day card that waited for his time. One whose settings come before his first questions gets
+    those next. Until 2026-12-27 the zone came before the time: such a learner who has given only one of the two is
+    asked the other."""
     t = _texts(tx.learner)
     if (key, value) == ("questions", "1"):
         rows = ((_button(t.FAST_YES, "fast", "1"),), (_button(t.FAST_NO, "fast", "0"),))
@@ -365,15 +391,19 @@ async def _schedule(tx: LearnerTx, now: datetime, key: str, value: str, message_
         tx.update(zone=value)
     else:
         tx.update(local_time=time(int(value[:2]), int(value[2:])))
-    zone, local = tx.learner.zone, tx.learner.local_time
+    zone, local, after_questions = tx.learner.zone, tx.learner.local_time, tx.learner.onboarding_step == "done"
     if local is None:
         return await _to_step(tx, "time", now)
-    if zone is None:
+    if zone is None or (after_questions and key == "time"):  # the zone he has then is the one assumed
         return await _to_step(tx, "zone", now)
-    await days.reschedule(tx, local, zone, now)
-    _set_step(tx, "done")
+    await days.reschedule(tx, local, zone, now, anew=True)
     done = Send(Screen(t.ONB_DONE.format(time=local.strftime("%H:%M"))))
-    return [done, *await daily.serve_next(tx, now, resend=True)]  # resend: an open question comes again
+    if not after_questions:
+        _set_step(tx, "done")
+        return [done, *await daily.serve_next(tx, now, resend=True)]  # resend: an open question comes again
+    tx.update(setup_step=None)
+    tx.event("onboarding_step", step="settings")
+    return [done, *await daily.waiting_card(tx)]
 
 
 def _nb(tx: LearnerTx) -> Notebook:
@@ -381,9 +411,17 @@ def _nb(tx: LearnerTx) -> Notebook:
     return tx.nb
 
 
+def _step(learner: Learner) -> str | None:
+    """The step whose taps count: of the start, or past it of the settings, where None is none."""
+    return learner.setup_step if learner.onboarding_step == "done" else learner.onboarding_step
+
+
 def _set_step(tx: LearnerTx, step: str) -> None:
-    """Move him on to ``step``, logged."""
-    tx.update(onboarding_step=step)
+    """Move him on to ``step``, of the start or, once he is past it, of the settings, logged."""
+    if tx.learner.onboarding_step == "done":
+        tx.update(setup_step=step)
+    else:
+        tx.update(onboarding_step=step)
     tx.event("onboarding_step", step=step)
 
 
@@ -445,7 +483,7 @@ def _ordered(picked: set[str]) -> tuple[str, ...]:
 async def _screen(tx: LearnerTx, now: datetime) -> Screen:
     """The screen of his current onboarding step; the zones show their clocks at ``now``."""
     learner, t = tx.learner, _texts(tx.learner)
-    step, taught = learner.onboarding_step, _taught(tx.content)
+    step, taught = _step(learner), _taught(tx.content)
     if step == "greeting":
         other = _button(t.BUTTON_OTHER_LANGUAGE, "greeting", _OTHER_LANGUAGE)
         greeting = t.ONB_GREETING if taught == (ENGLISH,) else t.ONB_GREETING_LANGUAGES
@@ -461,8 +499,10 @@ async def _screen(tx: LearnerTx, now: datetime) -> Screen:
     if step == "declared":
         return await _declared_screen(tx)
     if step == "questions":
-        text = "\n\n".join([t.ONB_QUESTIONS, "\n".join(_paces(t))])
-        return Screen(text, (tuple(_button(_NUMBER_SIGNS[n], "questions", n) for n in _QUESTIONS),))
+        parts = [t.ONB_QUESTIONS, "\n".join(_paces(t))]
+        if learner.onboarding_step == "done":  # after his first questions, or again on a later day
+            parts.insert(0, t.SETTINGS_FIRST if _nb(tx).day == 1 else t.SETTINGS_AGAIN)
+        return Screen("\n\n".join(parts), (tuple(_button(_NUMBER_SIGNS[n], "questions", n) for n in _QUESTIONS),))
     if step == "zone":
         return _zone_screen(now, t)
     if step == "time":

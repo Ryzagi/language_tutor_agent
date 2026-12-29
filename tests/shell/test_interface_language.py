@@ -22,7 +22,7 @@ from coach.engine.session import new_notebook
 from coach.flow import daily, onboarding, profile
 from coach.flow.out import Screen, Send
 from coach.render import cards, texts, texts_en, texts_ru
-from coach.render.callbacks import Ans, Menu, Onb
+from coach.render.callbacks import Ans, Menu, Next, Onb
 from coach.render.texts import day as written_day
 from coach.store import stock
 from coach.store.learners import learner_tx
@@ -49,6 +49,7 @@ CYRILLIC = re.compile(r"[Ѐ-ӿ]")
 SCREENS = ["plan", "stats", "profile", "friends", "help"]
 FULL = ["today", "plan", "stats", "words", "friends", "profile", "help"]
 RULE_CARD = "📘 <b>"  # how a rule card, Russian content, begins
+EXPLANATION = "📈 "  # and how the explanation of an answered question does, which holds Russian content too
 BOUNDARY = datetime(2026, 12, 7, 20, 40, tzinfo=UTC)  # make_learner's first boundary: 21:40 in Berlin
 
 
@@ -384,6 +385,8 @@ async def test_a_stranger_whose_telegram_is_english_signs_up_into_english_onboar
         onb("level", "know"),
         onb("declared", "B1"),
         onb("check", "0"),
+    ]
+    settings = [
         onb("questions", "1"),
         onb("fast", "1"),
         onb("time", "grid"),
@@ -392,11 +395,18 @@ async def test_a_stranger_whose_telegram_is_english_signs_up_into_english_onboar
     ]
     for data in taps:
         await harness.tap(STRANGER, data, message_id=harness.last(STRANGER).message_id, language_code="en-US")
+    for n in range(3):
+        question = harness.last(STRANGER)
+        await harness.tap(STRANGER, question.buttons[-2], message_id=question.message_id)
+        if n < 2:
+            await harness.tap(STRANGER, Next().pack(), message_id=question.message_id)
+    for data in settings:
+        await harness.tap(STRANGER, data, message_id=harness.last(STRANGER).message_id, language_code="en-US")
     assert (await learner(harness.pool, STRANGER))["onboarding_step"] == "done"
     shown = harness.chat(STRANGER)
     assert any(s.text == texts_en.ONB_DONE.format(time="21:00") for s in shown)
     for message in shown:
-        if not message.text.startswith(RULE_CARD):
+        if not message.text.startswith((RULE_CARD, EXPLANATION)):
             assert_english(message)
 
 
@@ -454,8 +464,9 @@ async def test_the_placement_test_and_its_resume_menu_come_in_english(harness):
     assert resume.text == texts_en.PLACEMENT_RESUME.format(answered=1, total=10)
     assert_english(resume)
     await harness.tap(STRANGER, resume.buttons[1], message_id=resume.message_id)  # start from the estimate
-    for message in harness.chat(STRANGER)[-2:]:
-        assert_english(message)
+    for message in harness.chat(STRANGER)[-3:]:  # the result, the rule card and the first question
+        if not message.text.startswith(RULE_CARD):
+            assert_english(message)
 
 
 # Between friends: each one reads his own language

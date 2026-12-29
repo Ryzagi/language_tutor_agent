@@ -308,13 +308,14 @@ async def test_a_scripted_learner_lives_30_learner_days(harness: Any, caplog: An
         life.items = {q.item.id: q for q in await placement_pool(conn)}
 
     await say(h, life, "/start")
-    await act(h, life)  # day 1: the start flow, placement, questions a day, zone and time, then the first session
+    await act(h, life)  # day 1: the start flow, placement, the first session, then questions a day, time and zone
     row = await learner(h, life)
     assert row["onboarding_step"] == "done"
     chat = h.chat(life.uid)
     time_screen = next(i for i, s in enumerate(chat) if any(b.startswith("o:time:") for b in s.buttons))
     question = next(i for i, s in enumerate(chat) if any(re.fullmatch(r"(a|r|rp):\d+(:\d+)?", b) for b in s.buttons))
-    assert time_screen < question  # the settings come before the first session
+    assert question < time_screen  # the first session comes before the settings
+    assert row["setup_step"] is None
     await note_reachable(h, life)
     await end_of_day(h, life, 1)
     boundary = row["next_boundary_at"]

@@ -151,15 +151,18 @@ async def test_the_message_is_in_his_interface_language(harness):
     assert harness.last(UID).text == texts_en.COURSE_AWAY.format(language="Spanish")
 
 
-async def test_the_setup_can_be_finished_while_the_language_is_away(harness):
+async def test_the_settings_can_be_told_while_the_language_is_away(harness):
     await load_courses(harness.pool, T0, "es")
     await to_level(harness, "es")
     await tap(harness, onb("level", "beginner"))
     nb = await notebook(harness.pool)
+    async with harness.pool.connection() as conn:  # his first questions are done
+        await conn.execute("update coach.learner set setup_step = 'questions'")
     await load_courses(harness.pool, T0)
     for key, value in (("questions", "3"), ("time", "0900"), ("zone", "Europe/Moscow")):
         await tap(harness, onb(key, value))
-    assert harness.last(UID).text == AWAY and (await learner(harness.pool))["onboarding_step"] == "done"
+    assert harness.last(UID).text == texts_ru.ONB_DONE.format(time="09:00")
+    assert (await learner(harness.pool))["setup_step"] is None
     assert set((await notebook(harness.pool)).progress) == set(nb.progress)
 
 

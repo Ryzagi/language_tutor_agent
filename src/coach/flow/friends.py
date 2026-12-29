@@ -72,6 +72,7 @@ NUDGE_FROM, NUDGE_UNTIL = time(9, 0), time(22, 0)  # on the friend's own clock: 
 FRIENDS_MOST = 50  # the friends a learner may have
 _ALPHABET = string.ascii_lowercase + string.digits
 _PAYLOAD = re.compile(rf"ref_([a-z0-9]{{{CODE_LENGTH}}})")
+_SOURCE = re.compile(r"from_([a-z0-9_]{1,30})")  # the founder's own links: ?start=from_tiktok
 _NAME_LENGTH = 32
 _CODE_DRAWS = 5  # one code taken already is one chance in 36**8 per learner: five draws never all fail
 _NOTICE_KEPT = timedelta(hours=24)  # how long a notice to a friend may wait in the outbox; a nudge is kept less
@@ -163,6 +164,13 @@ def note_name(tx: LearnerTx, first_name: str | None) -> None:
     name = clean_name(first_name)
     if name is not None and name != tx.learner.name:
         tx.update(name=name)
+
+
+def source_in(payload: str | None) -> str | None:
+    """The name of the place a /start payload ``from_<place>`` tells, as the founder named it in the link he put
+    there; None for any other payload."""
+    match = _SOURCE.fullmatch(payload or "")
+    return None if match is None else match[1]
 
 
 async def came_by(tx: LearnerTx, payload: str | None) -> str:

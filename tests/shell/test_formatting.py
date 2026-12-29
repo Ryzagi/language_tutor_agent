@@ -57,11 +57,11 @@ def accepted(screen: Screen) -> None:
     assert not [button.text for row in screen.rows for button in row if "<" in button.text]
 
 
-async def test_the_day_card_plan_stats_profile_help_and_credits(pool, content, contents):
+async def test_the_day_card_plan_stats_profile_and_help(pool, content, contents):
     await make_learner(pool, content, nb=lived_in(content), interests=["general", "custom"], custom_interest="R&D <x>")
     async with learner_tx(pool, contents, TG, T0) as tx:
         shown = [cards.day_card(tx)]
-        for show in (screens.plan, screens.stats, screens.help, screens.credits, profile.show):
+        for show in (screens.plan, screens.stats, screens.help, profile.show):
             (out,) = await show(tx)
             assert isinstance(out, Send)
             shown.append(out.screen)

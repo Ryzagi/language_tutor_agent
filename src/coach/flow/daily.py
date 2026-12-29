@@ -48,6 +48,7 @@ _BUILT = 8  # the option index of the sentence he built
 _BUILD_KIND = "build_sentence"  # what a question to build is called in the founder's analytics
 _LISTEN_KIND = "listen_build"  # and one he builds from its recording
 _COUNTED = frozenset({Purpose.MAIN, Purpose.ONE_MORE})  # an answer to these always moves its theme's counter
+_SETTINGS_ASKED_UNTIL = 3  # the last learner-day the settings he left unanswered are asked at the end of
 
 
 def _nb(tx: LearnerTx) -> Notebook:
@@ -220,7 +221,7 @@ async def serve_next(tx: LearnerTx, now: datetime, *, resend: bool = False) -> l
         header = await first_question_header(tx) if tx.learner.notified_day < _nb(tx).day else ""
         return outs + await question_outs(tx, *got, header=header)
     if tx.learner.day_card_day < _nb(tx).day:  # 3
-        return outs + await day_end(tx)
+        return outs + await _day_end_again(tx)
     if not can_one_more(_nb(tx), tx.content.tmap):  # the day's extra questions are used up, or none can be served
         return [*outs, Send(Screen(t.DAY_DONE_NO_MORE.format(time=_next_time(tx))))]
     more = Button(t.BUTTON_ONE_MORE, More().pack(), colour=BLUE)
@@ -257,6 +258,8 @@ async def answer(
     it, or on an older copy of it is an old button; a question answered before gets its explanation again and counts
     once; one neither open today nor kept from yesterday has expired; one of a language he has left since is not
     answered here. ``ask``: the explanation carries the button that asks the coach a question."""
+    from coach.flow import onboarding  # onboarding imports this module
+
     t = _texts(tx)
     if tx.learner.onboarding_step != "done":  # a question his first session left open before the setup came first
         return [Toast(t.TOAST_OLD_BUTTON)]
@@ -279,7 +282,7 @@ async def answer(
         card = _explanation(tx, sent, sent.option_index, sent.handed_in, serial, line, ask=ask, carded=carded)
         outs: list[Out] = [Edit(message_id, card, await _sound(tx, sent)), Toast(t.TOAST_ALREADY_ANSWERED)]
         if tx.learner.day_card_day < nb.day and set_done:
-            outs += await day_end(tx)
+            outs += await _day_end_again(tx)
         return outs
     if nb.today.open is not None and serial == nb.today.open.serial:
         late = False
@@ -315,6 +318,9 @@ async def answer(
         serial=serial,
         **({"heard": True} if sent.by_ear else {}),
     )
+    if tx.learner.setup_step == onboarding.FIRST and new.today.extras_left and not new.today.extras_deferred:
+        tx.nb = extras_later(new)  # he was promised three questions before the settings; the card offers the extras
+        tx.call("extras_later")
     counter_before: int | None = None
     counter_after: int | None = None
     if sent.purpose in _COUNTED or (
@@ -478,12 +484,42 @@ async def day_end(tx: LearnerTx) -> list[Out]:
     """The day's end once the planned set is used up: the day card, marked shown on his day once Telegram has
     accepted it, the line on his invite's reward when the day brings it, then the level offer that still stands. Logs
     the day completed, and does what a completed day does for his friends (``friends.day_completed``) before the card
-    is drawn, so a freeze it gives him shows on the card."""
-    nb = _nb(tx)
+    is drawn, so a freeze it gives him shows on the card. After his first questions the settings are asked in place of
+    the card, which waits for his time (``waiting_card``); left unanswered they are asked again under the card, in his
+    first days alone."""
+    from coach.flow import onboarding  # onboarding imports this module
+
+    nb, setup = _nb(tx), tx.learner.setup_step
     tx.event("day_completed", day=nb.day)
     told = await friends.day_completed(tx)
+    if setup == onboarding.FIRST:
+        return [*told, *await onboarding.ask_settings(tx, tx.now)]
+    asked = await onboarding.ask_settings(tx, tx.now) if setup is not None and nb.day <= _SETTINGS_ASKED_UNTIL else []
     card = cards.day_card(tx, words_due=(await words.counts(tx)).due)
-    return [Send(card, marks={"day_card_day": nb.day}), *told, *cards.standing_offer(tx)]
+    return [Send(card, marks={"day_card_day": nb.day}), *told, *cards.standing_offer(tx), *asked]
+
+
+async def _day_end_again(tx: LearnerTx) -> list[Out]:
+    """The day's end for one whose card was not shown today: the setting he is asked in place of it, else
+    ``day_end``."""
+    from coach.flow import onboarding  # onboarding imports this module
+
+    if tx.learner.setup_step in onboarding.SETTINGS and _nb(tx).day <= _SETTINGS_ASKED_UNTIL:
+        return [*await onboarding.ask_settings(tx, tx.now)]
+    return await day_end(tx)
+
+
+async def waiting_card(tx: LearnerTx) -> list[Out]:
+    """The day card the settings stood in place of, once he has told his time; nothing on a day whose card he has
+    seen or whose questions are not done, and while his course is away."""
+    nb = _nb(tx)
+    today = nb.today
+    if tx.course_away:
+        return []
+    if tx.learner.day_card_day >= nb.day or today.answered + today.skipped < today.main_slots + today.side_slots:
+        return []
+    card = cards.day_card(tx, words_due=(await words.counts(tx)).due)
+    return [Send(card, marks={"day_card_day": nb.day}), *cards.standing_offer(tx)]
 
 
 def _next_time(tx: LearnerTx) -> str:

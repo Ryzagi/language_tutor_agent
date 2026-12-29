@@ -242,7 +242,7 @@ async def _place(
     tx: LearnerTx, now: datetime, run: Run, level: Level, marks: Mapping[str, ThemeState], *, by_test: bool
 ) -> list[Out]:
     """End ``run`` at ``level``, which the test measured (``by_test``) or he chose. The result comes first; a first run
-    gives him a notebook at ``level`` with ``marks`` and the setup's first screen (``onboarding.begin_setup``), that of
+    gives him a notebook at ``level`` with ``marks`` and his first question (``onboarding.begin_setup``), that of
     a language added later a notebook like it and the first question, as long as he has answered none there, and a
     retake moves his level there when it may be set, with the message of the change."""
     await placement_runs.finish(tx, run.id, level)

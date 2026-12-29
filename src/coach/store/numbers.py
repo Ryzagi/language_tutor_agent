@@ -181,6 +181,15 @@ where kind = 'language_wanted' and at < %(now)s
 group by 1
 order by ever desc, lang
 """
+# How the people of each week came: by an invite, by one of the founder's links, whose place it names, or neither.
+_CAME = """
+select coalesce(data ->> 'source', data ->> 'via') as place,
+  count(*) filter (where at >= %(week)s) as week, count(*) filter (where at < %(week)s) as before
+from coach.event
+where kind = 'signup' and at >= %(before)s and at < %(now)s
+group by 1
+order by week desc, before desc, place
+"""
 _EVENTS = """
 select kind, count(*) filter (where at >= %(week)s) as week, count(*) filter (where at < %(week)s) as before
 from coach.event
@@ -268,6 +277,12 @@ class Wanted:
 
 
 @dataclass(frozen=True)
+class Came:
+    place: str  # invite, direct, link, or the place a link of the founder's names
+    people: Pair
+
+
+@dataclass(frozen=True)
 class Tapped:
     label: str  # one of ``coach.bot.taps.LABELS``
     taps: Pair
@@ -300,6 +315,7 @@ class Numbers:
     own_topic: int = 0
     signed_up: Pair = Pair()
     active: Pair = Pair()  # the learners with an answer
+    came: tuple[Came, ...] = ()  # the week's most first; one who deleted his data since is not in it
     steps: Mapping[str, Pair] = field(default_factory=dict)  # by onboarding step; one nobody reached may be missing
     next_day: Share = Share()
     next_day_before: Share = Share()  # as it stood 7 days ago
@@ -352,6 +368,7 @@ async def read(pool: Pool, now: datetime, *, posthog: bool = False) -> Numbers:
         reported = await _rows(conn, _REPORTED, params)
         wanted = await _rows(conn, _WANTED, params)
         events = await _rows(conn, _EVENTS, params)
+        came = await _rows(conn, _CAME, params)
         tapped = await _rows(conn, _TAPS, params)
         spend = await _rows(conn, _SPEND, params)
         errors = await _rows(conn, _ERRORS, params)
@@ -370,6 +387,7 @@ async def read(pool: Pool, now: datetime, *, posthog: bool = False) -> Numbers:
         own_topic=people["own_topic"],
         signed_up=Pair(people["signed_up"], people["signed_up_before"]),
         active=both(activity, "learners"),
+        came=tuple(Came(row["place"], Pair(row["week"], row["before"])) for row in came if row["place"]),
         steps={row["step"]: _pair(row) for row in steps},
         next_day=next_day,
         next_day_before=next_day_before,

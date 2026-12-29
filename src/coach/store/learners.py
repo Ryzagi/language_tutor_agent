@@ -107,6 +107,7 @@ class Learner:  # one field per column of coach.learner, in column order
     course_done_day: int  # the last learner-day whose set he finished in a language he left that same day
     course_answered_day: int  # and the last one he answered a question in such a language
     sound: bool  # he is sent recordings; he can turn them all off in his profile
+    setup_step: str | None  # what he is still asked after his first questions (coach.flow.onboarding); None: nothing
 
 
 # His row by the columns his fields name, never by a star: psycopg prepares a query on a connection after a few runs,

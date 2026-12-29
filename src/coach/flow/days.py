@@ -82,12 +82,13 @@ async def advance(tx: LearnerTx, now: datetime) -> Catchup:
     return catchup
 
 
-async def reschedule(tx: LearnerTx, local: time, zone: str, now: datetime) -> None:
-    """Store his daily time and zone; ValueError for a zone that ``zone_ok`` rejects. The first boundary is set only
-    during onboarding, when he has none: a later change keeps the boundary already scheduled."""
+async def reschedule(tx: LearnerTx, local: time, zone: str, now: datetime, *, anew: bool = False) -> None:
+    """Store his daily time and zone; ValueError for a zone that ``zone_ok`` rejects. The boundary is set when he has
+    none, and ``anew`` when he first tells his time and zone, which were assumed until then: at least 6 hours away. A
+    later change keeps the boundary already scheduled."""
     if not zone_ok(zone):
         raise ValueError(f"unknown time zone: {zone!r}")
     changes: dict[str, Any] = {"local_time": local, "zone": zone}
-    if tx.learner.next_boundary_at is None:
+    if anew or tx.learner.next_boundary_at is None:
         changes["next_boundary_at"] = first_boundary(local, zone, now)
     tx.update(**changes)

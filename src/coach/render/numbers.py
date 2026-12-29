@@ -13,6 +13,7 @@ from coach.store.numbers import (
     NEXT_DAY_JUDGED,
     WEEK,
     WEEK_LATER_JUDGED,
+    Came,
     Errors,
     ExerciseLine,
     Numbers,
@@ -23,7 +24,7 @@ from coach.store.numbers import (
     Tapped,
 )
 
-LIMIT = 4000  # characters, tags and all; Telegram takes 4096
+LIMIT = 4090  # characters, tags and all; Telegram takes 4096, and does not count the tags
 _MOST_BUTTONS = 12
 # The characters shown of a sentence, the exercises shown of each list and the buttons listed, tried in turn until the
 # message fits: the sentences give way first, then buttons and then exercises. No section is ever left out whole.
@@ -34,6 +35,7 @@ _SIZES: tuple[tuple[int, int, int], ...] = (
     (0, 0, 0),
 )
 _MOST_LOGGERS, _LOGGER_WIDTH = 3, 40  # the loggers named beside the errors, and the characters shown of one
+_MOST_PLACES = 6  # the places people came from that are named
 _MOST_PARTS = 5  # the parts of the AI's cost named, and the languages; the smaller ones are summed as "other"
 _STEPS = (  # each onboarding step in its order, with what it asks
     ("language", "Language"),
@@ -41,10 +43,11 @@ _STEPS = (  # each onboarding step in its order, with what it asks
     ("level", "Level"),
     ("declared", "Naming a level (optional)"),
     ("placement", "Placement test (optional)"),
+    ("done", "First questions"),
     ("questions", "Questions a day"),
     ("time", "Daily time"),
     ("zone", "Time zone"),
-    ("done", "Finished"),
+    ("settings", "All settings"),
 )
 _MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 _LEGEND = (
@@ -77,7 +80,7 @@ def _message(n: Numbers, width: int, most: int, buttons: int) -> str:
             "<b>Learners</b>",
             f"Finished onboarding, in all: {n.finished}",
             f"Signed up: {_both(n.signed_up)}",
-            f"Of those, finished onboarding: {_both(n.steps.get('done', Pair()))}",
+            *_came(n.came),
             f"Answered a question: {_both(n.active)}",
             f"Paused now: {n.paused}",
             f"Blocked the bot now: {n.blocked}",
@@ -128,6 +131,17 @@ def _message(n: Numbers, width: int, most: int, buttons: int) -> str:
         ],
     ]
     return "\n\n".join("\n".join(lines) for lines in sections)
+
+
+def _came(came: Sequence[Came]) -> list[str]:
+    """The places the people of the two weeks came from, the smaller ones summed as "other"."""
+    if not came:
+        return []
+    named = [f"{html.escape(c.place, quote=False)} {_both(c.people)}" for c in came[:_MOST_PLACES]]
+    rest = came[_MOST_PLACES:]
+    if rest:
+        named.append(f"other {_both(Pair(sum(c.people.week for c in rest), sum(c.people.before for c in rest)))}")
+    return [f"Came from: {', '.join(named)}"]
 
 
 def _date(at: datetime) -> str:

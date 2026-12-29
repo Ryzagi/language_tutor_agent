@@ -253,9 +253,8 @@ TIME_NIGHT = "🌙 Night, {time}"
 TIME_OTHER = "Another time"
 ONB_TIME_GRID = "⏰ <b>Choose when to send your questions.</b>"
 ONB_DONE = (
-    "✅ <b>All set.</b>\nYour first grammar topic starts right now: three questions today, and from tomorrow as many as you "
-    "chose.\nThe question of the day will come at <b>{time}</b> your time. You can change the time, the number of "
-    "questions and everything else in your profile: it's in /menu."
+    "✅ <b>All set.</b>\nThe question of the day will come at <b>{time}</b> your time. You can change the time, the "
+    "number of questions and everything else in your profile: it's in /menu."
 )
 CMD_MENU = "Menu: today's question, plan, profile and everything else"
 
@@ -331,7 +330,6 @@ HELP = (
     "“Report a problem”.\n\n"
     "This isn't a full {language} course: it's daily practice that helps grammar stick. "
     "Your level here is the bot's estimate for grammar and word usage, not a certificate.\n\n"
-    "<i>The exercises were written with the help of AI and checked.</i>\n\n"
     "<i>To make the bot better, your button taps, answers and settings (level, interests, languages) are recorded in "
     "the analytics service PostHog under a random number: without your name, your Telegram account or anything you "
     "type. The kinds of messages the bot sent you (a question, a reminder or a notice) are recorded there too, but not "
@@ -340,14 +338,6 @@ HELP = (
     "A level has 40 topics. If you answer every day, it takes about 3.5 years at 1 question a day, about 11 months "
     "at 3, about 6 months at 5 and about 3 months at 10. A real language level takes roughly 100 to 200 hours of "
     "lessons with a teacher or a course, and a few minutes a day add up to 6 to 30 hours a year.</blockquote>"
-)
-HELP_BUTTON_CREDITS = "Sources"
-CREDITS = (
-    "📚 <b>Sources</b>\n"
-    "The bot is written in Python with the aiogram, FastAPI and psycopg libraries, and its data is kept in PostgreSQL."
-    "\n\n"
-    "The current exercises are a trial set: they were written for this bot alone, with no outside materials.\n\n"
-    "<i>Once the exercises draw on open dictionaries and grammar lists, links to them will appear here.</i>"
 )
 
 # Task 26
@@ -520,7 +510,9 @@ DAY_CARD_FREEZES = "🥶 Freezes in reserve: <b>{freezes}</b>"
 
 # Task R2
 
-ONB_SETTINGS_LEFT = "<i>Two quick settings left: how many questions a day, and when to send them.</i>"
+ONB_FIRST_QUESTIONS = "✏️ <b>Let's start with three questions.</b> You'll choose the time and how many a day after them."
+SETTINGS_FIRST = "🏁 <b>Your first questions are done!</b>\nNow choose how many questions to get and when."
+SETTINGS_AGAIN = "⚙️ <b>Shall we set this up for you?</b>\nFor now, questions come at the time you first started."
 
 # Language and the interests menu (2026-12-09)
 

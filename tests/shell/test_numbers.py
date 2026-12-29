@@ -18,6 +18,7 @@ from coach.render import texts_en, texts_ru
 from coach.settings import Settings
 from coach.store.forward import Forwarded
 from coach.store.numbers import (
+    Came,
     Errors,
     ExerciseLine,
     Numbers,
@@ -127,6 +128,17 @@ async def test_the_people_and_their_onboarding(pool, content):
         "declared": Pair(1, 0),
         "done": Pair(1, 0),
     }
+
+
+async def test_where_the_people_of_the_two_weeks_came_from(pool, content):
+    came = [("invite", None, 1), ("link", "tiktok", 1), ("link", "tiktok", 2), ("link", "tiktok", 8), ("link", None, 9)]
+    for uid, (via, source, days) in enumerate(came, start=1):
+        learner = await make_learner(pool, content, tg_user_id=uid)
+        await event(pool, learner.id, NOW - days * DAY, "signup", language_code="ru", via=via, source=source)
+    old = await make_learner(pool, content, tg_user_id=9)  # from before the bot kept how one came
+    await event(pool, old.id, NOW - DAY, "signup", language_code="ru")
+    n = await read(pool, NOW)
+    assert n.came == (Came("tiktok", Pair(2, 1)), Came("invite", Pair(1, 0)), Came("link", Pair(0, 1)))
 
 
 async def test_the_activity_on_both_sides_of_the_weeks_edge(pool, content):
@@ -344,7 +356,12 @@ FULL = Numbers(
     own_topic=6,
     signed_up=Pair(12, 8),
     active=Pair(20, 18),
-    steps={"language": Pair(11, 8), "done": Pair(7, 5)},
+    came=(
+        *(Came(place, Pair(2, 1)) for place in ("tiktok", "invite", "direct", "vk", "blog", "link")),
+        Came("chat", Pair(1, 0)),
+        Came("forum", Pair(0, 2)),
+    ),
+    steps={"language": Pair(11, 8), "done": Pair(7, 5), "settings": Pair(6, 5)},
     next_day=Share(5, 12),
     next_day_before=Share(4, 9),
     week_later=Share(1, 4),
@@ -371,7 +388,9 @@ def test_the_message_from_fixed_numbers():
         "14 Dec 2026 to 21 Dec 2026. In brackets: the 7 days before.",
         "Finished onboarding, in all: 30",
         "Signed up: 12 (8)",
-        "Of those, finished onboarding: 7 (5)",
+        "Came from: tiktok 2 (1), invite 2 (1), direct 2 (1), vk 2 (1), blog 2 (1), link 2 (1), other 1 (2)",
+        "First questions: 7 (5)",
+        "All settings: 6 (5)",
         "Interests: 0 (0)",
         "Next day: 5 of 12, 42% (4 of 9, 44%)",
         "A week later: 1 of 4, 25% (nobody to judge yet)",
@@ -399,6 +418,7 @@ def test_the_message_stays_under_the_limit_with_large_numbers():
         **dict.fromkeys(("signed_up", "active", "answers", "right", "wrong", "dont_know", "learner_days"), pair),
         **dict.fromkeys(("next_day", "next_day_before", "week_later", "week_later_before"), share),
         steps={step: pair for step, _ in render._STEPS},
+        came=(Came("x" * 30, pair),) * 9,
         low=(line,) * 5,
         misleading=(line,) * 5,
         reports=pair,

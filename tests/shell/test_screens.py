@@ -24,7 +24,6 @@ from tests.shell.conftest import T0, make_learner
 
 TG = 1001
 HELP = texts_ru.HELP.format(language="английского")
-CREDITS = Misc(k="credits", v="1").pack()
 
 
 def ids(content: Content, level: Level) -> list[str]:
@@ -281,11 +280,9 @@ async def test_stats_ranks_the_top_families_of_the_last_two_weeks(pool, content,
     assert texts_ru.STATS_NONE not in stats.screen.text
 
 
-async def test_help_carries_the_credits_button_and_credits_answer_it(pool, content, contents):
+async def test_help_names_the_menu_and_its_buttons(pool, content, contents):
     await make_learner(pool, content)
-    button = Button(texts_ru.HELP_BUTTON_CREDITS, CREDITS)
-    assert await shown(pool, contents, screens.help) == [Send(Screen(HELP, rows=((button,),)))]
-    assert await shown(pool, contents, screens.credits) == [Send(Screen(texts_ru.CREDITS))]
+    assert await shown(pool, contents, screens.help) == [Send(Screen(HELP))]
     assert "/menu" in texts_ru.HELP  # the one command, and under it every button of the menu by its word
     assert all(
         word in texts_ru.HELP
@@ -293,7 +290,7 @@ async def test_help_carries_the_credits_button_and_credits_answer_it(pool, conte
     )
 
 
-async def test_plan_stats_help_and_credits_through_the_bot(harness):
+async def test_plan_stats_and_help_through_the_bot(harness):
     await make_learner(harness.pool, harness.content)
     await harness.say(TG, "/plan")
     assert texts_ru.PLAN_LEVEL.format(level="B1") in harness.last(TG).text
@@ -302,10 +299,10 @@ async def test_plan_stats_help_and_credits_through_the_bot(harness):
     assert harness.last(TG).text.endswith(texts_ru.STATS_NONE)
     await harness.say(TG, "/help")
     help_ = harness.last(TG)
-    assert (help_.text, help_.buttons) == (HELP, [CREDITS])
-    methods = await harness.tap(TG, CREDITS, message_id=help_.message_id)
-    assert any(isinstance(m, AnswerCallbackQuery) for m in methods)
-    assert harness.last(TG).text == texts_ru.CREDITS
+    assert (help_.text, help_.buttons) == (HELP, [])
+    methods = await harness.tap(TG, "x:credits:1", message_id=help_.message_id)  # the Sources button there was
+    assert [m.text for m in methods if isinstance(m, AnswerCallbackQuery)] == [texts_ru.TOAST_OLD_BUTTON]
+    assert harness.last(TG).message_id == help_.message_id
 
 
 @pytest.mark.parametrize("command", ["/plan", "/stats"])
