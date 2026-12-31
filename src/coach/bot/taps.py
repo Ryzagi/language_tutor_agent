@@ -53,7 +53,8 @@ _ONE: dict[type[CallbackData], str] = {  # a class that is one button, whatever 
     More: "one_more",
     Hard: "too_hard",
     Easy: "too_easy",
-    Tile: "build",  # never recorded: a word is part of an answer, and the answer is (``coach.bot.board``)
+    Tile: "build",  # a word is part of an answer and is not recorded, but for one tapped after the answer was given in
+    # the phone app (``coach.bot.board``)
 }
 _OFFERS: dict[type[CallbackData], tuple[str, str]] = {  # the two buttons of an offer: v = 1, then any other v
     Down: ("level_down", "level_down.stay"),
@@ -137,6 +138,7 @@ _VALUES: dict[tuple[type[CallbackData], str, str], str] = {  # buttons told apar
     (Prof, "pause", "0"): "profile.resume",
     (Misc, "en", "1"): "english.accept",
     (Misc, "en", "0"): "english.decline",
+    (Misc, "phones", "out"): "app.sign_out",
     (Misc, "del", "ask"): "delete.open",
     (Misc, "del", "no"): "delete.keep",
     (Misc, "del", "yes"): "delete.confirm",  # never stored: his events go with him

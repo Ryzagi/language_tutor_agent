@@ -295,6 +295,18 @@ def test_the_front_shows_the_sentence_as_the_explanation_does_and_never_its_tran
     assert "He is in." in front.text and "отделе" not in front.text
 
 
+def test_a_word_from_a_reply_comes_with_what_was_said_before_it():
+    """The word is often of the line he replied to: «flight» was shown with "Yes, but I am very tired." alone."""
+    said = replace(
+        exercise(gloss="flight — полёт", kind=ExerciseKind.PICK_REPLY, full="Yes, but I am <very> tired."),
+        sentence="Did you have a good flight & a nap?",
+    )
+    front = render.front_screen(Word(7, "flight", "полёт", 1, 0, 3, False), said, 1, 2, 0, texts_ru)
+    assert_telegram_html(front.text)
+    quoted = "Did you have a good flight &amp; a nap?\n<b>Yes, but I am &lt;very&gt; tired.</b>"
+    assert markup.quote(quoted) in front.text
+
+
 @BOTH
 async def test_a_full_review_in_one_message(harness, code, t):
     learner = await make_learner(harness.pool, harness.content, language_code=code)

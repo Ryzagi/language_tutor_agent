@@ -121,6 +121,18 @@ async def test_a_topic_another_learner_still_has_keeps_its_text(harness):
     assert await topic(harness.pool) == before
 
 
+async def test_a_topic_he_had_before_goes_with_him_too(harness):
+    await make_learner(harness.pool, harness.content, interests=["general", "custom"], custom_interest="Gardening")
+    await make_learner(harness.pool, harness.content, tg_user_id=1002, custom_interest="chess")
+    await store_screened_topic(harness.pool)  # typed before the garden: nothing leads from him to it any more
+    async with harness.pool.connection() as conn:
+        await ensure_topics(conn, ["Gardening", "Chess"], T0)
+    await harness.say(1001, "/profile")
+    await harness.tap(1001, YES, message_id=harness.last(1001).message_id)
+    left = await fetch(harness.pool, "select text, reason from coach.topic order by text")
+    assert left == [{"text": text, "reason": None} for text in ("", "", "Chess")]
+
+
 async def test_yes_deletes_all_his_rows_even_when_the_tap_crosses_a_day_boundary(harness):
     learner = await make_learner(harness.pool, harness.content)
     await harness.say(1001, "/today")

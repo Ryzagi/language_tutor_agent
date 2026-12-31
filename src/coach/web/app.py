@@ -10,6 +10,9 @@ By long polling, the process asks Telegram for its updates as ``coach.bot.poll``
 exist. An update once fetched is not delivered again. Should the polling end by itself, the bot would hear nothing while
 the process looks alive: ``/health`` then answers 503 and the process stops, so that Docker starts it again.
 
+The phone app's interface (``coach.api``) stands under /v1 while COACH_APP_LIMIT is set, on the same database; without
+the setting there is no such path. The page on people's data, /privacy, is there while COACH_CONTACT is set.
+
 Run with ``PYTHONPATH=src python -m coach.web.app``; the settings come from the environment over ``.env``."""
 
 import asyncio
@@ -33,6 +36,9 @@ from aiogram.types import Update
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 
+from coach.api import privacy
+from coach.api.app import World
+from coach.api.app import build as build_api
 from coach.bot import asking
 from coach.bot.app import ALLOWED_UPDATES, Deps, bot_username, build_dispatcher, set_commands, system_seed
 from coach.bot.sender import Sender
@@ -50,11 +56,13 @@ DRAIN_IDLE_SECONDS = 5.0  # after a pass that sent nothing: what the worker queu
 SECRET_HEADER = "X-Telegram-Bot-Api-Secret-Token"
 
 # Shutdown, in seconds. Docker kills the process 10 seconds after it asked it to stop. In turn: uvicorn waits for the
-# requests in hand (the updates, by webhook; the health check alone, by long polling), long polling ends, the answers
-# to learners' questions end (``coach.bot.asking``: 3.5, only while they are on), the drain stops, the bot's session
-# (0.25) and the pool close. At the very most about 6.9 seconds by webhook and 8.6 by long polling with the questions on,
-# 6.4 and 8.1 with them off.
+# requests in hand (the updates, by webhook; the health check alone, by long polling; and those of the phone app while its
+# interface is on), long polling ends, the answers to learners' questions end (``coach.bot.asking``: 3.5, only while they
+# are on), the drain stops, the bot's session (0.25) and the pool close. At the very most about 6.9 seconds by webhook and
+# 8.6 by long polling with the questions on, 6.4 and 8.1 with them off. The interface adds nothing by webhook and one
+# second by long polling: 9.6, and 9.1 with the questions off.
 HEALTH_REQUESTS_SHUTDOWN_SECONDS = 1
+APP_REQUESTS_SHUTDOWN_SECONDS = 2  # by long polling with the interface on, whose requests need their time too
 UPDATES_SHUTDOWN_SECONDS = 5  # how long shutdown waits for the updates in hand, by webhook and by long polling
 UPDATES_SHUTDOWN_ASK_SECONDS = 2  # the same while learners' questions are on, whose answers need their time too
 POLLING_END_SECONDS = 0.75  # and for the polling itself to end beyond that
@@ -167,7 +175,7 @@ def create_app(
             await errors_stop
             await pool.close(timeout=POOL_SHUTDOWN_SECONDS)
 
-    app = FastAPI(lifespan=lifespan)
+    app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 
     if webhook:  # without one there is no secret to check, so nothing that reaches the port may hand the bot an update
         secret = webhook.secret
@@ -202,6 +210,26 @@ def create_app(
         assert row is not None
         return JSONResponse({"ok": True, "content_version": row["version"], "mode": mode})
 
+    if settings.app_limit is not None:
+        limit = settings.app_limit
+
+        def world() -> World:
+            deps: Deps = app.state.deps
+            return World(
+                pool=deps.pool,
+                contents=deps.contents,
+                clock=deps.clock,
+                limit=limit,
+                min_version=settings.app_min_version,
+                bot=f"https://t.me/{deps.bot_username}?start=app",
+                audio_url=lambda request: settings.audio_url,
+            )
+
+        app.mount("/v1", build_api(world))
+
+    if settings.contact is not None:
+        app.add_route(privacy.PATH, privacy.endpoint(settings.contact), methods=["GET"])
+
     return app
 
 
@@ -217,6 +245,13 @@ def _webhook(settings: Settings) -> _Webhook | None:
         )
         raise SettingsError(f"{missing} is not set but {given} is: a webhook needs both, long polling neither")
     return None
+
+
+def _requests_wait(settings: Settings) -> int:
+    """How long uvicorn waits at shutdown for the requests in hand."""
+    if _webhook(settings):
+        return _updates_wait(asking=asking.desk_off(settings) is None)
+    return HEALTH_REQUESTS_SHUTDOWN_SECONDS if settings.app_limit is None else APP_REQUESTS_SHUTDOWN_SECONDS
 
 
 def _updates_wait(*, asking: bool) -> int:
@@ -243,9 +278,7 @@ def _terminate() -> None:
 def serve(settings: Settings, port: int) -> None:
     """Runs the app until the process is asked to stop. uvicorn by itself would wait for the requests in hand without
     end."""
-    updates_wait = _updates_wait(asking=asking.desk_off(settings) is None)
-    wait = updates_wait if _webhook(settings) else HEALTH_REQUESTS_SHUTDOWN_SECONDS
-    uvicorn.run(create_app(settings), host="0.0.0.0", port=port, timeout_graceful_shutdown=wait)
+    uvicorn.run(create_app(settings), host="0.0.0.0", port=port, timeout_graceful_shutdown=_requests_wait(settings))
 
 
 if __name__ == "__main__":

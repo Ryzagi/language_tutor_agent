@@ -25,6 +25,7 @@ from coach.engine.levels import Level
 from coach.engine.notebook import (
     Answer,
     AnswerKind,
+    LevelCounters,
     LevelUpCheck,
     Outcome,
     Purpose,
@@ -454,7 +455,7 @@ async def test_after_a_wrong_last_planned_answer_the_day_card_leads_to_the_quest
         sent = await stock.get_sent(tx, extra.sent_serial)
     assert sent.purpose is Purpose.EXTRA
     outs, _ = await tap(pool, contents, T0 + timedelta(minutes=2), sent.serial, right(sent.exercise))
-    assert leads_on(outs) == [[texts_ru.BUTTON_NEXT, texts_ru.BUTTON_LATER]]  # no card follows: it leads on itself
+    assert leads_on(outs) == [[texts_ru.BUTTON_NEXT]]  # no card follows, and nothing would come before the other extra
 
 
 @pytest.mark.parametrize("case", ["unknown", "run", "main"])
@@ -917,6 +918,15 @@ async def test_day_end_sends_the_marked_card_and_the_standing_offer_and_logs_the
         pool, "select data from coach.event where learner_id = %s and kind = 'day_completed'", learner.id
     )
     assert [row["data"] for row in rows] == [{"day": 1}]
+
+
+async def test_an_offer_the_last_planned_answer_brings_comes_once_under_the_card(pool, content, contents):
+    nb = replace(new_notebook(Level.B1, content.tmap), day=8, counters=LevelCounters(down=100))
+    await make_learner(pool, content, nb=replace(nb, today=replace(nb.today, served_main=2, answered=2)))
+    q, ex = await serve(pool, contents, T0)
+    outs, after = await tap(pool, contents, T0, q.sent_serial, wrong(ex))
+    assert after.move_down_offered
+    assert [out.marks for out in outs[1:]] == [{"day_card_day": 8}, {"offer_day": 8}]
 
 
 async def test_the_last_planned_answer_brings_the_card_and_a_repeat_tap_brings_it_back(pool, content, contents):

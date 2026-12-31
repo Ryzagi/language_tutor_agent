@@ -15,8 +15,10 @@ x-service: &service
   logging:
     driver: json-file
     options:
-      max-size: 10m
-      max-file: "3"
+      # Under 7 days of lines, even while nobody writes to the bot: each process then still logs some 0.75 MB a day (the
+      # health checks, the ticks). 7 days are what the bot, the app and /privacy promise to one who deletes his data.
+      max-size: 1m
+      max-file: "4"
 
 services:
   web:

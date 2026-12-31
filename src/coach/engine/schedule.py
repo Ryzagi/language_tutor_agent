@@ -1,7 +1,14 @@
 """When a learner's daily notification next falls, at a local time in a named time zone, across clock changes."""
 
 from datetime import UTC, datetime, time, timedelta
+from functools import cache
 from zoneinfo import ZoneInfo, available_timezones
+
+
+@cache
+def _installed() -> frozenset[str]:
+    """The names of the time zones, read once: they stand in some hundreds of files."""
+    return frozenset(available_timezones())
 
 
 def zone_ok(zone: str) -> bool:
@@ -9,7 +16,7 @@ def zone_ok(zone: str) -> bool:
 
     Exact-case membership, so it never raises: a folder such as ``"Europe"``, a key in the wrong case (which a
     case-insensitive file system would load and a Linux server would reject), ``""`` and unknown names are all False."""
-    return zone in available_timezones()
+    return zone in _installed()
 
 
 def next_notification(local: time, zone: str, after: datetime) -> datetime:

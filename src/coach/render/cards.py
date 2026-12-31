@@ -30,7 +30,7 @@ from coach.engine.notebook import LevelUpCheck, Notebook, Purpose, SideKind, pro
 from coach.engine.plan import active, effective_questions
 from coach.engine.rules import RULES
 from coach.engine.streak import close_day
-from coach.flow.out import BLUE, Button, Out, Screen, Send
+from coach.flow.out import BLUE, Button, Screen, Send
 from coach.render import markup, texts
 from coach.render.callbacks import Down, Easy, Hard, More, PassChoice, TestOut, Up, Wd
 from coach.store.learners import LearnerTx
@@ -154,14 +154,16 @@ def day_card(tx: LearnerTx, *, words_due: int = 0) -> Screen:
     return Screen("\n\n".join(parts), rows)
 
 
-def standing_offer(tx: LearnerTx) -> list[Out]:
-    """The level offers that still stand, shown at most once a learner-day: the move down while it is offered, then
-    the level-up check while it is offered and its first question is not open. Each is marked shown on his day once
-    Telegram has accepted it."""
+def standing_offer(tx: LearnerTx) -> list[Send]:
+    """The level offers that still stand (``offers``), shown at most once a learner-day."""
+    return [] if tx.learner.offer_day >= _nb(tx).day else offers(tx)
+
+
+def offers(tx: LearnerTx) -> list[Send]:
+    """The level offers that still stand: the move down while it is offered, then the level-up check while it is
+    offered and its first question is not open. Each is marked shown on his day once Telegram has accepted it."""
     nb = _nb(tx)
-    if tx.learner.offer_day >= nb.day:
-        return []
-    outs: list[Out] = []
+    outs: list[Send] = []
     if nb.move_down_offered:
         to = below(nb.level)
         assert to is not None, "no move down is offered at the lowest level"

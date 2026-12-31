@@ -9,13 +9,16 @@ is adopted when the language is back.
 
 The row is locked ``for no key update``: his own transactions still run one after the other, while another learner's
 transaction may insert a row that refers to his (a friendship, a notice queued for him) without waiting for his. Only
-deleting him, or giving him his invite code, takes the stronger lock, until that transaction ends."""
+deleting him, or giving him his invite code, takes the stronger lock, until that transaction ends.
+
+A learner who started in the phone app (``app_sign_up_tx``) has neither a Telegram user nor a chat. Whatever leads to a
+message in Telegram leaves him out in its own query."""
 
 import dataclasses
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
-from datetime import datetime, time
+from datetime import datetime, time, timedelta
 from typing import Any
 from uuid import UUID
 
@@ -28,7 +31,7 @@ from coach.engine.codec import CODEC_VERSION, notebook_from_json, notebook_to_js
 from coach.engine.levels import Level
 from coach.engine.notebook import Notebook
 from coach.engine.streak import give_freeze
-from coach.store.content import ContentCache, ContentError
+from coach.store.content import ContentCache, ContentError, PooledItem
 from coach.store.db import Conn, Pool
 
 _CREATE = (
@@ -63,8 +66,8 @@ _SIGN_UP_LOCK = 0x636F616368  # "coach": the advisory lock that lets one limited
 @dataclass(frozen=True)
 class Learner:  # one field per column of coach.learner, in column order
     id: int
-    tg_user_id: int
-    chat_id: int
+    tg_user_id: int | None  # None, as is his chat, for a learner who started in the phone app
+    chat_id: int | None
     language_code: str | None
     lang: str
     created_at: datetime
@@ -115,15 +118,50 @@ class Learner:  # one field per column of coach.learner, in column order
 _COLUMNS = sql.SQL(", ").join(sql.Identifier(f.name) for f in dataclasses.fields(Learner))
 _BY_TG_USER = sql.SQL("select {} from coach.learner where tg_user_id = %s for no key update").format(_COLUMNS)
 _BY_ID = sql.SQL("select {} from coach.learner where id = %s for no key update").format(_COLUMNS)
+_CREATE_IN_APP = sql.SQL(
+    "insert into coach.learner (language_code, zone, created_at) values (%s, %s, %s) returning {}"
+).format(_COLUMNS)
+# The learners who started in the app, and how many of them came within the hour. One who has left the start behind for
+# a day holds no place: whoever only opened the app is not a learner. One who deleted himself within the hour counts as
+# one who came, so that signing up and deleting in turns is no way around that limit.
+_IN_APP = """
+select count(*) filter (where l.created_at > %(day)s or n.learner_id is not null) as learners,
+  count(*) filter (where l.created_at > %(hour)s)
+    + (select count(*) from coach.event where kind = %(deleted)s and at > %(hour)s) as lately
+from coach.learner l left join coach.notebook n on n.learner_id = l.id
+where l.tg_user_id is null
+"""
+_Row = dict[str, Any]
+_Find = Callable[[Conn], Awaitable[_Row | None]]  # a learner's row, held by the transaction; None: nobody to open
 
 
 @dataclass(frozen=True)
 class NewLearner:
-    """A stranger to sign up. With ``limit`` he is signed up only while fewer learners than that exist (§21)."""
+    """A stranger to sign up. With ``limit`` he is signed up only while fewer learners of the bot than that exist
+    (§21)."""
 
     chat_id: int
     language_code: str | None
     limit: int | None = None
+
+
+@dataclass(frozen=True)
+class NewAppLearner:
+    """A stranger who starts in the phone app, without Telegram. He is signed up only while fewer than ``limit`` such
+    learners exist, and while fewer than ``an_hour`` of them came in the last hour."""
+
+    language_code: str
+    zone: str | None
+    limit: int
+    an_hour: int
+
+
+class SignUpRefused(Exception):
+    """Nobody may start in the app now: there are as many learners as may be (``full``), or too many came just now."""
+
+    def __init__(self, *, full: bool) -> None:
+        super().__init__("no place left" if full else "too many sign-ups in an hour")
+        self.full = full
 
 
 @dataclass(eq=False)
@@ -137,6 +175,8 @@ class LearnerTx:
     nb: Notebook | None
     catchup: Any = None  # a days.Catchup, set by days.advance
     map_version: int = 0  # what his notebook is stored with
+    test_items: dict[str, dict[str, PooledItem]] = field(default_factory=dict, init=False, repr=False)  # by language,
+    # the placement pools read in this transaction (``coach.flow.placement``)
     _changed: set[str] = field(default_factory=set, init=False, repr=False)
     _calls: list[tuple[str, dict[str, Any]]] = field(default_factory=list, init=False, repr=False)
     _events: list[tuple[str, dict[str, Any]]] = field(default_factory=list, init=False, repr=False)
@@ -174,7 +214,7 @@ async def learner_tx(
     """The transaction on the learner with this Telegram user id, or None for a stranger; with ``create`` a stranger
     is signed up first, unless ``create.limit`` learners exist already: then nobody is created and None is yielded.
     Raises ``ContentError`` when his notebook is on a newer map than any content stored."""
-    async with _transaction(pool, contents, _BY_TG_USER, tg_user_id, now, create) as tx:
+    async with _transaction(pool, contents, lambda conn: _of_telegram(conn, tg_user_id, now, create), now) as tx:
         yield tx
 
 
@@ -183,7 +223,18 @@ async def by_id_tx(
     pool: Pool, contents: ContentCache, learner_id: int, now: datetime
 ) -> AsyncIterator[LearnerTx | None]:
     """The transaction on the learner with this row id, or None when there is none."""
-    async with _transaction(pool, contents, _BY_ID, learner_id, now, None) as tx:
+    async with _transaction(pool, contents, lambda conn: _one(conn, _BY_ID, (learner_id,)), now) as tx:
+        yield tx
+
+
+@asynccontextmanager
+async def app_sign_up_tx(
+    pool: Pool, contents: ContentCache, new: NewAppLearner, now: datetime
+) -> AsyncIterator[LearnerTx]:
+    """The transaction on a learner just signed up in the app. Raises ``SignUpRefused``, with nobody created, when none
+    may start there now."""
+    async with _transaction(pool, contents, lambda conn: _of_app(conn, new, now), now) as tx:
+        assert tx is not None, "a sign-up gives a row or raises"
         yield tx
 
 
@@ -197,9 +248,20 @@ async def stored_language_code(pool: Pool, tg_user_id: int, *, stranger: str | N
 
 
 async def count(conn: Conn) -> int:
-    row = await (await conn.execute("select count(*) as n from coach.learner")).fetchone()
+    """How many learners the bot has. Those who started in the app are not among them: they never take a place of its
+    closed beta."""
+    row = await (await conn.execute("select count(*) as n from coach.learner where tg_user_id is not null")).fetchone()
     assert row is not None
     return int(row["n"])
+
+
+async def count_in_app(conn: Conn, now: datetime) -> tuple[int, int]:
+    """How many learners started in the app, without Telegram, and hold a place there, and how many came within the
+    hour, the accounts deleted in it among these."""
+    params = {"day": now - timedelta(days=1), "hour": now - timedelta(hours=1), "deleted": ACCOUNT_DELETED}
+    row = await (await conn.execute(_IN_APP, params)).fetchone()
+    assert row is not None, "an aggregate always gives one row"
+    return int(row["learners"]), int(row["lately"])
 
 
 async def note_first_answer(tx: LearnerTx, theme_id: str, right: bool) -> None:
@@ -226,23 +288,41 @@ async def mark_shown(pool: Pool, learner_id: int, **days: int) -> None:
         await conn.execute(query, [*days.values(), learner_id])
 
 
+async def _one(conn: Conn, query: sql.Composed, params: tuple[Any, ...]) -> _Row | None:
+    return await (await conn.execute(query, params)).fetchone()
+
+
+async def _of_telegram(conn: Conn, tg_user_id: int, now: datetime, create: NewLearner | None) -> _Row | None:
+    """The row of the learner with this Telegram user id, as ``learner_tx`` says."""
+    row = await _one(conn, _BY_TG_USER, (tg_user_id,))
+    if row is None and create is not None and create.limit is not None:
+        # One limited sign-up at a time, held to the commit, so the count cannot be passed by two at once.
+        await conn.execute("select pg_advisory_xact_lock(%s)", (_SIGN_UP_LOCK,))
+        row = await _one(conn, _BY_TG_USER, (tg_user_id,))  # signed up while this one waited
+        if row is None and await count(conn) >= create.limit:
+            return None
+    if row is None and create is not None:
+        await conn.execute(_CREATE, (tg_user_id, create.chat_id, create.language_code, now))
+        row = await _one(conn, _BY_TG_USER, (tg_user_id,))
+    return row
+
+
+async def _of_app(conn: Conn, new: NewAppLearner, now: datetime) -> _Row | None:
+    """The row of a learner just signed up in the app, one sign-up at a time as in ``_of_telegram``."""
+    await conn.execute("select pg_advisory_xact_lock(%s)", (_SIGN_UP_LOCK,))
+    learners, lately = await count_in_app(conn, now)
+    if learners >= new.limit or lately >= new.an_hour:
+        raise SignUpRefused(full=learners >= new.limit)
+    return await _one(conn, _CREATE_IN_APP, (new.language_code, new.zone, now))
+
+
 @asynccontextmanager
 async def _transaction(
-    pool: Pool, contents: ContentCache, select: sql.Composed, key: int, now: datetime, create: NewLearner | None
+    pool: Pool, contents: ContentCache, find: _Find, now: datetime
 ) -> AsyncIterator[LearnerTx | None]:
     async with pool.connection() as conn, conn.transaction():
         content = await contents.get(conn)
-        row = await (await conn.execute(select, (key,))).fetchone()
-        if row is None and create is not None and create.limit is not None:
-            # One limited sign-up at a time, held to the commit, so the count cannot be passed by two at once.
-            await conn.execute("select pg_advisory_xact_lock(%s)", (_SIGN_UP_LOCK,))
-            row = await (await conn.execute(select, (key,))).fetchone()  # signed up while this one waited
-            if row is None and await count(conn) >= create.limit:
-                yield None
-                return
-        if row is None and create is not None:
-            await conn.execute(_CREATE, (key, create.chat_id, create.language_code, now))
-            row = await (await conn.execute(select, (key,))).fetchone()
+        row = await find(conn)
         if row is None:
             yield None
             return
@@ -327,7 +407,7 @@ def _take_pending_freezes(tx: LearnerTx) -> None:
     tx.event("invite_freezes", pending=pending, added=added)
 
 
-def _learner(row: dict[str, Any]) -> Learner:
+def _learner(row: _Row) -> Learner:
     """His row as a ``Learner``, from the columns it has fields for: a column a migration added before the code that
     knows it is left out, so the old code still runs on the new table. A column it needs and the row lacks: KeyError."""
     values = {f.name: row[f.name] for f in dataclasses.fields(Learner)}

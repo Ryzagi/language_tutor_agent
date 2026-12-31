@@ -168,7 +168,8 @@ Each `docker compose` command runs in `~/pocket-coach` after `export IMAGE="$(ca
 holds the version that runs.
 
 - **Logs**: `docker compose logs -f --tail 100 web worker`. A deploy that did not become healthy leaves its logs in
-  `failed-deploy.log`.
+  `failed-deploy.log`, until a later one does. The logs hold less than 7 days, as the bot promises to those who delete
+  their data (`compose.yaml`), and each deploy starts them anew.
 - **After changing `.env`**: the containers read it only when they are created, so create them again:
   `docker compose up -d --force-recreate`.
 - **Roll back to an earlier commit**: Actions, Deploy, Run workflow, with the commit's full SHA in "commit". It is
@@ -250,6 +251,9 @@ example.com {
 }
 ```
 
+With each request Caddy passes on the address it comes from (`X-Forwarded-For`). The phone app's interface counts
+strangers by it, so another proxy in Caddy's place must send it too: without it they all count as one.
+
 ### The two lines of `.env`
 
 As the deploy user (`sudo -iu deploy`, then `cd ~/pocket-coach && nano .env`), fill in the two empty lines:
@@ -324,3 +328,31 @@ The worker's log says, at each night's end, how it ended (`finished`, `budget`, 
 night's report, including what each pool spent: `docker compose logs --tail 200 worker`. To run tonight's night once
 by hand (it does nothing when it has ended already, or while the worker is writing it):
 `docker compose run --rm worker python -m coach.pipeline.night --allow-remote`.
+
+## 10. Later: the phone app
+
+The app reaches the coach at a public HTTPS address: the hostname and the Caddy block of section 8, which serve it with
+or without a webhook. To give out nothing but what the app needs, forward its interface and the page on people's data
+alone, and `/telegram`, where the webhook arrives; without one nothing answers there:
+
+```
+bot.example.com {
+	@app path /v1/* /privacy /telegram
+	handle @app {
+		reverse_proxy 127.0.0.1:8080
+	}
+}
+```
+
+Then turn both on with two lines in `.env`, and create the containers again as in section 8:
+
+```bash
+# How many learners may start in the app without Telegram; 0 lets in only learners of the bot, with a code.
+COACH_APP_LIMIT='100'
+# Where people write about their data: an e-mail address, or a Telegram name such as @name. It is shown to everybody.
+COACH_CONTACT='hello@example.com'
+```
+
+`curl -s https://bot.example.com/v1/hello` answers `{"open":true,"bot":"...","min_version":"0.1.0"}`, and
+`https://bot.example.com/privacy` shows the page. The address goes into the app when it is built (`app/README.md`), and
+the page's into both stores. An empty line turns either of them off again; it deletes nobody.

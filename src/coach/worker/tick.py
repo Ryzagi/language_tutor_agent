@@ -3,7 +3,8 @@ own transaction. The day's first question once his boundary has passed, with the
 from seven missed days, and once the notice that his own topic was rejected; one reminder a day while the planned set is unfinished; one follow-up 24 hours after he left
 the start flow; on Sunday evening the weekly note (``coach.flow.weekly``). Each learner's row is checked again under
 its lock, so a tick never races his own taps or another tick, and one learner's error never stops the pass. Every message is in the interface language of the learner it is
-queued for (``texts.of``)."""
+queued for (``texts.of``). A learner without a chat, who started in the phone app, is in none of the passes: his days
+move when he opens the app."""
 
 import html
 import logging
@@ -41,19 +42,21 @@ FOLLOWUP_AFTER = timedelta(hours=24)
 
 _FIRST_QUESTION = """
 select id from coach.learner
- where onboarding_step = 'done' and blocked_at is null and not quiet and next_boundary_at is not null
+ where onboarding_step = 'done' and blocked_at is null and chat_id is not null and not quiet
+   and next_boundary_at is not null
    and (next_boundary_at <= %(now)s or notified_day < day)
  order by id
 """
 _REMINDER = """
 select id, next_boundary_at, zone, notified_at from coach.learner
- where onboarding_step = 'done' and blocked_at is null and not quiet and next_boundary_at > %(now)s
+ where onboarding_step = 'done' and blocked_at is null and chat_id is not null and not quiet
+   and next_boundary_at > %(now)s
    and notified_day = day and reminder_day < day and notified_at is not null
  order by id
 """
 _FOLLOWUP = """
 select id from coach.learner
- where onboarding_step <> 'done' and not followup_sent and blocked_at is null
+ where onboarding_step <> 'done' and not followup_sent and blocked_at is null and chat_id is not null
    and onboarding_at <= %(now)s - interval '24 hours'
  order by id
 """
@@ -140,8 +143,9 @@ async def tick(pool: Pool, contents: ContentCache, now: datetime) -> TickStats:
 async def _first_question(tx: LearnerTx, now: datetime) -> Counter[str]:
     """Open the days his boundary crossed and queue the day's first question, or, when nothing can be served, the day
     card; after the question, once per learner and topic, the notice that his own topic was rejected; the missed-days
-    notice once per silent stretch; quiet from seven missed days. A paused learner's day is marked handled with nothing
-    sent."""
+    notice once per silent stretch; quiet from seven missed days. Only a day that opens here makes him quiet: one he
+    opened himself, by a command or in the phone app, ends his silence, and he is asked as anyone else is. A paused
+    learner's day is marked handled with nothing sent."""
     counted: Counter[str] = Counter()
     learner = tx.learner
     if (
@@ -153,7 +157,8 @@ async def _first_question(tx: LearnerTx, now: datetime) -> Counter[str]:
     ):
         return counted
     t = texts.of(learner.language_code)
-    if (await days.advance(tx, now)).days > 0:
+    crossed = (await days.advance(tx, now)).days > 0
+    if crossed:
         counted["advanced"] += 1
     if tx.course_away:
         return counted  # nothing can be asked: the day waits, and is served when his course is back
@@ -163,7 +168,7 @@ async def _first_question(tx: LearnerTx, now: datetime) -> Counter[str]:
     queued = False
     if nb.paused:
         pass
-    elif nb.missed_days >= QUIET_AFTER_MISSED:
+    elif crossed and nb.missed_days >= QUIET_AFTER_MISSED:
         tx.update(quiet=True)
         counted["quieted"] += 1
     else:

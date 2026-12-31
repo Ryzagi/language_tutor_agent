@@ -28,6 +28,8 @@ PROPERTIES: Mapping[str, tuple[str, ...]] = MappingProxyType(
     {
         "account_deleted": (),  # nobody's: nothing could be told of him
         "answer": ("outcome", "level", "theme_id", "kind", "purpose"),
+        "app_linked": (),
+        "app_open": ("device", "version"),
         "ask": ("on_topic", "state", "seconds", "tokens"),
         "blocked": ("by",),
         "course_changed": ("lang", "was", "new"),

@@ -124,6 +124,35 @@ def test_posthog_is_off_by_default_and_its_key_stays_out_of_the_repr():
     assert "phc_TEST" not in repr(set_)
 
 
+@pytest.mark.parametrize("value", [None, ""])  # an empty value counts as unset
+def test_the_app_has_no_interface_by_default(value):
+    names = ("COACH_APP_LIMIT", "COACH_APP_MIN_VERSION")
+    settings = Settings.from_env({**GOOD, **({} if value is None else dict.fromkeys(names, value))})
+    assert (settings.app_limit, settings.app_min_version) == (None, "0.1.0")
+
+
+def test_a_limit_of_0_for_the_app_is_not_the_same_as_none(caplog):
+    settings = Settings.from_env({**GOOD, "COACH_APP_LIMIT": "0", "COACH_APP_MIN_VERSION": "1.12.3"})
+    assert (settings.app_limit, settings.app_min_version) == (0, "1.12.3")
+    assert Settings.from_env({**GOOD, "COACH_APP_LIMIT": "500"}).app_limit == 500
+    assert not caplog.records
+
+
+@pytest.mark.parametrize("value", ["-1", "many", "1.5"])
+def test_a_malformed_limit_for_the_app_lets_nobody_new_in(value, caplog):
+    assert Settings.from_env({**GOOD, "COACH_APP_LIMIT": value}).app_limit == 0
+    [record] = caplog.records
+    assert "COACH_APP_LIMIT" in record.getMessage() and value not in record.getMessage()
+    assert "nobody new can start in the app" in record.getMessage()
+
+
+@pytest.mark.parametrize("value", ["1.0", "v1.0.0", "1.0.0-beta", "latest", "1.0.0\n"])
+def test_a_malformed_version_of_the_app_is_not_sent_to_it(value, caplog):
+    assert Settings.from_env({**GOOD, "COACH_APP_MIN_VERSION": value}).app_min_version == "0.1.0"
+    [record] = caplog.records
+    assert "COACH_APP_MIN_VERSION" in record.getMessage() and "0.1.0" in record.getMessage()
+
+
 def test_read_env_file(tmp_path: Path):
     path = tmp_path / "test.env"
     path.write_text(

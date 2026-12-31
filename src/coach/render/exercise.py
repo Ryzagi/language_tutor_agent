@@ -17,7 +17,7 @@ import unicodedata
 from collections.abc import Callable, Sequence
 from types import ModuleType
 
-from coach.content.model import Exercise, ExerciseKind, Option, ThemeInfo
+from coach.content.model import Exercise, ExerciseKind, Option, RuleCard, ThemeInfo
 from coach.content.tiles import Built, enough, joined, spare
 from coach.engine.levels import Level
 from coach.flow.out import BLUE, Button, Screen
@@ -32,6 +32,7 @@ _LETTERS = "ABCD"
 _BUTTON_TEXT = 20  # an option wider than this is listed under the sentence and answered with letter buttons
 _READING = " · "  # between a text and its reading on one line
 _HINTS_UP_TO = Level.A1  # the last level at which a question shows its translation and its readings
+_NO_HINT = {ExerciseKind.PICK_SENTENCE, ExerciseKind.PICK_MEANING}  # whose question, or answer, is the translation
 
 
 def _kind_label(kind: ExerciseKind, t: ModuleType) -> str:
@@ -49,6 +50,25 @@ def _kind_label(kind: ExerciseKind, t: ModuleType) -> str:
 def reading_open(level: Level) -> bool:
     """Whether a question at ``level`` shows its readings openly and not behind a spoiler."""
     return level <= _HINTS_UP_TO
+
+
+def translation_hint(ex: Exercise, level: Level) -> str | None:
+    """The Russian translation a question at ``level`` offers; None above A1, where there is none, and where it would
+    say what the question says itself or which answer is right."""
+    if level > _HINTS_UP_TO or ex.kind in _NO_HINT:
+        return None
+    return ex.translation_ru or None
+
+
+def term_beside(ex: Exercise, level: Level, title_lang: str) -> str | None:
+    """The exercise's English term where it follows the theme's title: from B1, beside a Russian title. An English
+    title is the term already."""
+    return ex.term_en if level >= Level.B1 and ex.term_en and title_lang == "ru" else None
+
+
+def unchosen(ex: Exercise, chosen: int | None) -> list[Option]:
+    """The wrong options he did not choose, in their order."""
+    return [o for i, o in enumerate(ex.options) if not o.right and i != chosen]
 
 
 def _label(option: Option) -> str:
@@ -122,8 +142,9 @@ def question_screen(
     title = "\n".join([*([header] if header else []), _kind_label(ex.kind, t)])
     parts = [title, *([t.LISTEN_FIRST] if heard else [])]
     parts += question_body(ex.sentence, ex.options, reading=ex.reading, open_reading=shown or heard, hidden=heard)
-    if level <= _HINTS_UP_TO and ex.translation_ru:
-        parts.append(t.QUESTION_TRANSLATION.format(translation=html.escape(ex.translation_ru)))
+    translation = translation_hint(ex, level)
+    if translation:
+        parts.append(t.QUESTION_TRANSLATION.format(translation=html.escape(translation)))
     rows = option_rows(ex.options, lambda i: Ans(s=serial, o=i).pack(), open_reading=shown)
     last = [Button(t.BUTTON_DONT_KNOW, Ans(s=serial, o=_DONT_KNOW).pack())]
     if rule_button:
@@ -271,9 +292,9 @@ def explanation_screen(
         verdict = t.EXPLAIN_RIGHT
     else:
         verdict = t.EXPLAIN_WRONG
-    title = html.escape(theme_title)
-    if level >= Level.B1 and ex.term_en and title_lang == "ru":
-        theme = t.EXPLAIN_THEME_TERM.format(title=title, term=html.escape(ex.term_en))
+    title, term = html.escape(theme_title), term_beside(ex, level, title_lang)
+    if term:
+        theme = t.EXPLAIN_THEME_TERM.format(title=title, term=html.escape(term))
     else:
         theme = t.EXPLAIN_THEME.format(title=title)
     full = [markup.correct_sentence(ex.sentence, ex.full_sentence, right.text)]
@@ -296,7 +317,7 @@ def explanation_screen(
         parts.append(_crossed(mine, t.EXPLAIN_YOUR_CHOICE.format(why=_why(mine, explain_lang)), t))
     if heard and not (mine is not None and mine.right):
         parts.append(t.EXPLAIN_HEARD_MISS)
-    others = [o for i, o in enumerate(ex.options) if not o.right and i != chosen]
+    others = unchosen(ex, chosen)
     if others:
         parts.append(_others(others, explain_lang, t, built=in_words))
     if ex.gloss:
@@ -333,6 +354,13 @@ _BETWEEN_FORMS = " · "  # what a rule card's pattern has between two forms
 _FORMS_IN_LINES = 8  # a pattern of more forms, such as the numbers from 1 to 10, stays running text
 
 
+def rule_forms(card: RuleCard) -> tuple[list[str], bool]:
+    """The forms of a rule card's pattern, none without one, and whether they are so many that they run on in a
+    line."""
+    forms = card.pattern.split(_BETWEEN_FORMS) if card.pattern else []
+    return forms, len(forms) > _FORMS_IN_LINES
+
+
 def rule_card_screen(info: ThemeInfo) -> Screen:
     """The theme's rule card, without buttons: its title, the summary in a quote, the pattern in code with
     each of its forms on a line of its own unless they are many, the examples in a quote of their own with the form
@@ -340,9 +368,9 @@ def rule_card_screen(info: ThemeInfo) -> Screen:
     content: its title and its trap's label are Russian in either interface language."""
     card = info.rule_card_ru
     parts = [texts_ru.RULE_CARD_TITLE.format(title=html.escape(info.title_ru)), markup.quote(html.escape(card.summary))]
-    if card.pattern:
-        forms = card.pattern.split(_BETWEEN_FORMS)
-        between = "\n" if len(forms) <= _FORMS_IN_LINES else _BETWEEN_FORMS
+    forms, inline = rule_forms(card)
+    if forms:
+        between = _BETWEEN_FORMS if inline else "\n"
         parts.append(f"<code>{html.escape(between.join(forms))}</code>")
     if card.examples:
         parts.append(markup.quote("\n".join(markup.example(e) for e in card.examples)))

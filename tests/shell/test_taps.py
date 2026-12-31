@@ -102,6 +102,8 @@ async def count(pool, table):
         (Misc(k="missed", v="time"), "missed_days"),
         (Misc(k="en", v="1"), "english.accept"),
         (Misc(k="del", v="ask"), "delete.open"),
+        (Misc(k="phones", v="out"), "app.sign_out"),
+        (Misc(k="phones", v="gone"), "old"),
         (Misc(k="themes", v="0"), "plan.themes"),
         (Misc(k="themes", v="3"), "plan.themes"),
         (Menu(k="plan"), "menu.plan"),

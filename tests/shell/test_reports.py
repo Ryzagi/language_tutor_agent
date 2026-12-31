@@ -19,15 +19,17 @@ from coach.flow.out import Toast
 from coach.render import texts_ru
 from coach.render.callbacks import Ans, Report
 from coach.store import stock
-from coach.store.learners import learner_tx
+from coach.store.learners import by_id_tx, learner_tx
 from coach.store.reports import add, auto_hide
 from coach.store.stock import SentExercise
 from tests.shell.conftest import T0, make_learner
+from tests.shell.courses import load_courses
 
 DONT_KNOW = 9
 MINUTE = timedelta(minutes=1)
 BOUNDARY = datetime(2026, 12, 7, 20, 40, tzinfo=UTC)  # make_learner's first boundary: 21:40 in Berlin
 STRONG, WEAK, REVIEW = ("main", 10), ("main", 9), ("review", None)  # §14: reviewing it, or its counter at 10+
+GUEST: dict[str, Any] = {"tg_user_id": None, "chat_id": None}  # a learner of the phone app without Telegram
 
 
 async def fetch(pool: Any, sql: str, *args: Any) -> list[dict[str, Any]]:
@@ -148,6 +150,49 @@ async def test_a_second_learners_report_hides_it_for_everyone(pool, content, con
     assert (await first_served(pool, contents, 1003)).exercise.id != x
 
 
+async def guest_reports(pool: Any, content: Any, contents: Any, exercise_id: int) -> None:
+    """Somebody new reports it from the phone app, and is sent something else from then on."""
+    guest = await make_learner(pool, content, **GUEST)
+    async with by_id_tx(pool, contents, guest.id, T0) as tx:
+        assert await add(tx, exercise_id, None) == "ok"
+        await daily.serve_next(tx, T0)
+        assert (await stock.get_sent(tx, 1)).exercise.id != exercise_id
+
+
+async def test_reports_without_telegram_behind_them_hide_it_from_the_reporters_alone(pool, content, contents):
+    """Anybody can make as many learners in the phone app as he likes, so they decide nothing for the others."""
+    for uid in (1001, 1002, 1003):
+        await make_learner(pool, content, tg_user_id=uid)
+    x = (await first_served(pool, contents, 1001)).exercise.id
+    for _ in range(3):
+        await guest_reports(pool, content, contents, x)
+    assert await status(pool, x) == "live"
+    assert await report_at(pool, contents, 1001, x, T0) == "ok"
+    assert await status(pool, x) == "live"  # one learner of the bot, and three nobody knows
+    assert (await first_served(pool, contents, 1002)).exercise.id == x
+    assert await report_at(pool, contents, 1002, x, T0) == "ok"
+    assert await status(pool, x) == "hidden"
+    async with pool.connection() as conn:  # looked at by hand and found right
+        await conn.execute("update coach.exercise set status = 'live' where id = %s", (x,))
+    await guest_reports(pool, content, contents, x)
+    assert await status(pool, x) == "live"
+
+
+async def test_a_course_that_comes_back_leaves_out_only_what_learners_of_the_bot_reported(pool, content, contents):
+    await load_courses(pool, T0, "es")
+    x, y, _ = [row["id"] for row in await fetch(pool, "select id from coach.exercise where lang = 'es' limit 3")]
+    guest = await make_learner(pool, content, **GUEST)
+    async with by_id_tx(pool, contents, guest.id, T0) as tx:
+        assert await add(tx, x, None) == "ok"
+    await make_learner(pool, content)
+    assert await report_at(pool, contents, 1001, y, T0) == "ok"
+    await load_courses(pool, T0)
+    assert (await status(pool, x), await status(pool, y)) == ("hidden", "hidden")
+    await load_courses(pool, T0, "es")
+    left = await fetch(pool, "select id from coach.exercise where lang = 'es' and status = 'hidden'")
+    assert [row["id"] for row in left] == [y]
+
+
 async def test_a_report_over_the_cap_does_not_count_toward_hiding(pool, content, contents):
     for uid in (1001, 1002):
         await make_learner(pool, content, tg_user_id=uid)
@@ -200,6 +245,28 @@ async def test_auto_hide_reads_each_learners_first_answer_alone(pool, content, c
     async with learner_tx(pool, contents, 3000, T0 + timedelta(hours=1)) as tx:
         await auto_hide(tx, x["id"])
     assert await status(pool, x["id"]) == expected
+
+
+async def test_auto_hide_reads_no_answer_of_a_learner_without_telegram(pool, content, contents):
+    """His misses hide nothing, and his right answers take no place among the five."""
+    x, y, z = await fetch(pool, "select id, theme_id from coach.exercise where status = 'live' order by id limit 3")
+    outcomes = {x["id"]: ["wrong"] * 6, y["id"]: ["right"] * 6 + ["wrong"] * 3, z["id"]: ["wrong"] * 3}
+    learners = [await make_learner(pool, content, **GUEST) for _ in range(6)]
+    learners += [await make_learner(pool, content, tg_user_id=3000 + i) for i in range(3)]
+    for serial, each in enumerate((x, y, z), start=1):
+        those = learners if each is not z else learners[6:]
+        for i, (one, outcome) in enumerate(zip(those, outcomes[each["id"]])):
+            at = T0 + i * MINUTE
+            await sent_row(pool, one.id, each["id"], each["theme_id"], "main", 12, outcome, at, serial=serial)
+    for exercise_id in outcomes:
+        async with learner_tx(pool, contents, 3000, T0 + timedelta(hours=1)) as tx:
+            await auto_hide(tx, exercise_id)
+    assert [await status(pool, exercise_id) for exercise_id in outcomes] == ["live", "hidden", "hidden"]
+    async with pool.connection() as conn:  # looked at by hand and found right
+        await conn.execute("update coach.exercise set status = 'live' where id = %s", (z["id"],))
+    async with by_id_tx(pool, contents, learners[0].id, T0 + timedelta(hours=1)) as tx:
+        await auto_hide(tx, z["id"])
+    assert await status(pool, z["id"]) == "live"
 
 
 @pytest.mark.parametrize("counter, expected", [(9, "live"), (10, "hidden")])

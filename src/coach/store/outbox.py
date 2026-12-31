@@ -1,7 +1,8 @@
 """The outbox (§20): the worker enqueues a learner's notifications inside his transaction, and the web process drains
 them through its one Sender. A pass takes at most one row per learner, his oldest unsent one, so his rows go out
 strictly in order; a row claimed and not closed comes back after two minutes. A row that must not go any more (past
-its expiry, its learner blocked, or a question answered or expired meanwhile) is closed as dropped."""
+its expiry, its learner blocked, or a question answered or expired meanwhile) is closed as dropped, and so is a row of a
+learner without a chat, should one ever be queued."""
 
 from __future__ import annotations
 
@@ -41,7 +42,7 @@ update coach.outbox o
            join coach.learner l on l.id = d.learner_id
            left join coach.sent s on s.learner_id = d.learner_id and s.serial = d.serial
           where d.sent_at is null and d.due_at <= %(now)s
-            and (d.expires_at <= %(now)s or l.blocked_at is not null
+            and (d.expires_at <= %(now)s or l.blocked_at is not null or l.chat_id is null
                  or (d.kind = 'question' and (s.answered_at is not null or coalesce(s.expired, false))))
             for update of d skip locked)
 """
@@ -210,8 +211,10 @@ async def drain_forever(
 
 
 def _must_not_go(row: Mapping[str, Any], now: datetime) -> bool:
-    """A claimed row that turned undeliverable before the claim: expired, its learner blocked, or a question closed."""
-    return bool(row["expires_at"] <= now or row["blocked"] or (row["kind"] == "question" and row["closed"]))
+    """A claimed row that turned undeliverable before the claim: expired, its learner blocked, or a question closed; or
+    one that never was deliverable, since its learner has no chat."""
+    undeliverable = row["blocked"] or row["chat_id"] is None
+    return bool(row["expires_at"] <= now or undeliverable or (row["kind"] == "question" and row["closed"]))
 
 
 def _outbox_row(row: Mapping[str, Any]) -> OutboxRow:

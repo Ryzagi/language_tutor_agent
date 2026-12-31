@@ -53,7 +53,10 @@ _PIPELINE_KEYS = "select key from coach.exercise where origin = 'pipeline' and k
 _SENT_EXISTS = "select to_regclass('coach.sent') is not null as present"
 _SENT_IDS = "select distinct exercise_id from coach.sent where exercise_id = any(%s::bigint[])"
 _REPORT_EXISTS = "select to_regclass('coach.report') is not null as present"
-_REPORTED_IDS = "select distinct exercise_id from coach.report where exercise_id = any(%s::bigint[])"
+_REPORTED_IDS = (  # by a learner with Telegram: a report of any other hides nothing from anyone but him
+    "select distinct r.exercise_id from coach.report r join coach.learner l on l.id = r.learner_id"
+    " where r.exercise_id = any(%s::bigint[]) and l.tg_user_id is not null"
+)
 _INSERT_EXERCISE = (
     "insert into coach.exercise (key, lang, theme_id, kind, interest, contrast, tags, families, body, origin)"
     " values (%(key)s, %(lang)s, %(theme_id)s, %(kind)s, %(interest)s, %(contrast)s, %(tags)s::text[], %(families)s::text[],"

@@ -21,6 +21,7 @@ from coach.bot import announcing, taps
 from coach.bot.board import Boards
 from coach.flow import (
     account,
+    app_code,
     ask,
     away,
     controls,
@@ -74,6 +75,12 @@ def _texts(tx: LearnerTx) -> ModuleType:
     return texts.of(tx.learner.language_code)
 
 
+def _chat(tx: LearnerTx) -> int:
+    """The chat of a learner found by his Telegram user id."""
+    assert tx.learner.chat_id is not None, "a learner with a Telegram user has a chat"
+    return tx.learner.chat_id
+
+
 async def _tap(deps: "Deps", bot: Bot, query: CallbackQuery, flow: Flow) -> None:
     now = deps.clock()
     try:
@@ -86,7 +93,7 @@ async def _tap(deps: "Deps", bot: Bot, query: CallbackQuery, flow: Flow) -> None
                 if tx.learner.onboarding_step == "done" and tx.learner.waiting_for is not None:
                     tx.update(waiting_for=None)  # any tap of his ends the wait for his topic; its own tap asks again
                 outs = await daily.enter(tx, now) + await flow(tx, now)
-                chat_id, learner_id = tx.learner.chat_id, tx.learner.id
+                chat_id, learner_id = _chat(tx), tx.learner.id
     except Exception:
         with contextlib.suppress(TelegramAPIError):  # the tap is answered even when the flow failed
             await deps.sender.deliver(bot, query.from_user.id, 0, [], callback_query_id=query.id)
@@ -108,7 +115,7 @@ async def _say(
         else:
             taps.note_message(tx, message)
             outs = await daily.enter(tx, now) + await flow(tx, now)
-            chat_id, learner_id = tx.learner.chat_id, tx.learner.id
+            chat_id, learner_id = _chat(tx), tx.learner.id
     if committed is not None:
         committed()
     await deps.sender.deliver(bot, chat_id, learner_id, outs)  # after the commit
@@ -190,7 +197,15 @@ def build_router(deps: "Deps") -> Router:
         )
 
     async def on_tile(query: CallbackQuery, callback_data: Tile, bot: Bot) -> None:
-        await boards.tap(bot, query, callback_data)
+        if await boards.tap(bot, query, callback_data):
+            return
+        message_id = query.message.message_id if query.message is not None else 0
+        await _tap(
+            deps,
+            bot,
+            query,
+            lambda tx, now: daily.answered_elsewhere(tx, now, callback_data.s, message_id, ask=deps.ask is not None),
+        )
 
     async def on_next(query: CallbackQuery, callback_data: Next, bot: Bot) -> None:
         await _tap(deps, bot, query, _next)
@@ -269,16 +284,19 @@ def build_router(deps: "Deps") -> Router:
     async def on_start(message: Message, bot: Bot, command: CommandObject) -> None:
         """/start: a stranger is signed up and greeted; anyone else gets his current step again. Its payload may be
         another learner's invite (``friends``): it connects a stranger only once he is signed up, and the one line it
-        may bring comes first."""
+        may bring comes first. From the phone app, while its interface is on, it brings anyone else his code in place
+        of his step."""
         assert message.from_user is not None  # private chats only
         now, user, payload = deps.clock(), message.from_user, command.args
+        for_app = payload == app_code.PAYLOAD and deps.settings.app_limit is not None
         async with learner_tx(deps.pool, deps.contents, user.id, now) as tx:
             if tx is not None:
                 taps.note_message(tx, message)
                 learner_id = tx.learner.id
                 entered = await daily.enter(tx, now)
                 outs = await friends.start(tx, now, user.first_name, payload)  # the one line comes first
-                outs += entered + await onboarding.start(tx, now, new=False)
+                outs += entered
+                outs += await app_code.show(tx, now) if for_app else await onboarding.start(tx, now, new=False)
         if tx is None:  # a stranger: signed up unless the closed beta is full (§21)
             new = NewLearner(message.chat.id, user.language_code, limit=deps.settings.beta_limit)
             async with learner_tx(deps.pool, deps.contents, user.id, now, create=new) as created:
@@ -403,6 +421,11 @@ def build_router(deps: "Deps") -> Router:
         """His answer to the English explanations offer."""
         await _tap(deps, bot, query, lambda tx, now: _control(tx, now, profile.english_offer, callback_data.v == "1"))
 
+    async def on_phones(query: CallbackQuery, callback_data: Misc, bot: Bot) -> None:
+        """The button that signs his phones out of the app. It works at any step, and without the app's interface."""
+        message_id = query.message.message_id if query.message is not None else None
+        await _tap(deps, bot, query, lambda tx, now: app_code.sign_out(tx, message_id))
+
     async def on_del(query: CallbackQuery, callback_data: Misc, bot: Bot) -> None:
         """Delete my data (§17). The ``yes`` step is ``_tap`` with three changes: the tap is not recorded, since his
         events go with him, what ``daily.enter`` returned is dropped, since its messages would too, and delivery has no
@@ -485,6 +508,7 @@ def build_router(deps: "Deps") -> Router:
     router.callback_query.register(on_prof, Prof.filter())
     router.callback_query.register(on_missed, Misc.filter(F.k == "missed"))
     router.callback_query.register(on_english, Misc.filter(F.k == "en"))
+    router.callback_query.register(on_phones, Misc.filter((F.k == "phones") & (F.v == "out")))
     router.callback_query.register(on_del, Misc.filter(F.k == "del"))
     router.callback_query.register(on_friends_tap, Misc.filter(F.k == "friends"))
     router.callback_query.register(on_plan_themes, Misc.filter(F.k == screens.THEMES))
@@ -511,6 +535,13 @@ def build_router(deps: "Deps") -> Router:
             await deps.sender.deliver(bot, message.chat.id, 0, outs)
 
         router.message.register(on_numbers, Command("numbers"), F.chat.id == deps.settings.admin_chat_id)
+    if deps.settings.app_limit is not None:  # as hidden: the app tells its learners of the command
+
+        async def on_app(message: Message, bot: Bot) -> None:
+            """/app at any step: the code that lets him into the phone app."""
+            await _say(deps, bot, message, app_code.show)
+
+        router.message.register(on_app, Command("app"))
     announcing.register(router, deps)
     typed = Router(name="typed")  # after the router's own handlers, so any command wins over typed text
     typed.message.register(on_text)

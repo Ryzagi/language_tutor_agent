@@ -123,6 +123,7 @@ async def typed(
         return [Send(Screen(too_long, _cancel_row(t, serial)))], None
     sent = await stock.get_sent(tx, serial)
     assert sent is not None, "the bot waits only for a question about an exercise he was sent"
+    assert tx.learner.chat_id is not None, "he typed the question in his chat"
     day = tx.nb.day
     if await asks.used(tx, day) >= limits.per_day:  # the limit was lowered while the bot waited
         await asks.stop_waiting(tx)

@@ -5,7 +5,10 @@ People tap words faster than Telegram takes edits. The taps on one message are t
 with another waiting behind it draws nothing: the last one draws them all. What is kept here is only who is waiting;
 the sentence itself is in the database at every tap, so a restart between two taps loses nothing, and handing the
 sentence in reads it from there, once the words tapped before it are in (``settled``). A tap on a word is no answer and opens no day, so it goes past ``learner_tx`` and is
-not recorded as a tap: the answer is."""
+not recorded as a tap: the answer is.
+
+A question answered in the phone app stays in the chat as one to build. A tap on it is then left to the caller, who
+shows the explanation in its place (``daily.answered_elsewhere``)."""
 
 import asyncio
 import contextlib
@@ -42,9 +45,11 @@ class Boards:
         self._clock = clock
         self._taps: dict[tuple[int, int], _Taps] = {}
 
-    async def tap(self, bot: Bot, query: CallbackQuery, tile: Tile) -> None:
+    async def tap(self, bot: Bot, query: CallbackQuery, tile: Tile) -> bool:
         """Put the word in, or take the last one back, and draw the sentence unless a later tap is about to. A tap on a
-        question that is answered, expired or was sent again since is told that the button is old."""
+        question that is answered, expired or was sent again since is told that the button is old. False, and the tap
+        not told anything yet, when its question was answered elsewhere: an answer given in the chat has been drawn in
+        its message, or is about to be."""
         chat_id, message_id = query.from_user.id, query.message.message_id if query.message is not None else 0
         taps = self._taps.setdefault((chat_id, message_id), _Taps())
         taps.count += 1
@@ -52,6 +57,9 @@ class Boards:
             async with taps.turn:
                 board = await stock.place(self._pool, chat_id, tile.s, message_id, tile.i)
                 if board is None:
+                    drawn = self._clock() - daily.IN_FLIGHT
+                    if await stock.answered_before(self._pool, chat_id, tile.s, message_id, drawn):
+                        return False
                     await self._old(bot, query)
                 elif taps.count > 1:
                     await _answer(bot, query)
@@ -65,6 +73,7 @@ class Boards:
             taps.count -= 1
             if not taps.count:
                 self._taps.pop((chat_id, message_id), None)
+        return True
 
     async def settled(self, chat_id: int, message_id: int) -> None:
         """Wait until the words he tapped in this message before now are in his sentence and the message is drawn. A

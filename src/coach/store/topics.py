@@ -51,7 +51,7 @@ where l.lang = 'en'
 order by l.id
 """
 _ENSURE = "insert into coach.topic (key, norm, text, created_at) values (%s, %s, %s, %s) on conflict do nothing"
-# A topic forgotten when its last learner deleted his data (text '') is filled again by the next learner who types it.
+# A topic forgotten with a learner who deleted his data (text '') is filled again by the next learner who types it.
 _REFILL = "update coach.topic set norm = %s, text = %s where key = %s and text = ''"
 _TOPICS = "select key, text, verdict, medical from coach.topic where key = any(%s::text[]) order by key"
 _SCREENED = (
@@ -72,7 +72,7 @@ where key = %(key)s and verdict is null
 returning screen_errors
 """
 # What a topic keeps once no learner has it: its key, under which exercises are stored, and its verdict.
-_FORGET = "update coach.topic set text = '', reason = null, norm = key where key = %s"
+_FORGET = "update coach.topic set text = '', reason = null, norm = key where text <> '' and key <> all(%s::text[])"
 _HOLDERS = "select custom_interest from coach.learner where id <> %s and custom_interest is not null"
 _UNSEEN = """
 select w.learner_id, w.key, w.theme_id,
@@ -127,18 +127,14 @@ async def untold_rejection(tx: LearnerTx) -> str | None:
     return quoted_text(learner.custom_interest) or str(row["text"]) or None
 
 
-async def forget_own_topic(tx: LearnerTx) -> None:
-    """Before his data is deleted: when no other learner has his own topic (typed so that it has the same key), the
-    topic loses what he typed. Its text and the screening's reason are emptied and its normal form becomes its key; the
-    row stays, since exercises are stored under its key, with its verdict. ``ensure_topics`` fills it again when
-    someone types the topic later. Another learner who has it keeps it as it is."""
-    key = topic_key(tx.learner.custom_interest)
-    if key is None:
-        return
+async def forget_topics(tx: LearnerTx) -> None:
+    """Before his data is deleted: the topics he typed lose what he typed, his own one and those he had before it. Which
+    these were is kept nowhere, so it is every topic that no other learner has (typed so that it has the same key). Its
+    text and the screening's reason are emptied and its normal form becomes its key; the row stays, since exercises are
+    stored under its key, with its verdict. ``ensure_topics`` fills it again when someone types the topic later."""
     others = await (await tx.conn.execute(_HOLDERS, (tx.learner.id,))).fetchall()
-    if any(topic_key(row["custom_interest"]) == key for row in others):
-        return
-    await tx.conn.execute(_FORGET, (key,))
+    held = {topic_key(row["custom_interest"]) for row in others} - {None}
+    await tx.conn.execute(_FORGET, (list(held),))
 
 
 async def eligible(conn: Conn, since: datetime) -> list[Eligible]:

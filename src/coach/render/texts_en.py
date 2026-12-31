@@ -710,3 +710,71 @@ WEEK = "a week"  # one alone: "a week ago"
 WEEKS_ONE = "{n} week"
 WEEKS_FEW = "{n} weeks"
 WEEKS_MANY = "{n} weeks"
+
+# The phone app (coach.api)
+
+APP_CODE = (  # the answer to /app: with this code a learner of the bot signs in to the app
+    "📱 <b>Your code for the app:</b> <code>{code}</code>\n"
+    "It works for 10 minutes and only once. Don't show it to anyone: it opens your lessons."
+)
+APP_PHONES = "Phones signed in now: <b>{n}</b>."  # under the code, when a phone is signed in already
+APP_SIGNED_IN = (  # said in the chat when a phone has signed in with a code
+    "📱 <b>A phone has signed in to the app with your code.</b>\n"
+    "If it wasn't you, press the button below: every phone will have to sign in again."
+)
+BUTTON_APP_SIGN_OUT = "Sign out all phones"
+APP_SIGNED_OUT = (
+    "✅ <b>Done, all phones are signed out.</b>\nYou'll need a new code to open your lessons in the app again."
+)
+IN_MENU = ": it's in /menu"  # what follows the profile in some texts above; the app has no commands and leaves it out
+IN_BOT = " in this bot"  # what follows his level or its topics in some texts above; the app leaves it out too
+
+# The page on his data (coach.api.privacy)
+
+PRIVACY_IN_THIS_LANGUAGE = "In English"  # the link to it from the page in the other language
+PRIVACY_TITLE = "Privacy policy"
+PRIVACY = (
+    "Langcher teaches languages in a phone app and in a Telegram bot. This page says what it keeps about you, why, who "
+    "sees it and how to delete it all. In force from January 1, 2027.\n\n"
+    "<b>What is kept</b>\n"
+    "What your lessons can't do without: the language you're learning, your level and topics for sentences, your answers, "
+    "the words you review, your streak, the time of your questions and your time zone, your other settings, and your "
+    "reports of mistakes in exercises. And a record of what you tap and when.\n"
+    "The app doesn't ask for your name, email or phone number. It has a random key instead. The key itself stays in your "
+    "phone, and we keep its fingerprint, your phone's system and the version of the app.\n"
+    "If you learn in the bot, we also keep the number of your Telegram account, your Telegram language and your name "
+    "there, your own topic, the questions you write about exercises and the answers to them, your list of friends, who "
+    "invited you and which link brought you to us.\n"
+    "Friends see your name, your streak, how many days you've finished this week and whether today is one of them. "
+    "Anyone who opens your link for friends becomes one. You can remove them and change the link in “Friends”.\n"
+    "The address your phone goes online from is used by the server for a short time, to stop abuse. It isn't recorded "
+    "with your lessons.\n\n"
+    "<b>What for</b>\n"
+    "To choose your questions, remember your progress and ask you on time. And to see what works badly in Langcher and "
+    "fix it. There are no ads, and your data is never sold.\n\n"
+    "<b>Where it is, and who else sees it</b>\n"
+    "The database and the audio for exercises are with Supabase, in a data centre in Ireland.\n"
+    "Your taps, answers and settings, your phone's system and the version of the app go to the analytics service PostHog, "
+    "on its servers in the European Union. They go under a random number: without your name, your Telegram account or "
+    "anything you type.\n"
+    "When you ask the bot about an exercise or suggest a topic of your own there, OpenAI in the US receives that text. We "
+    "don't tell it who wrote it.\n"
+    "Everything you do in the bot goes through Telegram, under its own rules.\n\n"
+    "<b>How long it is kept</b>\n"
+    "Until you delete it. After that your data is gone from the database right away, and from backups and logs within 7 "
+    "days. What stays is overall totals by topic that don't point to anyone, and records in PostHog under a random number "
+    "that no longer leads anywhere.\n\n"
+    "<b>How to delete it all</b>\n"
+    "In the app: “Profile”, then “Delete my data”.\n"
+    "In the bot: the command /menu, “Profile”, “Delete my data”.\n"
+    "Is the app no longer on your phone? Write to us ({contact}) and say since what day you've been learning, and "
+    "which language and topics you picked. We can't find you by name: the app doesn't know it.\n\n"
+    "<b>Your rights</b>\n"
+    "You can ask what is kept about you, get a copy, correct a mistake, object to the analytics or have it all deleted. "
+    "Write to us: {contact}. If the answer doesn't satisfy you, you can complain to your country's data protection "
+    "authority.\n\n"
+    "<b>Children</b>\n"
+    "Langcher isn't meant for children under 13.\n\n"
+    "<b>If something changes</b>\n"
+    "The new version will be on this page, with the date it is in force from."
+)

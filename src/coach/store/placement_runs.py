@@ -18,6 +18,10 @@ _OPEN = (
     "select id, kind, state, open_item, started_at, finished_at, result_level from coach.placement_run"
     " where learner_id = %s and finished_at is null"
 )
+_ENDED = (
+    "select id, kind, state, open_item, started_at, finished_at, result_level from coach.placement_run"
+    " where learner_id = %s and id = %s and finished_at is not null"
+)
 _SAVE = "update coach.placement_run set state = %s, open_item = %s where id = %s and learner_id = %s"
 _FINISH = (
     "update coach.placement_run set finished_at = %s, result_level = %s, open_item = null"
@@ -48,6 +52,12 @@ async def create(tx: LearnerTx, kind: str, pl: Placement) -> Run:
 async def open_run(tx: LearnerTx) -> Run | None:
     """His one unfinished run, or None."""
     row = await (await tx.conn.execute(_OPEN, (tx.learner.id,))).fetchone()
+    return None if row is None else _run(row)
+
+
+async def ended(tx: LearnerTx, run_id: int) -> Run | None:
+    """His finished run with this id, or None."""
+    row = await (await tx.conn.execute(_ENDED, (tx.learner.id, run_id))).fetchone()
     return None if row is None else _run(row)
 
 

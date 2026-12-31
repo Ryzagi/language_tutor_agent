@@ -243,18 +243,29 @@ async def _schedule(tx: LearnerTx, now: datetime, key: str, value: str, message_
     return [Send(Screen(t.PROFILE_TIME_SET.format(next=shown, new=local.strftime("%H:%M"))))]
 
 
+def level_buttons(tx: LearnerTx) -> tuple[Button, ...]:
+    """A button for each level he may set by hand now."""
+    nb, tmap, lang = _nb(tx), tx.content.tmap, tx.learner.lang
+    settable = [level for level in _SETTABLE.values() if can_set_level(nb, tmap, level)]
+    return tuple(_button(level_label(lang, level), "lvl", _of_course(lang) + level.label) for level in settable)
+
+
+def _of_course(lang: str) -> str:
+    """What opens the value of a level button of ``lang``: one of another language left in the chat never moves the
+    level of the one he learns. Nothing for English, whose buttons are older than the other courses."""
+    return "" if lang == ENGLISH else f"{lang}-"
+
+
 async def _level(tx: LearnerTx, value: str, message_id: int | None) -> list[Out]:
     """The levels he may set by hand, or one of them set at once."""
     nb, tmap, t = _nb(tx), tx.content.tmap, _texts(tx.learner)
-    # a level button of another language is named so: one left in the chat never moves the level of this one
-    of_course = "" if tx.learner.lang == ENGLISH else f"{tx.learner.lang}-"
     if value == _MENU:
-        settable = [level for level in _SETTABLE.values() if can_set_level(nb, tmap, level)]
         parts = [t.PROFILE_LEVEL.format(level=level_label(tx.learner.lang, nb.level))]
-        if not settable:
+        row = level_buttons(tx)
+        if not row:
             parts.append(t.PROFILE_NO_LEVELS)
-        row = tuple(_button(level_label(tx.learner.lang, level), "lvl", of_course + level.label) for level in settable)
         return [_in_place(_sub_screen("\n\n".join(parts), [row] if row else [], t), message_id)]
+    of_course = _of_course(tx.learner.lang)
     level = _SETTABLE.get(value.removeprefix(of_course)) if value.startswith(of_course) else None
     if level is None or not can_set_level(nb, tmap, level):
         return _old(tx)
@@ -311,17 +322,25 @@ def _repeat(tx: LearnerTx, theme_id: str, repeat: bool) -> list[Out]:
     return [Toast(t.TOAST_REPEAT_KEPT if repeat else t.TOAST_DROPPED)]
 
 
-async def _pause(tx: LearnerTx, now: datetime, paused: bool) -> list[Out]:
-    """A pause, or its end, which brings today's first question when none was served yet."""
-    nb, t = _nb(tx), _texts(tx.learner)
+def pause(tx: LearnerTx, paused: bool) -> bool:
+    """A pause, or its end, and nothing asked after it; False when he has what he asks for already."""
+    nb = _nb(tx)
     if nb.paused == paused:
-        return _old(tx)
+        return False
     tx.nb = set_paused(nb, paused)
     tx.call("set_paused", paused=paused)
+    return True
+
+
+async def _pause(tx: LearnerTx, now: datetime, paused: bool) -> list[Out]:
+    """A pause, or its end, which brings today's first question when none was served yet."""
+    t = _texts(tx.learner)
+    if not pause(tx, paused):
+        return _old(tx)
     if paused:
         return [Send(Screen(t.PROFILE_PAUSED))]
     outs: list[Out] = [Send(Screen(t.PROFILE_RESUMED))]
-    today = tx.nb.today
+    today = _nb(tx).today
     if today.open is None and today.served_main + today.served_side == 0:
         outs += await daily.serve_next(tx, now)
     return outs

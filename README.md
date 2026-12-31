@@ -54,6 +54,9 @@ The entry points read these variables through `Settings.from_env`:
 | `COACH_POSTHOG_KEY` | The PostHog project token (it starts with `phc_`) the worker sends the learners' events with. | No. Without it nothing is sent to PostHog |
 | `COACH_POSTHOG_HOST` | PostHog's address for events: EU Cloud's, or `https://us.i.posthog.com` for a project in the US. | No, default `https://eu.i.posthog.com` |
 | `COACH_AUDIO_URL` | The public address of the storage bucket with the recordings (Supabase: `https://<project-ref>.supabase.co/storage/v1/object/public/recordings`). Telegram fetches each recording from it once. | No. Without it nobody is asked to listen: those questions are asked in Russian |
+| `COACH_APP_LIMIT` | How many learners without Telegram may learn at the same time: the phone app's interface (below). 0 lets in only learners of the bot, with a code. | No. Without it the interface does not exist |
+| `COACH_APP_MIN_VERSION` | The oldest version of the app that is not asked to update. | No, default `0.1.0` |
+| `COACH_CONTACT` | Where people write about their data: an e-mail address, a Telegram name such as `@name`, or the `https://` address of a page. It stands on the page `/privacy`, which both app stores ask for. | No. Without it the page does not exist |
 
 With both webhook variables set, the web process receives Telegram's updates by webhook; with neither, it takes them
 by long polling. One without the other stops it at start-up with an error naming the one missing.
@@ -451,6 +454,50 @@ OpenAI and replies. The code is `src/coach/bot/asking.py`, and what the AI is to
 - A question that got no answer does not count toward the learner's day, but after 3 of them he can ask no more until his
   next day. One the shared limit refused, so that no call was made, counts for nothing.
 - The request tells OpenAI not to store the question and the answer for later retrieval (`store` is false).
+
+## The phone app's interface
+
+The app (`app/`) is the same coach on a phone. It asks `src/coach/api/`, which runs the bot's own flows on the same
+database and answers with what they leave as JSON, so a question answered in the app moves everything as one answered in
+the bot, and a learner may use both on one day. What the two say to each other is written down in
+`app/src/api/types.ts`.
+
+- **It is off unless you turn it on.** Without `COACH_APP_LIMIT` the web process has no path under `/v1` and the bot
+  knows no `/app`. With it the web process serves `/v1` in both of its modes, and phones reach it over HTTPS through a
+  proxy that forwards to its port, such as the Caddy block in section 8 of `deploy/server-setup.md`.
+- **A learner of the bot comes in with a code.** The app opens the bot at `https://t.me/<bot>?start=app`, or he sends
+  it `/app`, and it answers with a code that lets one phone in as him within 10 minutes. The bot tells him in the chat
+  of each phone that signs in so; a button there, and under `/app`, signs all of them out. A phone he has not used for
+  half a year is signed out by itself.
+- **A new learner may start in the app itself**, without Telegram, while fewer than `COACH_APP_LIMIT` such learners
+  have a level, or signed up within the last day: one who never gets that far gives his place back. At most 200 come in
+  an hour, and 10 a day from one address. He takes no place of `COACH_BETA_LIMIT`, and nothing that writes to Telegram
+  ever writes to him: not the worker, the announcements or his friends' notices. A report of his hides the exercise from
+  him alone; it still stands in the founder's report.
+- **What it may use is limited**, so that the bot always has its share of the process, of the database's connections and
+  of the traffic its plan allows: 500 requests a day for a learner and 10,000 for all of them, about 3 GB a month of the
+  free plan's 5. Past that the app is told to wait, and the web process logs one error an hour. The numbers stand in
+  `src/coach/api/limits.py`, to be raised with the plan. They are counted in the process and start anew with it. A
+  request without a session is counted by the address it comes from, which the proxy passes on in `X-Forwarded-For`.
+- **Once such a learner exists, never roll back** to a commit from before the interface: the older worker would write to
+  a chat he does not have. Fix the fault in a new commit.
+- **The page `/privacy`** says in both languages what is kept of a learner, who sees it and how it is deleted. The app
+  links to it, and both stores ask for its address. It exists with `COACH_CONTACT`, without the interface too. Its text
+  is `PRIVACY` in `src/coach/render/texts_ru.py` and `texts_en.py`: whoever changes what is stored, or whom it is sent
+  to, changes it there and its date with it.
+
+To try the app on this machine, run the interface alone, without Telegram, on the local cluster (Run it locally, above):
+
+```bash
+export COACH_DATABASE_URL='<the DSN that coach.devdb printed>'
+PYTHONPATH=src uv run python -m coach.api.dev --port 8787    # --recordings <folder>, --limit <new learners>
+curl -d '{"days": 1}' http://127.0.0.1:8787/dev/clock        # moves its clock on to a learner's next day
+curl -d '{"tg_user_id": 1001}' http://127.0.0.1:8787/dev/code    # the code the bot would give this learner
+```
+
+It refuses a database that is not on this machine and never reads `.env`. Only this machine reaches it, with its
+emulators and simulators; for a phone in the same network add `--host 0.0.0.0`. `--recordings` serves the recordings of
+a folder (`<name>.ogg`, and `<name>.m4a` for a phone that asks for it); without it no question is one to listen to.
 
 ## Product analytics in PostHog
 

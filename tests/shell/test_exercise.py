@@ -181,7 +181,8 @@ def test_the_question_of_every_kind_under_its_label(kind, options, level):
     parts = [KIND_LABELS[kind], QUOTED]
     if options is LONG:
         parts.append("\n".join(lettered(LONG)))
-    if level is Level.A1:
+    # what to say in English is said in Russian already, and what a sentence means is what he is asked
+    if level is Level.A1 and kind not in (ExerciseKind.PICK_SENTENCE, ExerciseKind.PICK_MEANING):
         parts.append(spoiler())
     assert screen.text == "\n\n".join(parts)
     assert_telegram_html(screen.text)

@@ -204,6 +204,19 @@ async def test_silence_brings_one_notice_at_three_missed_days_and_quiet_from_sev
     )  # quiet: no longer advanced until he comes back
 
 
+async def test_one_who_acts_before_the_tick_on_the_day_he_would_go_quiet_is_asked(pool, content, contents):
+    """His own action opened that day, so he is there: the silence is over, whatever his missed days say."""
+    lr = await make_learner(pool, content, notified_day=1)
+    for n in range(6):
+        await tick(pool, contents, B1 + n * DAY)
+    at = B1 + 6 * DAY + 5 * SEC
+    async with learner_tx(pool, contents, lr.tg_user_id, at) as tx:  # what /plan does
+        assert await daily.enter(tx, at) == [] and tx.nb.missed_days == 7
+    assert await tick(pool, contents, B1 + 6 * DAY + 20 * SEC) == replace(NOTHING, questions=1)
+    assert not (await learner_row(pool, lr.id))["quiet"]
+    assert await tick(pool, contents, B1 + 7 * DAY) == replace(NOTHING, advanced=1, quieted=1)  # silent again
+
+
 async def test_the_notice_still_comes_when_the_worker_slept_through_the_third_boundary(pool, content, contents):
     lr = await make_learner(pool, content, notified_day=1)
     await tick(pool, contents, B1 + 4 * DAY + MIN)  # five boundaries at once: 5 missed days

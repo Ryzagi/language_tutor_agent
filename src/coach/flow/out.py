@@ -2,7 +2,10 @@
 
 A ``Screen`` cuts its own text to Telegram's limit, closing every tag the cut leaves open, so no flow or render
 function cuts text itself. A ``Send`` also travels through the outbox as JSON, which ``sends_to_json`` and
-``sends_from_json`` write and read without loss."""
+``sends_from_json`` write and read without loss.
+
+The phone app (``coach.api``) runs the same flows and draws the screens of its own from his state. A flow says which of
+its messages those are (``Send.about``); every other one is news, which the app shows as a card."""
 
 import re
 from collections.abc import Mapping, Sequence
@@ -66,6 +69,12 @@ def _cut_line(line: str) -> str:
     return line[:end] + _MORE + _closing(open_tags)
 
 
+# What a message is about when the phone app draws it itself, from the state it leaves behind (``Send.about``).
+QUESTION = "question"  # a question, one of the level test, or the explanation of an answer
+RULE = "rule"  # a theme's rule card
+DAY = "day"  # the day's end
+SETTING = "setting"  # what he is asked after his first questions
+
 BLUE = "primary"  # Telegram's names of the colours: the one button of a message that goes on
 GREEN = "success"  # his own topic, the one interest he writes himself
 RED = "danger"  # a button that deletes
@@ -105,6 +114,8 @@ class Send:
     silent: bool = False  # sent without sound (Telegram's disable_notification): a friend's notice wakes nobody
     reply_to: int | None = None  # his message this one answers, shown above it; sent all the same when it is gone
     voice: Voice | None = None
+    # One of the four above, None for news. It changes nothing in the bot: not stored in the outbox, nor compared.
+    about: str | None = field(default=None, compare=False)
 
 
 @dataclass(frozen=True)

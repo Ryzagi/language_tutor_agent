@@ -31,10 +31,18 @@ from coach.engine.levels import Level
 from coach.engine.notebook import Answer, ExerciseRequest, Notebook, Outcome, Purpose, ThemeState, progress_of
 from coach.engine.requests import KIND_FOR
 from coach.engine.rules import RULES
-from coach.engine.session import can_one_more, extras_later, extras_now, next_request, record_answer, skip_open
+from coach.engine.session import (
+    can_one_more,
+    extras_later,
+    extras_now,
+    next_request,
+    record_answer,
+    set_used_up,
+    skip_open,
+)
 from coach.flow import away, days, friends
 from coach.flow.day_line import day_line
-from coach.flow.out import BLUE, Button, Edit, Out, Screen, Send, Toast, Voice
+from coach.flow.out import BLUE, DAY, QUESTION, RULE, Button, Edit, Out, Screen, Send, Toast, Voice
 from coach.render import cards, markup, texts
 from coach.render.callbacks import Misc, More
 from coach.render.exercise import build_screen, expired_screen, explanation_screen, question_screen, rule_card_screen
@@ -43,14 +51,14 @@ from coach.store.learners import LearnerTx
 from coach.store.reports import auto_hide
 from coach.store.stock import Board, SentExercise
 
-_RULE_PURPOSES = frozenset({Purpose.MAIN, Purpose.EXTRA, Purpose.ONE_MORE})  # the questions with a Rule button
-_IN_FLIGHT = timedelta(seconds=30)  # an undelivered question younger than this is still on its way
-_DONT_KNOW = 9  # the option index of "I don't know"
-_BUILT = 8  # the option index of the sentence he built
+RULE_PURPOSES = frozenset({Purpose.MAIN, Purpose.EXTRA, Purpose.ONE_MORE})  # the questions with a Rule button
+IN_FLIGHT = timedelta(seconds=30)  # what is younger than this may still be on its way to the chat
+DONT_KNOW = 9  # the option index of "I don't know"
+BUILT = 8  # the option index of the sentence he built
 _BUILD_KIND = "build_sentence"  # what a question to build is called in the founder's analytics
 _LISTEN_KIND = "listen_build"  # and one he builds from its recording
 _COUNTED = frozenset({Purpose.MAIN, Purpose.ONE_MORE})  # an answer to these always moves its theme's counter
-_SETTINGS_ASKED_UNTIL = 3  # the last learner-day the settings he left unanswered are asked at the end of
+SETTINGS_ASKED_UNTIL = 3  # the last learner-day the settings he left unanswered are asked at the end of
 
 
 def _nb(tx: LearnerTx) -> Notebook:
@@ -72,12 +80,15 @@ async def reserve_open(
     **args: Any,
 ) -> tuple[ExerciseRequest, SentExercise] | None:
     """Open a request with ``opener`` (logged as ``name`` with ``args``) and reserve an exercise for it; None when the
-    opener opens nothing. A request the stock cannot serve is skipped for the day (``skip_open``), and then the opener
-    is asked again when ``retry``, else None. Each skip uses up a slot, an extra or a run, so the retries end."""
+    opener opens nothing, and nothing is logged when it left his notebook as it was, as at every look at a finished day.
+    A request the stock cannot serve is skipped for the day (``skip_open``), and then the opener is asked again when
+    ``retry``, else None. Each skip uses up a slot, an extra or a run, so the retries end."""
     while True:
-        nb, req = opener(_nb(tx))
+        before = _nb(tx)
+        nb, req = opener(before)
         tx.nb = nb
-        tx.call(name, **args)
+        if req is not None or nb is not before:
+            tx.call(name, **args)
         if req is None:
             return None
         sent = await stock.reserve(tx, req)
@@ -92,11 +103,17 @@ async def reserve_open(
 async def first_question_header(tx: LearnerTx) -> str:
     """The streak line his day's first question carries, once: the broken streak's record, or the freeze that kept
     it; "" when there is none."""
-    note = tx.learner.streak_note
+    line = streak_line(tx)
+    if tx.learner.streak_note is not None:
+        tx.update(streak_note=None)
+    return line
+
+
+def streak_line(tx: LearnerTx) -> str:
+    """The streak line that waits for his day's first question; "" when there is none."""
+    note, t = tx.learner.streak_note, _texts(tx)
     if note is None:
         return ""
-    tx.update(streak_note=None)
-    t = _texts(tx)
     if note["broken"]:
         broken: str = t.STREAK_NOTE_BROKEN.format(longest=note["longest"])
         return broken
@@ -106,15 +123,19 @@ async def first_question_header(tx: LearnerTx) -> str:
     return ""
 
 
+def run_place(nb: Notebook, purpose: Purpose) -> tuple[int, int] | None:
+    """Which question of how many the open one of a test-out or a level-up check is; None for any other."""
+    if purpose is Purpose.TEST_OUT and nb.test_out is not None:
+        return nb.test_out.right + 1, RULES.test_out_length
+    if purpose is Purpose.LEVEL_UP_CHECK and nb.level_up_check is not None:
+        return nb.level_up_check.asked + 1, RULES.level_up_check_length
+    return None
+
+
 def _run_line(nb: Notebook, purpose: Purpose, t: ModuleType) -> str:
     """The "n/5" line of a test-out or level-up check question; "" for any other."""
-    if purpose is Purpose.TEST_OUT and nb.test_out is not None:
-        n, total = nb.test_out.right + 1, RULES.test_out_length
-    elif purpose is Purpose.LEVEL_UP_CHECK and nb.level_up_check is not None:
-        n, total = nb.level_up_check.asked + 1, RULES.level_up_check_length
-    else:
-        return ""
-    line: str = t.RUN_COUNTER.format(n=n, total=total)
+    place = run_place(nb, purpose)
+    line: str = "" if place is None else t.RUN_COUNTER.format(n=place[0], total=place[1])
     return line
 
 
@@ -127,7 +148,7 @@ async def question_outs(tx: LearnerTx, req: ExerciseRequest, sent: SentExercise,
     outs: list[Send] = []
     if req.show_rule_card:
         card = rule_card_screen(tx.content.themes[sent.exercise.theme_id])
-        outs.append(Send(replace(card, text=f"{header}\n\n{card.text}") if header else card))
+        outs.append(Send(replace(card, text=f"{header}\n\n{card.text}") if header else card, about=RULE))
         header = ""
     t = _texts(tx)
     over = "\n".join(
@@ -139,7 +160,7 @@ async def question_outs(tx: LearnerTx, req: ExerciseRequest, sent: SentExercise,
         )
         if part
     )
-    rule_button, voice = req.purpose in _RULE_PURPOSES, None
+    rule_button, voice = req.purpose in RULE_PURPOSES, None
     if sent.built is not None:
         ex, serial, built = sent.exercise, sent.serial, sent.built
         screen = build_screen(ex, serial, built, rule_button=rule_button, t=t, header=over)
@@ -152,7 +173,7 @@ async def question_outs(tx: LearnerTx, req: ExerciseRequest, sent: SentExercise,
         if sent.heard and ex.asked is not None:
             voice = Voice(ex.asked, screen)
             screen = question_screen(ex, serial, level=nb.level, rule_button=rule_button, t=t, header=over, heard=True)
-    outs.append(Send(screen, sent_serial=sent.serial, voice=voice))
+    outs.append(Send(screen, sent_serial=sent.serial, voice=voice, about=QUESTION))
     changes: dict[str, Any] = {"notified_day": nb.day}
     if tx.learner.notified_day < nb.day:
         changes["notified_at"] = tx.now
@@ -166,7 +187,7 @@ def board_screen(board: Board, serial: int) -> Screen:
     """A sentence he is building, as his last tap left it, or a question whose recording he cannot listen to. The lines the question came with over its title, on his
     streak or on having seen it before, have been read by then and are gone."""
     t = texts.of(board.language_code)
-    rule_button = board.purpose in _RULE_PURPOSES
+    rule_button = board.purpose in RULE_PURPOSES
     if board.built is None:
         return question_screen(board.exercise, serial, level=board.level, rule_button=rule_button, t=t)
     return build_screen(board.exercise, serial, board.built, rule_button=rule_button, t=t, heard=board.heard)
@@ -217,7 +238,7 @@ async def serve_next(tx: LearnerTx, now: datetime, *, resend: bool = False) -> l
             return []
         elif await outbox.pending_serial(tx, req.serial):  # still waiting in the outbox, even for /today
             return [Toast(t.TOAST_ONE_MOMENT)]
-        elif not resend and (sent.message_id is not None or tx.now - sent.sent_at < _IN_FLIGHT):
+        elif not resend and (sent.message_id is not None or tx.now - sent.sent_at < IN_FLIGHT):
             return [Toast(t.TOAST_ONE_MOMENT)]  # 1c
         else:
             return [*await question_outs(tx, sent.request, sent)]  # 1d: send it again, rule card included
@@ -237,9 +258,9 @@ async def serve_next(tx: LearnerTx, now: datetime, *, resend: bool = False) -> l
     if tx.learner.day_card_day < _nb(tx).day:  # 3
         return outs + await _day_end_again(tx)
     if not can_one_more(_nb(tx), tx.content.tmap):  # the day's extra questions are used up, or none can be served
-        return [*outs, Send(Screen(t.DAY_DONE_NO_MORE.format(time=_next_time(tx))))]
+        return [*outs, Send(Screen(t.DAY_DONE_NO_MORE.format(time=_next_time(tx))), about=DAY)]
     more = Button(t.BUTTON_ONE_MORE, More().pack(), colour=BLUE)
-    return [*outs, Send(Screen(t.DAY_DONE.format(time=_next_time(tx)), ((more,),)))]
+    return [*outs, Send(Screen(t.DAY_DONE.format(time=_next_time(tx)), ((more,),)), about=DAY)]
 
 
 async def later(tx: LearnerTx, now: datetime) -> list[Out]:
@@ -258,20 +279,28 @@ async def rule(tx: LearnerTx, now: datetime, serial: int) -> list[Out]:
     """The rule card of the theme of the question with this serial; an unknown serial, or a question still open that
     carries no Rule button (a review, a test-out), gets the old-button toast. A retired theme keeps its card."""
     sent = await stock.get_sent(tx, serial)
-    if sent is None or (sent.answered_at is None and sent.purpose not in _RULE_PURPOSES):
+    if sent is None or not has_rule(sent):
         return [Toast(_texts(tx).TOAST_OLD_BUTTON)]
-    return [Send(rule_card_screen(tx.content.themes[sent.exercise.theme_id]))]
+    return [Send(rule_card_screen(tx.content.themes[sent.exercise.theme_id]), about=RULE)]
+
+
+def has_rule(sent: SentExercise) -> bool:
+    """He may look at the rule of this question's theme: once it is answered, and before that where a rule gives
+    nothing away."""
+    return sent.answered_at is not None or sent.purpose in RULE_PURPOSES
 
 
 async def answer(
-    tx: LearnerTx, now: datetime, serial: int, option: int, message_id: int, *, ask: bool = False
+    tx: LearnerTx, now: datetime, serial: int, option: int, message_id: int | None, *, ask: bool = False
 ) -> list[Out]:
     """His tap on ``option`` (9 for "I don't know", 8 to hand in the sentence he built) of the question with this
     serial, in the message ``message_id``: the explanation edited into that message, with the recording of the correct
     sentence inside it when there is one that he has not heard in the question, then the messages the answer's effects bring and the day's end. A tap before he is done with onboarding, on no question of his, on no option of
     it, or on an older copy of it is an old button; a question answered before gets its explanation again and counts
     once; one neither open today nor kept from yesterday has expired; one of a language he has left since is not
-    answered here. ``ask``: the explanation carries the button that asks the coach a question."""
+    answered here. ``ask``: the explanation carries the button that asks the coach a question. ``message_id`` None: he
+    answers in the phone app and not by a tap in a chat, so there is no older copy of the question to tell apart and no
+    message to edit."""
     from coach.flow import onboarding  # onboarding imports this module
 
     t = _texts(tx)
@@ -279,36 +308,30 @@ async def answer(
         return [Toast(t.TOAST_OLD_BUTTON)]
     if tx.course_away:  # the question stays open until the course is back
         return away.told(tx)
-    if option == _BUILT:
+    if option == BUILT:
         await stock.hold(tx, serial)
     sent = await stock.get_sent(tx, serial)
-    if sent is None or not _is_option(sent, option) or sent.message_id not in (None, message_id):
+    if sent is None or not is_option(sent, option):
+        return [Toast(t.TOAST_OLD_BUTTON)]
+    if message_id is not None and sent.message_id not in (None, message_id):
         return [Toast(t.TOAST_OLD_BUTTON)]
     nb, ex = _nb(tx), sent.exercise
     lang = tx.content.themes[ex.theme_id].lang
     if sent.answered_at is None and lang != tx.learner.lang:  # it waits, or grows old, with its own course
         return [Toast(t.TOAST_OTHER_COURSE.format(language=texts.language_of(lang, t)))]
     if sent.answered_at is not None:
-        line = _counter_line(nb, ex.theme_id, sent.counter_before, sent.counter_after, t)
-        today = nb.today
-        set_done = today.answered + today.skipped >= today.main_slots + today.side_slots
-        carded = set_done and sent.request.planned  # the day card stands under it, or comes now
-        card = _explanation(tx, sent, sent.option_index, sent.handed_in, serial, line, ask=ask, carded=carded)
-        outs: list[Out] = [Edit(message_id, card, await _sound(tx, sent)), Toast(t.TOAST_ALREADY_ANSWERED)]
-        if tx.learner.day_card_day < nb.day and set_done:
-            outs += await _day_end_again(tx)
-        return outs
+        return await _explained_again(tx, now, sent, message_id, ask)
     if nb.today.open is not None and serial == nb.today.open.serial:
         late = False
     elif nb.today.late is not None and serial == nb.today.late.serial:
         late = True
     else:
         await stock.mark_expired(tx, serial)
-        return [Edit(message_id, expired_screen(ex, t=t, built=sent.built)), Toast(t.TOAST_EXPIRED)]
-    if option == _BUILT and not sent.built:
+        return [_shown(message_id, expired_screen(ex, t=t, built=sent.built)), Toast(t.TOAST_EXPIRED)]
+    if option == BUILT and not sent.built:
         return [Toast(t.TOAST_BUILD_FIRST)]
-    built = judge(ex, sent.built) if option == _BUILT and sent.built else None
-    chosen: int | None = built.option if built is not None else None if option == _DONT_KNOW else option
+    built = judge(ex, sent.built) if option == BUILT and sent.built else None
+    chosen: int | None = built.option if built is not None else None if option == DONT_KNOW else option
     if chosen is None:
         outcome, tag = Outcome.DONT_KNOW if built is None else Outcome.WRONG, None
     elif ex.options[chosen].right:
@@ -372,7 +395,7 @@ async def answer(
         line = _counter_line(new, ex.theme_id, counter_before, counter_after, t)
     day_over = any(isinstance(effect, DayComplete) for effect in effects)
     card = _explanation(tx, sent, chosen, built, serial, line, ask=ask, carded=day_over)
-    outs = [Edit(message_id, card, await _sound(tx, sent))]
+    outs: list[Out] = [_shown(message_id, card, await sound(tx, sent))]
     outs += await present_effects(tx, effects, cause=cause)
     after = _nb(tx)
     passed_by_test_out = any(isinstance(effect, ThemePassed) and effect.by_test_out for effect in effects)
@@ -383,7 +406,43 @@ async def answer(
     if sent.purpose is Purpose.LEVEL_UP_CHECK and after.level_up_check is None and not level_changed:
         outs.append(Send(Screen(t.LEVEL_UP_CHECK_FAILED.format(level=level_label(tx.learner.lang, after.level)))))
     if day_over:
-        outs += await day_end(tx)
+        closing = await day_end(tx)
+        # An offer this answer brought is among them: it stands under the day card, once.
+        outs = [*(out for out in outs if out not in closing), *closing]
+    return outs
+
+
+async def answered_elsewhere(
+    tx: LearnerTx, now: datetime, serial: int, message_id: int, *, ask: bool = False
+) -> list[Out]:
+    """His tap on a word of the question with this serial, when he answered it in the phone app and its message in the
+    chat still shows it to be built: the explanation of that answer, as at a tap on an option. A word is no answer, so
+    a question that is not answered stays as it is, and the button is an old one."""
+    if tx.learner.onboarding_step == "done" and tx.course_away:
+        return away.told(tx)
+    sent = await stock.get_sent(tx, serial) if tx.learner.onboarding_step == "done" else None
+    if sent is None or sent.answered_at is None or sent.message_id not in (None, message_id):
+        return [Toast(_texts(tx).TOAST_OLD_BUTTON)]
+    return await _explained_again(tx, now, sent, message_id, ask)
+
+
+async def _explained_again(
+    tx: LearnerTx, now: datetime, sent: SentExercise, message_id: int | None, ask: bool
+) -> list[Out]:
+    """The explanation of a question answered before, and the day's end when that was not shown yet."""
+    assert sent.answered_at is not None, "only an answered question is explained again"
+    nb, t = _nb(tx), _texts(tx)
+    line = _counter_line(nb, sent.exercise.theme_id, sent.counter_before, sent.counter_after, t)
+    today = nb.today
+    set_done = today.answered + today.skipped >= today.main_slots + today.side_slots
+    # The day card comes now, or has just come with that answer. Of an older answer that is not known: the card may have
+    # been shown in the phone app alone.
+    card_due = tx.learner.day_card_day < nb.day
+    carded = set_done and sent.request.planned and (card_due or now - sent.answered_at < IN_FLIGHT)
+    card = _explanation(tx, sent, sent.option_index, sent.handed_in, sent.serial, line, ask=ask, carded=carded)
+    outs: list[Out] = [_shown(message_id, card, await sound(tx, sent)), Toast(t.TOAST_ALREADY_ANSWERED)]
+    if card_due and set_done:
+        outs += await _day_end_again(tx)
     return outs
 
 
@@ -422,7 +481,13 @@ async def present_effects(tx: LearnerTx, effects: Sequence[Effect], *, cause: st
     return outs
 
 
-async def _sound(tx: LearnerTx, sent: SentExercise) -> str | None:
+def _shown(message_id: int | None, screen: Screen, recording: str | None = None) -> Out:
+    """``screen`` in place of the question he tapped in, with the recording inside it; for an answer given in the phone
+    app a message nobody is sent."""
+    return Send(screen, about=QUESTION) if message_id is None else Edit(message_id, screen, recording)
+
+
+async def sound(tx: LearnerTx, sent: SentExercise) -> str | None:
     """The recording his explanation plays: the correct sentence, unless he heard it in the question or cannot listen
     today. It stands inside the message: on its own under it, it looked like one that came late (founder,
     2026-12-27)."""
@@ -430,11 +495,16 @@ async def _sound(tx: LearnerTx, sent: SentExercise) -> str | None:
     return audio if audio is not None and not sent.by_ear and await stock.can_listen(tx, _nb(tx).day) else None
 
 
-def _is_option(sent: SentExercise, option: int) -> bool:
+def is_option(sent: SentExercise, option: int) -> bool:
     """``option`` is a button this question has: "I don't know", and the sentence he built or one of the options."""
-    if option == _DONT_KNOW:
+    if option == DONT_KNOW:
         return True
-    return option == _BUILT if sent.built is not None else 0 <= option < len(sent.exercise.options)
+    return option == BUILT if sent.built is not None else 0 <= option < len(sent.exercise.options)
+
+
+def title_lang(tx: LearnerTx) -> str:
+    """The language of a theme's title in his explanations: English when his interface or his explanations are."""
+    return "en" if "en" in (tx.learner.explain_lang, texts.lang(tx.learner.language_code)) else "ru"
 
 
 def _explanation(
@@ -449,22 +519,21 @@ def _explanation(
     carded: bool,
 ) -> Screen:
     """The explanation of the exercise ``sent`` after the answer ``chosen``, or the sentence ``built``, read from his notebook as it is after the answer, so a
-    repeated tap the same day gets the same screen. The theme's title is English when his interface or his
-    explanations are, and then it is shown without the English term beside it. ``carded``: the day card comes under
-    it, and the button that leads on is there."""
-    nb, lang = _nb(tx), tx.learner.explain_lang
-    title_lang = "en" if "en" in (lang, texts.lang(tx.learner.language_code)) else "ru"
+    repeated tap the same day gets the same screen. An English title is shown without the English term beside it.
+    ``carded``: the day card comes under it, and the button that leads on is there. The extras can be put off only
+    while the planned set has a question to come before them."""
+    nb, titled_in = _nb(tx), title_lang(tx)
     ex: Exercise = sent.exercise
     return explanation_screen(
         ex,
         chosen,
-        theme_title=tx.content.title(ex.theme_id, title_lang),
-        title_lang=title_lang,
-        explain_lang=lang,
+        theme_title=tx.content.title(ex.theme_id, titled_in),
+        title_lang=titled_in,
+        explain_lang=tx.learner.explain_lang,
         level=nb.level,
         counter_line=counter_line,
         serial=serial,
-        extras_due=nb.today.extras_left > 0 and not nb.today.extras_deferred,
+        extras_due=nb.today.extras_left > 0 and not nb.today.extras_deferred and not set_used_up(nb),
         t=_texts(tx),
         ask=ask,
         more=can_one_more(nb, tx.content.tmap),
@@ -488,10 +557,17 @@ def _counter_line(nb: Notebook, theme_id: str, before: int | None, after: int | 
     else:
         template = t.COUNTER_HELD
     line: str = template.format(bar=markup.bar(after, RULES.pass_at), counter=after, top=RULES.pass_at)
+    days_left = answer_days_left(nb, theme_id, after)
+    return line if days_left is None else line + t.COUNTER_DAYS_LEFT.format(days=days_left)
+
+
+def answer_days_left(nb: Notebook, theme_id: str, counter: int) -> int | None:
+    """The days with answers a theme still needs once an answer took its counter to the top; None below the top, and
+    once it is no longer active."""
     p = nb.progress.get(theme_id)  # a theme the map has since lost is no longer in the notebook
-    if after == RULES.pass_at and p is not None and p.state is ThemeState.ACTIVE:
-        line += t.COUNTER_DAYS_LEFT.format(days=RULES.min_answer_days - len(p.answer_days))
-    return line
+    if counter != RULES.pass_at or p is None or p.state is not ThemeState.ACTIVE:
+        return None
+    return RULES.min_answer_days - len(p.answer_days)
 
 
 async def day_end(tx: LearnerTx) -> list[Out]:
@@ -508,9 +584,9 @@ async def day_end(tx: LearnerTx) -> list[Out]:
     told = await friends.day_completed(tx)
     if setup == onboarding.FIRST:
         return [*told, *await onboarding.ask_settings(tx, tx.now)]
-    asked = await onboarding.ask_settings(tx, tx.now) if setup is not None and nb.day <= _SETTINGS_ASKED_UNTIL else []
+    asked = await onboarding.ask_settings(tx, tx.now) if setup is not None and nb.day <= SETTINGS_ASKED_UNTIL else []
     card = cards.day_card(tx, words_due=(await words.counts(tx)).due)
-    return [Send(card, marks={"day_card_day": nb.day}), *told, *cards.standing_offer(tx), *asked]
+    return [Send(card, marks={"day_card_day": nb.day}, about=DAY), *told, *cards.standing_offer(tx), *asked]
 
 
 async def _day_end_again(tx: LearnerTx) -> list[Out]:
@@ -518,7 +594,7 @@ async def _day_end_again(tx: LearnerTx) -> list[Out]:
     ``day_end``."""
     from coach.flow import onboarding  # onboarding imports this module
 
-    if tx.learner.setup_step in onboarding.SETTINGS and _nb(tx).day <= _SETTINGS_ASKED_UNTIL:
+    if tx.learner.setup_step in onboarding.SETTINGS and _nb(tx).day <= SETTINGS_ASKED_UNTIL:
         return [*await onboarding.ask_settings(tx, tx.now)]
     return await day_end(tx)
 
@@ -533,7 +609,7 @@ async def waiting_card(tx: LearnerTx) -> list[Out]:
     if tx.learner.day_card_day >= nb.day or today.answered + today.skipped < today.main_slots + today.side_slots:
         return []
     card = cards.day_card(tx, words_due=(await words.counts(tx)).due)
-    return [Send(card, marks={"day_card_day": nb.day}), *cards.standing_offer(tx)]
+    return [Send(card, marks={"day_card_day": nb.day}, about=DAY), *cards.standing_offer(tx)]
 
 
 def _next_time(tx: LearnerTx) -> str:

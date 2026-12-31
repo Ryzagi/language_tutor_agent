@@ -14,6 +14,7 @@ import re
 from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass, replace
 from functools import lru_cache
+from itertools import accumulate
 from pathlib import Path
 from typing import Any
 
@@ -65,8 +66,18 @@ def judge(ex: Exercise, order: Sequence[int]) -> Built:
 def enough(ex: Exercise, order: Sequence[int]) -> bool:
     """Whether what he built has as many words as the shortest sentence it may be, ``also`` among them: before that it is
     unfinished whatever it says, and cannot be handed in by a slip of the finger."""
-    shortest = min(len(words(text)) for text in (*(option.text for option in ex.options), *ex.also))
-    return len(words(joined(ex.tiles, order))) >= shortest
+    return len(words(joined(ex.tiles, order))) >= _shortest(ex)
+
+
+def fewest(ex: Exercise) -> int:
+    """The fewest tiles that hold as many words as that, whatever they say: with fewer he cannot be finished."""
+    held = accumulate(sorted((len(words(tile)) for tile in ex.tiles), reverse=True))
+    return next((n for n, so_far in enumerate(held, start=1) if so_far >= _shortest(ex)), len(ex.tiles))
+
+
+def _shortest(ex: Exercise) -> int:
+    """The words of the shortest sentence he may be building."""
+    return min(len(words(text)) for text in (*(option.text for option in ex.options), *ex.also))
 
 
 def spare(ex: Exercise) -> bool:

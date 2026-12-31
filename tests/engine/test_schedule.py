@@ -3,6 +3,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
+from coach.engine import schedule
 from coach.engine.schedule import next_notification, zone_ok
 
 BERLIN = "Europe/Berlin"
@@ -25,6 +26,16 @@ def utc(*args):
 )
 def test_zone_ok(zone, ok):
     assert zone_ok(zone) is ok
+
+
+def test_the_zones_are_read_from_the_disk_once(monkeypatch):
+    read = []
+    monkeypatch.setattr(schedule, "available_timezones", lambda: read.append(1) or {"Mars/Base"})
+    schedule._installed.cache_clear()
+    try:
+        assert zone_ok("Mars/Base") and not zone_ok("Europe/Berlin") and len(read) == 1
+    finally:
+        schedule._installed.cache_clear()
 
 
 def test_after_must_be_timezone_aware():

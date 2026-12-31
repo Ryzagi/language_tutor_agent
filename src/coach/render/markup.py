@@ -24,21 +24,36 @@ def sentence(text: str) -> str:
     """A sentence to answer: escaped, each gap shown as five bold underscores. A Russian cue that holds what to say in
     quotation marks, such as «Как сказать: «…»?», is shown as its lead-in with the colon and, on a new line, what to
     say in bold and without the quotation marks (founder, 2026-12-10)."""
-    cue = _CUE.match(text)
-    if cue:
-        lead, said = cue.groups()
+    taken = cue(text)
+    if taken:
+        lead, said = taken
         return f"{html.escape(lead)}:\n<b>{html.escape(said)}</b>"
     return _GAP.sub(_SHOWN_GAP, html.escape(text))
 
 
+def cue(text: str) -> tuple[str, str] | None:
+    """A Russian cue taken apart, as plain text: its lead-in without the colon, and what to say without the quotation
+    marks. None for any other sentence."""
+    found = _CUE.match(text)
+    return None if found is None else (found[1], found[2])
+
+
 def correct_sentence(sentence: str, full: str, right: str) -> str:
-    """The correct sentence ``full`` in bold. When ``sentence`` has exactly one gap and filling it with ``right``, the
-    right option's text, gives ``full``, the words that fill the gap are underlined."""
+    """The correct sentence ``full`` in bold, the words that fill its gap (``filled_gap``) underlined."""
+    pieces = filled_gap(sentence, full, right)
+    if pieces is None:
+        return f"<b>{html.escape(full)}</b>"
+    before, filled, after = (html.escape(piece) for piece in pieces)
+    return f"<b>{before}<u>{filled}</u>{after}</b>"
+
+
+def filled_gap(sentence: str, full: str, right: str) -> tuple[str, str, str] | None:
+    """The correct sentence ``full`` as plain text in three parts, the second what fills the gap. None unless
+    ``sentence`` has exactly one gap and filling it with ``right``, the right option's text, gives ``full``."""
     pieces = _GAP.split(sentence)
     if len(pieces) == 2 and pieces[0] + right + pieces[1] == full:
-        before, after = pieces
-        return f"<b>{html.escape(before)}<u>{html.escape(right)}</u>{html.escape(after)}</b>"
-    return f"<b>{html.escape(full)}</b>"
+        return pieces[0], right, pieces[1]
+    return None
 
 
 def example(text: str) -> str:

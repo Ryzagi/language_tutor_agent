@@ -1,5 +1,6 @@
 import asyncio
 import contextlib
+import itertools
 import json
 import logging
 import signal
@@ -54,9 +55,10 @@ def polling_settings_for(dsn):
 
 
 @contextlib.asynccontextmanager
-async def running(pool):
+async def running(pool, clock=lambda: T0, **changes):
+    """The app by webhook, started; ``changes`` to its settings."""
     session = RecordingSession()
-    app = create_app(settings_for(pool.conninfo), session=session, clock=lambda: T0)
+    app = create_app(replace(settings_for(pool.conninfo), **changes), session=session, clock=clock)
     async with (
         app.router.lifespan_context(app),
         httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client,
@@ -401,21 +403,22 @@ async def test_the_web_process_opens_the_questions_desk_only_when_it_is_on_and_c
     assert built == ["gpt-5.4-mini"] and closed == [True]
 
 
+@pytest.mark.parametrize("app_limit, more", [(None, 0), (0, 1), (50, 1)])
 @pytest.mark.parametrize("ask_tokens, updates", [(0, 5), (100_000, 2)])
 @pytest.mark.parametrize("settings", [settings_for, polling_settings_for])
-def test_the_whole_shutdown_fits_docker_s_ten_seconds(monkeypatch, settings, ask_tokens, updates):
+def test_the_whole_shutdown_fits_docker_s_ten_seconds(monkeypatch, settings, ask_tokens, updates, app_limit, more):
     ran = {}
     monkeypatch.setattr(web_app.uvicorn, "run", lambda app, **kwargs: ran.update(kwargs))
     webhook = settings is settings_for
     given = replace(settings("postgresql://unused"), openai_content_key="sk-test-never-used", ask_tokens=ask_tokens)
-    web_app.serve(given, 8080)
+    web_app.serve(replace(given, app_limit=app_limit), 8080)
     requests = ran["timeout_graceful_shutdown"]
-    assert requests == (updates if webhook else 1)  # uvicorn's own default waits without end
+    assert requests == (updates if webhook else 1 + more)  # uvicorn's own default waits without end
     polling = 0 if webhook else updates + web_app.POLLING_END_SECONDS
     desk = asking.SHUTDOWN_GRACE + asking.SHUTDOWN_SETTLE + asking.SHUTDOWN_CANCEL if ask_tokens else 0
     pauses = 0.1 + 0.25  # uvicorn's before it waits, and aiogram's when the session closes
     total = requests + polling + desk + pauses + web_app.DRAIN_SHUTDOWN_SECONDS + web_app.POOL_SHUTDOWN_SECONDS
-    assert total <= 8.75
+    assert total <= (8.75 if webhook else 8.75 + more)
     assert web_app.ERRORS_SHUTDOWN_SECONDS <= 0.25  # within aiogram's pause, beside which it runs
 
 
@@ -456,3 +459,67 @@ async def test_polling_that_does_not_stop_is_left_after_its_share_of_the_shutdow
     task = asyncio.create_task(asyncio.Event().wait())
     await asyncio.wait_for(web_app._stop_polling(Dispatcher(), task, 0.01), timeout=5)
     assert task.cancelled()
+
+
+# ---- the phone app's interface
+
+
+SIGN_UP = {"ui": "ru", "zone": "Europe/Moscow"}
+
+
+async def test_without_its_setting_the_phone_app_s_interface_is_not_there(pool, content):
+    async with running(pool) as (_app, client, session):
+        answers = [
+            await client.get("/v1/hello"),
+            await client.get("/v1/home"),
+            await client.post("/v1/session", json=SIGN_UP),
+            await client.get("/v1/"),
+        ]
+        assert [r.status_code for r in answers] == [404] * 4
+        await make_learner(pool, content)
+        await post(client, message(1, 1001, "/app"))
+        assert "<code>" not in session.calls[-1].text
+    async with pool.connection() as conn:
+        assert (await (await conn.execute("select count(*) as n from coach.learner")).fetchone())["n"] == 1
+
+
+@pytest.mark.parametrize("app_limit", [None, 5])
+async def test_no_page_tells_of_the_process_s_paths(pool, app_limit):
+    async with running(pool, app_limit=app_limit) as (_app, client, _session):
+        for path in ("/docs", "/redoc", "/openapi.json", "/v1/docs", "/v1/openapi.json"):
+            assert (await client.get(path)).status_code == 404, path
+
+
+async def test_with_its_setting_the_app_is_served_beside_the_bot(pool, content):
+    seconds = itertools.count()
+    settings = {"app_limit": 1, "app_min_version": "0.3.0", "audio_url": "https://audio.test"}
+    async with running(pool, lambda: T0 + timedelta(seconds=next(seconds)), **settings) as (_app, client, session):
+        hello = {"open": True, "bot": f"https://t.me/{BOT_USERNAME}?start=app", "min_version": "0.3.0"}
+        assert (await client.get("/v1/hello")).json() == hello
+        assert (await client.post("/v1/session", json=SIGN_UP)).json()["home"]["step"] == "language"
+        assert (await client.get("/v1/hello")).json() == {**hello, "open": False}
+        r = await client.post("/v1/session", json=SIGN_UP)
+        assert (r.status_code, r.json()) == (403, {"error": "full"})
+        await make_learner(pool, content)
+        await post(client, message(1, 1001, "/app"))
+        code = session.calls[-1].text.partition("<code>")[2].partition("</code>")[0]
+        signed_in = (await client.post("/v1/session", json={**SIGN_UP, "code": code})).json()
+        assert signed_in["home"]["me"]["level"] == "B1" and signed_in["home"]["min_version"] == "0.3.0"
+        served = await client.post("/v1/next", headers={"Authorization": f"Bearer {signed_in['token']}"})
+        assert served.json()["question"]["serial"] == 1
+        await post(client, message(2, 1001, "/today"))  # the same question in the chat
+        asked = [button.callback_data for row in session.calls[-1].reply_markup.inline_keyboard for button in row]
+        assert Ans(s=1, o=0).pack() in asked
+        assert (await client.get("/health")).status_code == 200
+
+
+async def test_with_no_place_for_new_learners_only_a_code_lets_one_in(pool, content, polled):
+    session, stops = RecordingSession(), Stops()
+    given = replace(polling_settings_for(pool.conninfo), app_limit=0)
+    app = create_app(given, session=session, clock=lambda: T0, stop_process=stops)
+    async with (
+        app.router.lifespan_context(app),
+        httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client,
+    ):
+        assert not (await client.get("/v1/hello")).json()["open"]
+        assert (await client.post("/v1/session", json=SIGN_UP)).status_code == 403

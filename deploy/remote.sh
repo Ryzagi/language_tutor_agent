@@ -64,6 +64,7 @@ if IMAGE=$image docker compose -f compose.next.yaml up --detach --remove-orphans
   --wait-timeout "$HEALTH_WAIT_SECONDS"; then
   mv compose.next.yaml compose.yaml
   printf '%s\n' "$image" >running-image
+  rm -f failed-deploy.log # what an earlier version left when it failed: its lines name chats
 else
   IMAGE=$image docker compose -f compose.next.yaml ps --all
   # Its logs stay on the server, where nobody else reads them; putting the previous version back would remove them.

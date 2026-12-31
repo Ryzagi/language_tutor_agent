@@ -20,6 +20,7 @@ An exercise written for an own topic (its interest is the topic's key) is served
 only to a learner whose own topic now has that key: the built-in interests and that one key are all a reservation may
 take, so one learner's topic never reaches another."""
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -135,6 +136,15 @@ where l.tg_user_id = %(user)s and s.learner_id = l.id and s.serial = %(serial)s 
 returning s.built, s.heard, s.purpose, l.language_code,
   (select (n.body ->> 'level')::int from coach.notebook n where n.learner_id = l.id) as level, e.id, e.key, e.theme_id, e.kind, e.interest, e.contrast, e.body
 """
+_ANSWERED = (
+    "select 1 from coach.sent s join coach.learner l on l.id = s.learner_id where l.tg_user_id = %s and s.serial = %s"
+    " and (s.message_id is null or s.message_id = %s) and s.answered_at < %s"
+)
+# The whole sentence at once, as the phone app hands it in.
+_BUILD = (
+    "update coach.sent set built = %s::smallint[]"
+    " where learner_id = %s and serial = %s and built is not null and answered_at is null and not expired"
+)
 _COUNTS = (
     "select count(*) filter (where s.learner_day = %(day)s) as today,"
     " count(*) filter (where s.learner_day = %(day)s and s.outcome = 'right') as today_right,"
@@ -306,6 +316,19 @@ async def place(pool: Pool, tg_user_id: int, serial: int, message_id: int, tile:
     return Board(exercise, Purpose(row["purpose"]), built, heard, Level(row["level"]), row["language_code"])
 
 
+async def answered_before(pool: Pool, tg_user_id: int, serial: int, message_id: int, moment: datetime) -> bool:
+    """Whether the question in this message of his was answered before ``moment``."""
+    async with pool.connection() as conn:
+        found = await (await conn.execute(_ANSWERED, (tg_user_id, serial, message_id, moment))).fetchone()
+    return found is not None
+
+
+async def build(tx: LearnerTx, serial: int, tiles: Sequence[int]) -> None:
+    """The sentence he built in the phone app, whole, in place of the words he may have tapped in the chat before.
+    Nothing when the question is not his to build any more. Its row must be held (``hold``): it is answered next."""
+    await tx.conn.execute(_BUILD, (list(tiles), tx.learner.id, serial))
+
+
 @dataclass(frozen=True)
 class AnswerCounts:
     """How many exercises he has answered and how many of those right: the ones served on one learner-day, and all."""
@@ -378,6 +401,12 @@ async def unheard(pool: Pool, learner_id: int, serial: int) -> None:
     """The recording of this question could not be sent: it is one to read now, as if he had said he cannot listen."""
     async with pool.connection() as conn:
         await conn.execute(_UNHEARD, (learner_id, serial))
+
+
+async def cannot_listen(tx: LearnerTx, serial: int) -> None:
+    """He says in the phone app that he cannot listen: the question is one to read now, and no other is one to hear
+    that day. Nothing for one he does not hear, or that is no longer open."""
+    await tx.conn.execute(_UNHEARD, (tx.learner.id, serial))
 
 
 async def can_listen(tx: LearnerTx, learner_day: int) -> bool:

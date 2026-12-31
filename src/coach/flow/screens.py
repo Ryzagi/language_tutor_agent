@@ -13,9 +13,19 @@ from coach.content.languages import level_label
 from coach.engine import plan as plan_order
 from coach.engine import session
 from coach.engine.levels import Level
-from coach.engine.notebook import PASSED_STATES, Notebook, Origin, TagHit, ThemeProgress, ThemeState, progress_of
+from coach.engine.notebook import (
+    PASSED_STATES,
+    Notebook,
+    Origin,
+    Streak,
+    TagHit,
+    ThemeProgress,
+    ThemeState,
+    progress_of,
+)
 from coach.engine.rules import RULES
 from coach.engine.streak import close_day
+from coach.engine.themes import Theme, ThemeMap
 from coach.flow import away, courses
 from coach.flow.out import BLUE, Button, Edit, Out, Screen, Send, Toast
 from coach.render import markup, texts
@@ -23,8 +33,8 @@ from coach.render.callbacks import Menu, Misc, Prof, TestOut
 from coach.store import stock
 from coach.store.learners import LearnerTx
 
-_CHECKED_STATES = frozenset({ThemeState.CHECKED, ThemeState.CHECKED_ONCE})
-_STATS_TOP = 3
+CHECKED_STATES = frozenset({ThemeState.CHECKED, ThemeState.CHECKED_ONCE})
+STATS_TOP = 3  # the families of mistakes the statistics name
 _NEXT_SHOWN = 3
 THEMES = "themes"  # the plan's button to its other themes, and that list's page buttons
 _THEMES_OPEN = "0"  # the button's value on the plan: page 1 as a new message; a page's number turns the list in place
@@ -59,6 +69,24 @@ def _is_gap(p: ThemeProgress) -> bool:
     return p.state is ThemeState.HOLE or (p.state in (ThemeState.ACTIVE, ThemeState.PAUSED) and p.origin is Origin.HOLE)
 
 
+def gaps(nb: Notebook, tmap: ThemeMap) -> list[Theme]:
+    """The gaps of the levels below his, in map order."""
+    return [
+        theme for level in Level if level < nb.level for theme in tmap.at(level) if _is_gap(progress_of(nb, theme.id))
+    ]
+
+
+def paused_themes(nb: Notebook, tmap: ThemeMap) -> list[str]:
+    """The ids of the paused themes, in map order."""
+    in_map = (theme.id for level in Level for theme in tmap.at(level))
+    return [theme_id for theme_id in in_map if progress_of(nb, theme_id).state is ThemeState.PAUSED]
+
+
+def upcoming(nb: Notebook, tmap: ThemeMap) -> list[str]:
+    """The ids of the next themes of his plan, as many as it names."""
+    return plan_order.queue(nb, tmap)[:_NEXT_SHOWN]
+
+
 def _text(blocks: Iterable[list[str]]) -> str:
     """The blocks that are not empty, a blank line between them."""
     return "\n\n".join("\n".join(block) for block in blocks if block)
@@ -73,7 +101,6 @@ async def plan(tx: LearnerTx) -> list[Out]:
     if tx.course_away:
         return away.told(tx)
     nb, tmap, t = _nb(tx), tx.content.tmap, _texts(tx)
-    in_map = [theme for level in Level for theme in tmap.at(level)]
     of_level = [progress_of(nb, theme.id).state for theme in tmap.at(nb.level)]
     summary = [
         t.PLAN_MASTERED.format(
@@ -82,33 +109,30 @@ async def plan(tx: LearnerTx) -> list[Out]:
             total=len(of_level),
         ),
     ]
-    checked = sum(state in _CHECKED_STATES for state in of_level)
+    checked = sum(state in CHECKED_STATES for state in of_level)
     if checked:
         summary.append(t.PLAN_CHECKED.format(count=checked))
-    gaps = [theme for theme in in_map if theme.level < nb.level and _is_gap(progress_of(nb, theme.id))]
-    if gaps:
+    first = gaps(nb, tmap)
+    if first:
         levels = ", ".join(
-            dict.fromkeys(level_label(tx.learner.lang, theme.level) for theme in gaps)
+            dict.fromkeys(level_label(tx.learner.lang, theme.level) for theme in first)
         )  # map order: the lowest first
-        summary.append(t.PLAN_GAPS.format(count=len(gaps), levels=levels))
+        summary.append(t.PLAN_GAPS.format(count=len(first), levels=levels))
     active = [_active_line(tx, theme_id, t) for theme_id in plan_order.active(nb)]
     paused = [
         t.PLAN_PAUSED_LINE.format(
-            title=_title(tx, theme.id), counter=progress_of(nb, theme.id).counter, target=RULES.pass_at
+            title=_title(tx, theme_id), counter=progress_of(nb, theme_id).counter, target=RULES.pass_at
         )
-        for theme in in_map
-        if progress_of(nb, theme.id).state is ThemeState.PAUSED
+        for theme_id in paused_themes(nb, tmap)
     ]
-    upcoming = [
-        t.PLAN_NEXT_LINE.format(title=_title(tx, theme_id)) for theme_id in plan_order.queue(nb, tmap)[:_NEXT_SHOWN]
-    ]
+    following = [t.PLAN_NEXT_LINE.format(title=_title(tx, theme_id)) for theme_id in upcoming(nb, tmap)]
     text = _text(
         [
             [t.PLAN_LEVEL.format(level=level_label(tx.learner.lang, nb.level))],
             summary,
             [t.PLAN_ACTIVE_TITLE, *active] if active else [],
             paused,
-            [t.PLAN_NEXT_TITLE, *upcoming] if upcoming else [],
+            [t.PLAN_NEXT_TITLE, *following] if following else [],
             [t.PLAN_PACE],
         ]
     )
@@ -158,8 +182,7 @@ def _test_outs(tx: LearnerTx) -> tuple[list[str], list[str]]:
     nb, tmap = _nb(tx), tx.content.tmap
     in_map = [theme.id for level in Level for theme in tmap.at(level)]
     allowed = [theme_id for theme_id in in_map if session.can_test_out(nb, tmap, theme_id)]
-    paused = [theme_id for theme_id in in_map if progress_of(nb, theme_id).state is ThemeState.PAUSED]
-    named = dict.fromkeys([*plan_order.active(nb), *paused, *plan_order.queue(nb, tmap)[:_NEXT_SHOWN]])
+    named = dict.fromkeys([*plan_order.active(nb), *paused_themes(nb, tmap), *upcoming(nb, tmap)])
     shown = [theme_id for theme_id in named if theme_id in allowed]
     others = [theme_id for theme_id in allowed if theme_id not in named]
     return ([*shown, *others], []) if len(allowed) <= _TEST_OUTS_SHOWN else (shown, others)
@@ -188,14 +211,24 @@ def _ranked(hits: Iterable[TagHit], key: Callable[[TagHit], str]) -> list[list[T
 
 
 def common_mistakes(nb: Notebook, days: int) -> list[tuple[str, int]]:
-    """The families of mistakes he made over his last ``days`` learner-days, the most frequent first: each as the theme
-    that owns its most frequent tag, with its count."""
+    """The kinds of mistakes he made over his last ``days`` learner-days, the most frequent first, each as the theme it
+    goes back to, with its count. A family of tags goes back to the theme that owns its most frequent tag, and several
+    of them to one."""
     recent = [hit for hit in nb.tag_hits if nb.day - hit.day < days]
-    ranked = []
+    owners = {}
     for family in _ranked(recent, lambda hit: hit.family):
         top_tag = _ranked(family, lambda hit: hit.tag)[0]
-        ranked.append((max(top_tag, key=lambda hit: hit.day).owner, len(family)))
-    return ranked
+        owners[family[0].family] = max(top_tag, key=lambda hit: hit.day).owner
+    return [(owners[hits[0].family], len(hits)) for hits in _ranked(recent, lambda hit: owners[hit.family])]
+
+
+def streak_now(tx: LearnerTx) -> Streak:
+    """His streak, one for all his languages, with today in it once today's set is done, here or in a language he left
+    today."""
+    nb = _nb(tx)
+    if not session.day_completed(nb) and tx.learner.course_done_day != nb.day:
+        return nb.streak
+    return close_day(nb.streak, completed=True, day=nb.day, paused=nb.paused)[0]
 
 
 async def stats(tx: LearnerTx, lang: str | None = None, message_id: int | None = None) -> list[Out]:
@@ -211,7 +244,7 @@ async def stats(tx: LearnerTx, lang: str | None = None, message_id: int | None =
     to the language shown when it is not the one he learns: looking changes nothing."""
     if tx.course_away and lang is None:
         return away.told(tx)
-    current, t, begun = _nb(tx), _texts(tx), await courses.learned(tx)
+    t, begun = _texts(tx), await courses.learned(tx)
     shown = tx.learner.lang if lang is None else lang
     if shown not in begun:
         return [Toast(t.TOAST_OLD_BUTTON)]
@@ -223,9 +256,7 @@ async def stats(tx: LearnerTx, lang: str | None = None, message_id: int | None =
         numbers.append(t.STATS_TOTAL.format(answers=counts.total, right=counts.total_right, share=share))
     else:
         numbers = [t.STATS_NO_ANSWERS]
-    streak = current.streak
-    if session.day_completed(current) or tx.learner.course_done_day == nb.day:  # here, or in a language he left today
-        streak = close_day(streak, completed=True, day=nb.day, paused=nb.paused)[0]
+    streak = streak_now(tx)
     several = len(begun) > 1
     numbers.append(t.DAY_CARD_STREAK.format(days=streak.current) + (t.STATS_STREAK_SHARED if several else ""))
     of_level = [progress_of(nb, theme.id).state for theme in tmap.at(nb.level)]
@@ -242,7 +273,7 @@ async def stats(tx: LearnerTx, lang: str | None = None, message_id: int | None =
     ranked = common_mistakes(nb, RULES.tag_window_days)
     if ranked:
         mistakes = [t.STATS_MISTAKES_TITLE]
-        for rank, (owner, hits) in enumerate(ranked[:_STATS_TOP], start=1):
+        for rank, (owner, hits) in enumerate(ranked[:STATS_TOP], start=1):
             mistakes.append(t.STATS_LINE.format(rank=rank, title=_title(tx, owner), hits=hits))
         parts.append("\n".join(mistakes))
     else:

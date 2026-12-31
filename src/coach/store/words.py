@@ -6,13 +6,15 @@ midnight. Every review moves ``due_day`` past today, so a word together with the
 review: once it is given, on any device, ``get_due`` no longer finds it."""
 
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from coach.content.model import Exercise
+from coach.content.model import Exercise, ExerciseKind
 from coach.store.learners import LearnerTx
 
 INTERVALS = (1, 3, 7, 21, 60)  # the days until it is due again after his first, second, ... "I know it" in a row
+STAGES = len(INTERVALS) + 1  # so many of them in a row make it learned
 _DASH = re.compile(r"\s+—\s+")  # what parts a gloss's word from its translation
 
 _COLUMNS = "id, word, translation, exercise_id, stage, due_day, learned"
@@ -26,8 +28,12 @@ _COUNTS = (
     " from coach.word where learner_id = %s"
 )
 _PAGE = f"select {_COLUMNS} from coach.word where learner_id = %s order by id desc limit %s offset %s"
-_NEXT_DUE = f"select {_COLUMNS} from coach.word where {_DUE} order by due_day, id limit 1"
+_NEXT_DUE = f"select {_COLUMNS} from coach.word where {_DUE} order by due_day, id limit %s"
 _GET_DUE = f"select {_COLUMNS} from coach.word where {_DUE} and id = %s and due_day = %s"
+_MET_IN = (
+    "select id, kind, body ->> 'sentence' as sentence, body ->> 'full_sentence' as full_sentence"
+    " from coach.exercise where id = any(%s::bigint[])"
+)
 _REVIEW = (
     "update coach.word set stage = %s, due_day = %s, reviewed_at = %s, learned = %s where learner_id = %s and id = %s"
 )
@@ -78,8 +84,13 @@ async def page(tx: LearnerTx, number: int, size: int) -> list[Word]:
 
 async def next_due(tx: LearnerTx) -> Word | None:
     """The word due today that has waited longest."""
-    row = await (await tx.conn.execute(_NEXT_DUE, (tx.learner.id, _today(tx)))).fetchone()
-    return None if row is None else Word(**row)
+    return next(iter(await due(tx, 1)), None)
+
+
+async def due(tx: LearnerTx, most: int) -> list[Word]:
+    """The words due today, up to ``most`` of them, the one that has waited longest first."""
+    rows = await (await tx.conn.execute(_NEXT_DUE, (tx.learner.id, _today(tx), most))).fetchall()
+    return [Word(**row) for row in rows]
 
 
 async def get_due(tx: LearnerTx, word_id: int, due_day: int) -> Word | None:
@@ -90,11 +101,19 @@ async def get_due(tx: LearnerTx, word_id: int, due_day: int) -> Word | None:
     return None if row is None else Word(**row)
 
 
+async def met_in(tx: LearnerTx, words: Sequence[Word]) -> dict[int, tuple[ExerciseKind, str, str]]:
+    """The kind, the question and the correct sentence of the exercise each of ``words`` came from, by the exercise's
+    id; one that no longer exists is left out."""
+    ids = [word.exercise_id for word in words if word.exercise_id is not None]
+    rows = await (await tx.conn.execute(_MET_IN, (ids,))).fetchall() if ids else []
+    return {row["id"]: (ExerciseKind(row["kind"]), row["sentence"], row["full_sentence"]) for row in rows}
+
+
 async def review(tx: LearnerTx, word: Word, known: bool) -> None:
     """His answer on ``word``. Known: one stage up and due after that stage's interval; known once more when the last
     interval has passed, it is learned. Not yet: the first stage again, due on his next day."""
     stage = word.stage + 1 if known else 0
-    learned = stage > len(INTERVALS)
+    learned = stage >= STAGES
     due_day = _today(tx) + (INTERVALS[min(stage, len(INTERVALS)) - 1] if known else 1)
     await tx.conn.execute(_REVIEW, (stage, due_day, tx.now, learned, tx.learner.id, word.id))
 

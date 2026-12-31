@@ -2,6 +2,7 @@
 environment over an optional ``.env`` file. Nothing here reads ``os.environ``."""
 
 import logging
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -17,6 +18,7 @@ DEFAULT_AI_MODEL = "gpt-5.4"
 DEFAULT_ASK_MODEL = "gpt-5.4-mini"
 DEFAULT_ASK_PER_DAY = 3
 DEFAULT_POSTHOG_HOST = "https://eu.i.posthog.com"
+DEFAULT_APP_MIN_VERSION = "0.1.0"
 
 
 class SettingsError(ValueError):
@@ -49,6 +51,12 @@ class Settings:
     posthog_host: str = DEFAULT_POSTHOG_HOST
     audio_url: str | None = None  # the storage bucket of the recordings; without it he reads what he would hear
     admin_ids: tuple[int, ...] = ()  # the Telegram users who may send every learner an announcement (/notify)
+    # The interface for the phone app (coach.api): None and it does not exist, 0 and only learners of the bot come in, by
+    # a code; more and new learners may start in the app while there are fewer than that many without Telegram. An app
+    # older than the version is told to update.
+    app_limit: int | None = None
+    app_min_version: str = DEFAULT_APP_MIN_VERSION
+    contact: str | None = None  # where people write about their data; the page /privacy (coach.api.privacy) needs it
 
     @classmethod
     def from_env(cls, env: Mapping[str, str]) -> "Settings":
@@ -56,6 +64,7 @@ class Settings:
         database_url = _required(env, "COACH_DATABASE_URL")
         _refuse_the_transaction_pooler(database_url)
         beta_limit = _number(env, "COACH_BETA_LIMIT")
+        app_limit = _count(env, "COACH_APP_LIMIT", off=_APP_SHUT) if _optional(env, "COACH_APP_LIMIT") else None
         return cls(
             bot_token=bot_token,
             database_url=database_url,
@@ -76,6 +85,9 @@ class Settings:
             posthog_key=_optional(env, "COACH_POSTHOG_KEY"),
             posthog_host=_optional(env, "COACH_POSTHOG_HOST") or DEFAULT_POSTHOG_HOST,
             audio_url=(_optional(env, "COACH_AUDIO_URL") or "").rstrip("/") or None,
+            app_limit=app_limit,
+            app_min_version=_version(env, "COACH_APP_MIN_VERSION", DEFAULT_APP_MIN_VERSION),
+            contact=(_optional(env, "COACH_CONTACT") or "").strip() or None,
         )
 
 
@@ -125,6 +137,7 @@ def _numbers(env: Mapping[str, str], name: str) -> tuple[int, ...]:
 
 
 _ASK_OFF = "learners' questions to the coach are off"
+_APP_SHUT = "nobody new can start in the app"
 
 
 def _count(env: Mapping[str, str], name: str, *, default: int = 0, off: str = "the night's writing is off") -> int:
@@ -142,6 +155,16 @@ def _count(env: Mapping[str, str], name: str, *, default: int = 0, off: str = "t
         log.warning("%s is not a whole number of 0 or more, so it is read as 0: %s", name, off)
         return 0
     return number
+
+
+def _version(env: Mapping[str, str], name: str, default: str) -> str:
+    """A version such as 0.1.0; ``default`` when it is not set, and with a warning when it is no version: the app that
+    was sent it could not tell whether it is older."""
+    value = _optional(env, name)
+    if value is None or re.fullmatch(r"\d{1,3}\.\d{1,3}\.\d{1,3}", value):
+        return value or default
+    log.warning("%s is not a version such as %s, so that one is used", name, default)
+    return default
 
 
 def _refuse_the_transaction_pooler(url: str) -> None:

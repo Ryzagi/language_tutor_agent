@@ -69,10 +69,19 @@ def _pair(word: Word) -> str:
     return f"<b>{html.escape(word.word)}</b> — {html.escape(word.translation)}"
 
 
+def example(kind: ExerciseKind, sentence: str, full: str) -> tuple[str, str]:
+    """The sentence a word came from, of an exercise of ``kind`` with its question and its correct sentence, as plain
+    text: what stands over it, "" for nothing, and the sentence. A reply stands under what it answers, where the word
+    often is. A pick_meaning exercise's correct sentence ends in its own translation, which would give the word away,
+    so only its English part is shown."""
+    if kind is ExerciseKind.PICK_REPLY:
+        return sentence, full
+    return "", full.partition(" — ")[0] if kind is ExerciseKind.PICK_MEANING else full
+
+
 def _sentence(ex: Exercise) -> str:
-    """The correct sentence as the explanation shows it. A pick_meaning exercise's one ends in its own translation,
-    which would give the word away, so only its English part is shown."""
-    if ex.kind is ExerciseKind.PICK_MEANING:
-        return f"<b>{html.escape(ex.full_sentence.partition(' — ')[0])}</b>"
+    """The ``example`` of ``ex``, its correct sentence as the explanation shows it."""
+    over, full = example(ex.kind, ex.sentence, ex.full_sentence)
     right = next(option for option in ex.options if option.right)
-    return markup.correct_sentence(ex.sentence, ex.full_sentence, right.text)
+    shown = markup.correct_sentence(ex.sentence, full, right.text)
+    return f"{html.escape(over)}\n{shown}" if over else shown

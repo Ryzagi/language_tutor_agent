@@ -13,9 +13,10 @@ SETTINGS += ["COACH_OPENAI_CONTENT_KEY", "COACH_AI_WRITER_MODEL", "COACH_AI_CHEC
 SETTINGS += ["COACH_NIGHT_TOKENS", "COACH_NIGHT_CHECK_TOKENS"]
 SETTINGS += ["COACH_ASK_TOKENS", "COACH_ASK_PER_DAY", "COACH_AI_ASK_MODEL"]
 SETTINGS += ["COACH_POSTHOG_KEY", "COACH_POSTHOG_HOST", "COACH_AUDIO_URL"]
+SETTINGS += ["COACH_APP_LIMIT", "COACH_APP_MIN_VERSION", "COACH_CONTACT"]
 COMMANDS = [f"python -m coach.{c}" for c in ("devdb up", "devdb down", "content.load --fixture", "bot.poll")]
 COMMANDS += ["python -m coach.worker.main", "python -m coach.pipeline.pilot", "uv run pytest -q"]
-COMMANDS += ["python -m coach.pipeline.calibrate", "python -m coach.pipeline.night"]
+COMMANDS += ["python -m coach.pipeline.calibrate", "python -m coach.pipeline.night", "python -m coach.api.dev"]
 
 
 def test_the_settings_table_names_every_setting_with_its_default() -> None:
