@@ -475,6 +475,20 @@ async def test_run_goes_on_after_a_tick_that_failed(pool, monkeypatch):
     assert seen == [B1, B1]
 
 
+@pytest.mark.parametrize("hide, hidden", [(None, False), ("app", False), ("all", True)])
+async def test_the_worker_hides_the_names_of_games_as_the_bot_does(pool, monkeypatch, hide, hidden):
+    seen = []
+
+    async def ticked(pool_, contents, now):
+        seen.append(contents.names_hidden)
+        return NOTHING
+
+    monkeypatch.setattr(worker_main, "tick", ticked)
+    settings = Settings(bot_token="123456:TEST", database_url=pool.conninfo, hide_game_names=hide)
+    await run(settings, clock=lambda: B1, sleep=no_sleep, ticks=1)
+    assert seen == [hidden]
+
+
 # The night's writing, started from the worker
 
 NIGHT = utc(2026, 12, 11, 0, 10)  # 00:10 UTC

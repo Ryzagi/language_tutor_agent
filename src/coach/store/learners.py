@@ -25,7 +25,8 @@ from uuid import UUID
 from psycopg import sql
 from psycopg.types.json import Jsonb
 
-from coach.content.model import Content
+from coach.content.model import GAMES, GAMES_TOPIC, Content, Exercise
+from coach.content.names import PATTERN, named
 from coach.engine.adopt import adopt_map, full, thin
 from coach.engine.codec import CODEC_VERSION, notebook_from_json, notebook_to_json
 from coach.engine.levels import Level
@@ -175,6 +176,7 @@ class LearnerTx:
     nb: Notebook | None
     catchup: Any = None  # a days.Catchup, set by days.advance
     map_version: int = 0  # what his notebook is stored with
+    names_hidden: bool = False  # what he is shown here holds no names of games (``coach.content.names``)
     test_items: dict[str, dict[str, PooledItem]] = field(default_factory=dict, init=False, repr=False)  # by language,
     # the placement pools read in this transaction (``coach.flow.placement``)
     _changed: set[str] = field(default_factory=set, init=False, repr=False)
@@ -187,6 +189,25 @@ class LearnerTx:
         """The stored content holds no live theme of the language he learns: nothing can be asked, planned or tested,
         and his notebook, when he has one, waits as it is."""
         return not self.content.tmap.themes
+
+    def hides(self, exercise: Exercise) -> bool:
+        """This exercise is not to be shown to him here: it names a game, and names are hidden."""
+        return self.names_hidden and named(exercise)
+
+    @property
+    def hidden(self) -> dict[str, Any]:
+        """The parameters of the queries that leave out what names a game: ``names``, None where names are shown, and
+        ``games``, the interests whose exercises are looked at."""
+        return {"names": PATTERN if self.names_hidden else None, "games": list(GAMES)}
+
+    def topic(self, interest: str) -> str:
+        """``interest`` as he sees it here: each of the games is the one topic ``GAMES_TOPIC`` where names are hidden."""
+        return GAMES_TOPIC if self.names_hidden and interest in GAMES else interest
+
+    @property
+    def topics(self) -> tuple[str, ...]:
+        """His interests as he sees them here (``topic``), each once."""
+        return tuple(dict.fromkeys(map(self.topic, self.learner.interests)))
 
     def update(self, **changes: Any) -> None:
         """Change these columns of the learner; only the columns changed this way are written."""
@@ -345,7 +366,7 @@ async def _transaction(
                         f" newer than the stored content's {content.map_version}"
                     )
         content = content.of(learner.lang)
-        tx = LearnerTx(conn, content, now, learner, loaded)
+        tx = LearnerTx(conn, content, now, learner, loaded, names_hidden=contents.names_hidden)
         tx.map_version = content.map_version
         if loaded is not None and stored_map_version is not None:
             if tx.course_away:

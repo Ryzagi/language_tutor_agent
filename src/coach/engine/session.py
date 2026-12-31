@@ -137,6 +137,12 @@ def skip_open(nb: Notebook, tmap: ThemeMap, rules: Rules = RULES) -> Notebook:
     return _end_run(replace(nb, today=today), req)
 
 
+def ask_anew(nb: Notebook) -> tuple[Notebook, ExerciseRequest | None]:
+    """``nb`` with its open request open again under the next serial, and that request: the exercise it was given is not
+    to be shown, and it waits for another. None while no question is open."""
+    return (nb, None) if nb.today.open is None else _serve(nb, nb.today.open)
+
+
 def extras_now(nb: Notebook) -> tuple[Notebook, ExerciseRequest | None]:
     """``nb`` with the next of today's extras open, and that request, served outside the planned set; None while a
     question is open or when no extras are left. The answer, not this, uses the extra up. On a theme unservable today

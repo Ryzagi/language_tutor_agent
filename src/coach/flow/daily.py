@@ -32,6 +32,7 @@ from coach.engine.notebook import Answer, ExerciseRequest, Notebook, Outcome, Pu
 from coach.engine.requests import KIND_FOR
 from coach.engine.rules import RULES
 from coach.engine.session import (
+    ask_anew,
     can_one_more,
     extras_later,
     extras_now,
@@ -226,7 +227,13 @@ async def serve_next(tx: LearnerTx, now: datetime, *, resend: bool = False) -> l
     req = _nb(tx).today.open
     if req is not None:
         sent = await stock.get_sent(tx, req.serial)
-        if sent is None:  # 1a: a run's next question, opened by record_answer
+        if sent is not None and tx.hides(sent.exercise):  # asked where names are shown: he gets another in its place
+            await stock.mark_expired(tx, req.serial)
+            tx.nb, req = ask_anew(_nb(tx))
+            tx.call("ask_anew")
+            assert req is not None, "his question was open"
+            sent = None
+        if sent is None:  # 1a: a run's next question, opened by record_answer, or the one in place of a hidden one
             sent = await stock.reserve(tx, req)
             if sent is not None:
                 return [*await question_outs(tx, req, sent)]

@@ -84,13 +84,15 @@ async def _front(tx: LearnerTx, i: int, n: int, known: int) -> Screen:
 
 
 async def _exercise(tx: LearnerTx, word: Word) -> Exercise | None:
-    """The exercise the word came from, hidden since or not; None once it no longer exists."""
+    """The exercise the word came from, taken out of the stock since or not; None once it no longer exists, and where
+    it is not to be shown (``LearnerTx.hides``)."""
     if word.exercise_id is None:
         return None
     try:
-        return await get_exercise(tx.conn, word.exercise_id)
+        ex = await get_exercise(tx.conn, word.exercise_id)
     except KeyError:
         return None
+    return None if tx.hides(ex) else ex
 
 
 def _in_place(screen: Screen, message_id: int | None) -> Out:

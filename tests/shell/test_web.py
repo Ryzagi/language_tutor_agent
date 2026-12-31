@@ -513,6 +513,14 @@ async def test_with_its_setting_the_app_is_served_beside_the_bot(pool, content):
         assert (await client.get("/health")).status_code == 200
 
 
+@pytest.mark.parametrize("hide, in_bot, in_app", [(None, False, False), ("app", False, True), ("all", True, True)])
+async def test_the_names_of_games_are_hidden_where_the_setting_says(pool, hide, in_bot, in_app):
+    async with running(pool, app_limit=1, hide_game_names=hide) as (app, client, _session):
+        assert app.state.deps.contents.names_hidden is in_bot
+        start = (await client.post("/v1/session", json=SIGN_UP)).json()["home"]["start"]
+        assert ("games" in {each["id"] for each in start["interests"]}) is in_app
+
+
 async def test_with_no_place_for_new_learners_only_a_code_lets_one_in(pool, content, polled):
     session, stops = RecordingSession(), Stops()
     given = replace(polling_settings_for(pool.conninfo), app_limit=0)

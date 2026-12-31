@@ -153,6 +153,20 @@ def test_a_malformed_version_of_the_app_is_not_sent_to_it(value, caplog):
     assert "COACH_APP_MIN_VERSION" in record.getMessage() and "0.1.0" in record.getMessage()
 
 
+@pytest.mark.parametrize("value, hidden", [("", None), ("app", "app"), ("all", "all"), (" App ", "app")])
+def test_the_names_of_games_are_hidden_where_the_setting_says(value, hidden, caplog):
+    assert Settings.from_env(GOOD).hide_game_names is None
+    assert Settings.from_env({**GOOD, "COACH_HIDE_GAME_NAMES": value}).hide_game_names == hidden
+    assert not caplog.records
+
+
+@pytest.mark.parametrize("value", ["yes", "1", "everywhere"])
+def test_any_other_word_hides_the_names_everywhere(value, caplog):
+    assert Settings.from_env({**GOOD, "COACH_HIDE_GAME_NAMES": value}).hide_game_names == "all"
+    [record] = caplog.records
+    assert "COACH_HIDE_GAME_NAMES" in record.getMessage() and value not in record.getMessage()
+
+
 def test_read_env_file(tmp_path: Path):
     path = tmp_path / "test.env"
     path.write_text(

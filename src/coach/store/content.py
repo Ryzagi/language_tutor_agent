@@ -12,7 +12,7 @@ its key is refused. One on a theme a load retires stays live, and is not served 
 theme."""
 
 from collections.abc import Collection, Mapping, Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 from types import MappingProxyType
 from typing import Any
@@ -225,18 +225,25 @@ def _question(row: Mapping[str, Any]) -> PlacementQuestion:
     return PlacementQuestion(_item(row), body["sentence"], options, row["held_back"], body.get("reading"))
 
 
+@dataclass(frozen=True)
 class ContentCache:
     """One process's copy of the content, reloaded only when the stored versions differ from the ones it holds."""
 
-    def __init__(self) -> None:
-        self._content: Content | None = None
+    names_hidden: bool = False  # whoever is served from it is shown no names of games (``coach.content.names``)
+    _held: list[Content] = field(default_factory=list, repr=False)  # the copy, once it is loaded
+
+    def hiding_names(self) -> "ContentCache":
+        """The same copy for a place where the names are hidden."""
+        return replace(self, names_hidden=True)
 
     async def get(self, conn: Conn) -> Content:
         meta = (await _rows(conn, "select version, map_version from coach.content_meta"))[0]
-        held = self._content
-        if held is None or (held.version, held.map_version) != (meta["version"], meta["map_version"]):
-            held = self._content = await load_content(conn)
-        return held
+        for held in self._held:
+            if (held.version, held.map_version) == (meta["version"], meta["map_version"]):
+                return held
+        loaded = await load_content(conn)
+        self._held[:] = [loaded]
+        return loaded
 
 
 def _check(

@@ -47,7 +47,7 @@ async def run(
     open, the errors logged are recorded as events (``coach.store.server_errors``)."""
     pool = await open_pool(settings.database_url)
     errors = ServerErrors(pool)
-    contents = ContentCache()
+    contents = ContentCache(names_hidden=settings.hide_game_names == "all")
     starter: NightStarter | None = None
     events: Forwarder | None = None
     try:

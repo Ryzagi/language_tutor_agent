@@ -1,6 +1,7 @@
 import asyncio
 from datetime import timedelta
 
+import pytest
 from aiogram import Dispatcher
 from aiogram.methods import DeleteWebhook, GetMe, SendMessage, SetMyCommands
 
@@ -77,3 +78,17 @@ async def test_poll_main_hands_the_bot_s_username_to_the_handlers(pool, monkeypa
     [deps] = built
     assert deps.bot_username == BOT_USERNAME
     assert deps.seeds() != deps.seeds()  # fresh randomness for each code: a repeat is one chance in 2**64
+
+
+@pytest.mark.parametrize("hide, hidden", [(None, False), ("app", False), ("all", True)])
+async def test_the_names_of_games_are_hidden_in_the_bot_where_the_setting_says(pool, monkeypatch, hide, hidden):
+    async def start_polling(self, *bots, **kwargs):
+        pass
+
+    built = []
+    real_build = poll.build_dispatcher
+    monkeypatch.setattr(Dispatcher, "start_polling", start_polling)
+    monkeypatch.setattr(poll, "build_dispatcher", lambda deps: built.append(deps) or real_build(deps))
+    settings = Settings(bot_token="123456:TEST", database_url=pool.conninfo, hide_game_names=hide)
+    await poll.main(settings, session=RecordingSession())
+    assert [deps.contents.names_hidden for deps in built] == [hidden]

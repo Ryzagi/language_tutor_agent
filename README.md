@@ -57,6 +57,7 @@ The entry points read these variables through `Settings.from_env`:
 | `COACH_APP_LIMIT` | How many learners without Telegram may learn at the same time: the phone app's interface (below). 0 lets in only learners of the bot, with a code. | No. Without it the interface does not exist |
 | `COACH_APP_MIN_VERSION` | The oldest version of the app that is not asked to update. | No, default `0.1.0` |
 | `COACH_CONTACT` | Where people write about their data: an e-mail address, a Telegram name such as `@name`, or the `https://` address of a page. It stands on the page `/privacy`, which both app stores ask for. | No. Without it the page does not exist |
+| `COACH_HIDE_GAME_NAMES` | Where the names of games, of their heroes and of their players are hidden: `app` in the phone app alone, `all` in the bot too ("The names of games", below). Any other word hides them everywhere. | No. Without it they are shown |
 
 With both webhook variables set, the web process receives Telegram's updates by webhook; with neither, it takes them
 by long polling. One without the other stops it at start-up with an error naming the one missing.
@@ -490,7 +491,7 @@ To try the app on this machine, run the interface alone, without Telegram, on th
 
 ```bash
 export COACH_DATABASE_URL='<the DSN that coach.devdb printed>'
-PYTHONPATH=src uv run python -m coach.api.dev --port 8787    # --recordings <folder>, --limit <new learners>
+PYTHONPATH=src uv run python -m coach.api.dev --port 8787    # --recordings <folder>, --limit <new learners>, --hide-names
 curl -d '{"days": 1}' http://127.0.0.1:8787/dev/clock        # moves its clock on to a learner's next day
 curl -d '{"tg_user_id": 1001}' http://127.0.0.1:8787/dev/code    # the code the bot would give this learner
 ```
@@ -498,6 +499,24 @@ curl -d '{"tg_user_id": 1001}' http://127.0.0.1:8787/dev/code    # the code the 
 It refuses a database that is not on this machine and never reads `.env`. Only this machine reaches it, with its
 emulators and simulators; for a phone in the same network add `--host 0.0.0.0`. `--recordings` serves the recordings of
 a folder (`<name>.ogg`, and `<name>.m4a` for a phone that asks for it); without it no question is one to listen to.
+
+## The names of games
+
+The exercises on League of Legends, Overwatch and Marvel Rivals name the games, their heroes, their places and players,
+which belong to others. `COACH_HIDE_GAME_NAMES` takes all of that away at once, without a new version of the app or a
+load of content: `app` when a store or an owner objects to the app, `all` when somebody objects to the bot as well, or
+before money is asked for anything. After changing it in `.env`, create the containers again.
+
+- **The three games become one topic**, "Онлайн-игры" ("Online games"), for whoever chose any of them. His choice stays
+  as it is stored, and comes back with the names.
+- **An exercise on a game that names anything is not asked**, wherever in it the name stands. What is left is on games
+  in general ("Our healer is late again"): about 1,270 of the 4,760 in English, 600 of 950 in Spanish and 800 of 1,120
+  in Chinese. Where a theme has none left, its other exercises are asked, as for any topic.
+- **A question that is open already** gives way to another when he asks for it. Messages the bot has sent stay as they
+  are. His words that are names, and sentences with names among the examples of the others, are left out while names are
+  hidden, and none is deleted.
+- **The names stand in one list**, `src/coach/content/names.py`. A test fails when an exercise on a game holds a word in
+  capitals that is neither there nor known as an ordinary one, and when an exercise on anything else names a game.
 
 ## Product analytics in PostHog
 

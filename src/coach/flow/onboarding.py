@@ -28,7 +28,7 @@ from types import ModuleType
 from zoneinfo import ZoneInfo
 
 from coach.content.languages import ENGLISH, level_label
-from coach.content.model import GAMES, INTERESTS, Content
+from coach.content.model import GAMES, GAMES_TOPIC, INTERESTS, Content
 from coach.engine.levels import Level
 from coach.engine.notebook import Notebook, ThemeState
 from coach.engine.session import new_notebook, set_questions
@@ -44,7 +44,8 @@ _OTHER_LANGUAGE = "lang"  # the value of the greeting's button that switches the
 _CUSTOM = "custom"  # the interest of his own topic, listed after the built-in ones while he has one
 _CUSTOM_LENGTH = 40  # the characters kept of his own topic
 _WAITING_CUSTOM = "custom_interest"  # waiting_for while his own topic is asked for
-_GAMES_BUTTON = "games"  # the value of the button that switches the interests screen to the games
+# the value of the button that switches the interests screen to the games; where their names are hidden it picks them all
+_GAMES_BUTTON = GAMES_TOPIC
 _BACK = "back"  # the value of the games' button back to the interests screen, in the start flow
 # the interests screen's items: the built-in interests with the games behind one button, at the first game's place
 _FIRST_SCREEN: tuple[str, ...] = tuple(dict.fromkeys(_GAMES_BUTTON if name in GAMES else name for name in INTERESTS))
@@ -184,8 +185,9 @@ def _cities(t: ModuleType) -> dict[str, str]:
 
 
 def _interest_labels(t: ModuleType) -> dict[str, str]:
-    """The label of each built-in interest."""
+    """The label of each built-in interest, and of the games as one."""
     return {
+        GAMES_TOPIC: t.INTEREST_GAMES,
         "general": t.INTEREST_GENERAL,
         "lol": t.INTEREST_LOL,
         "overwatch": t.INTEREST_OVERWATCH,
@@ -477,17 +479,35 @@ async def _language(tx: LearnerTx, value: str, now: datetime) -> list[Out]:
 
 async def _interest(tx: LearnerTx, value: str, message_id: int | None, now: datetime) -> list[Out]:
     """A tap on the interests screen or the games: Done moves on, his own topic is asked for, the games button and
-    Back switch the tapped message between the two lists, and any other interest is picked or unpicked in the list it
-    sits in."""
+    Back switch the tapped message between the two lists (``_switches``), and any other interest is picked or unpicked in
+    the list it sits in."""
     if value == "done":
         return await _to_step(tx, "level", now)
     if value == _CUSTOM:
         tx.update(waiting_for=_WAITING_CUSTOM)
         return [Send(Screen(_texts(tx.learner).ONB_CUSTOM_PROMPT))]
-    if value not in (_GAMES_BUTTON, _BACK):
-        tx.update(interests=_ordered(set(tx.learner.interests) ^ {value}))
-    games = value == _GAMES_BUTTON or value in GAMES
-    return [_in_place(_games_screen(tx.learner) if games else _interests_screen(tx.learner), message_id)]
+    if value != _BACK and not _switches(tx, value):
+        tx.update(interests=_toggled(tx.learner, value))
+    return [_in_place(_games_screen(tx.learner) if _of_games(tx, value) else _interests_screen(tx), message_id)]
+
+
+def _switches(tx: LearnerTx, value: str) -> bool:
+    """This button of the interests shows the games. Where their names are hidden there is no list of them to show, and
+    it picks the one topic they are."""
+    return value == _GAMES_BUTTON and not tx.names_hidden
+
+
+def _of_games(tx: LearnerTx, value: str) -> bool:
+    """After a tap on this button he sees the list of the games."""
+    return _switches(tx, value) or value in GAMES and not tx.names_hidden
+
+
+def _toggled(learner: Learner, value: str) -> tuple[str, ...]:
+    """His interests with ``value`` picked or unpicked; the games as one topic are all of them, or none."""
+    picked = set(learner.interests)
+    if value == GAMES_TOPIC:
+        return _ordered(picked.difference(GAMES) if picked.intersection(GAMES) else picked.union(GAMES))
+    return _ordered(picked ^ {value})
 
 
 def _ordered(picked: set[str]) -> tuple[str, ...]:
@@ -508,7 +528,7 @@ async def _screen(tx: LearnerTx, now: datetime) -> Screen:
         soon = [buttons[code] for code in _LANGUAGES if code not in taught]
         return Screen(t.ONB_LANGUAGE, (*((buttons[code],) for code in taught), *_pairs(soon)))
     if step == "interests":
-        return _interests_screen(learner)
+        return _interests_screen(tx)
     if step == "level":
         return await _level_screen(tx)
     if step == "declared":
@@ -532,15 +552,16 @@ async def _screen(tx: LearnerTx, now: datetime) -> Screen:
     raise ValueError(f"the onboarding step {step!r} has no screen of its own")
 
 
-def _interests_screen(learner: Learner) -> Screen:
+def _interests_screen(tx: LearnerTx) -> Screen:
     """The interests: the built-in ones two to a row with the games behind one button, then his own topic and Done,
     each picked one marked."""
+    learner = tx.learner
     t = _texts(learner)
     parts = [t.ONB_INTERESTS]
     if learner.custom_interest is not None:
         parts.append(t.ONB_CUSTOM_LINE.format(custom=html.escape(learner.custom_interest)))
     done = _button(t.ONB_INTERESTS_DONE, "interests", "done", BLUE)
-    rows = (*_pairs(_interest_buttons(learner, _interest_button)), *_topic_row(learner, _interest_button), (done,))
+    rows = (*_pairs(_interest_buttons(tx, _interest_button)), *_topic_row(learner, _interest_button), (done,))
     return Screen("\n\n".join(parts), rows)
 
 
@@ -558,17 +579,17 @@ def _games_screen(learner: Learner) -> Screen:
     return Screen(_texts(learner).ONB_GAMES, _games_rows(learner, _interest_button, _BACK))
 
 
-def _interest_buttons(learner: Learner, button: Callable[[str, str], Button]) -> list[Button]:
+def _interest_buttons(tx: LearnerTx, button: Callable[[str, str], Button]) -> list[Button]:
     """The built-in interests his course offers (``interests_offered``) in ``INTERESTS`` order, each picked one
-    marked, with the games behind one button at the first game's place that counts the games picked. ``button`` makes
-    a button of its text and value."""
-    t = _texts(learner)
-    labels, picked = _interest_labels(t), set(learner.interests)
-    games = len(picked.intersection(GAMES))
+    marked, with the games behind one button at the first game's place that counts the games picked, or as one topic
+    where their names are hidden. ``button`` makes a button of its text and value."""
+    t = _texts(tx.learner)
+    labels, picked = _interest_labels(t), tx.topics
+    games = len(set(picked).intersection(GAMES))
     games_label = t.BUTTON_GAMES_PICKED.format(n=games) if games else t.BUTTON_GAMES
-    offered = {_GAMES_BUTTON, *interests_offered(learner)}
+    offered = {_GAMES_BUTTON, *interests_offered(tx.learner)}
     return [
-        button(games_label if name == _GAMES_BUTTON else _picked(labels[name], name in picked, t), name)
+        button(games_label if _switches(tx, name) else _picked(labels[name], name in picked, t), name)
         for name in _FIRST_SCREEN
         if name in offered
     ]
@@ -655,17 +676,19 @@ def languages_offered(tx: LearnerTx) -> tuple[tuple[str, str, bool], ...]:
     return tuple((code, labels[code].partition(_SOON)[0], code in taught) for code in _LANGUAGES)
 
 
-def interests_named(learner: Learner) -> dict[str, str]:
-    """The built-in interests his course offers, in ``INTERESTS`` order, each with its label."""
-    labels = _interest_labels(_texts(learner))
-    return {name: labels[name] for name in interests_offered(learner)}
+def interests_named(tx: LearnerTx) -> dict[str, str]:
+    """The built-in interests his course offers as he sees them here (``LearnerTx.topic``), in ``INTERESTS`` order, each
+    with its label."""
+    labels = _interest_labels(_texts(tx.learner))
+    return {topic: labels[topic] for topic in map(tx.topic, interests_offered(tx.learner))}
 
 
-def picked_interests(learner: Learner, picked: Collection[str]) -> tuple[str, ...]:
+def picked_interests(tx: LearnerTx, picked: Collection[str]) -> tuple[str, ...]:
     """``picked`` as his interests are kept: in ``INTERESTS`` order, then the topic of his own that he told the bot, if
-    any, which the app neither shows nor asks for."""
-    own = {_CUSTOM}.intersection(learner.interests)
-    return _ordered({*picked, *own})
+    any, which the app neither shows nor asks for. The games as one topic stay the ones he had, or are all of them."""
+    kept = set(tx.learner.interests)
+    games = (kept.intersection(GAMES) or GAMES) if GAMES_TOPIC in picked else ()
+    return _ordered({*picked, *games, *kept.intersection({_CUSTOM})})
 
 
 def levels_offered(tx: LearnerTx) -> tuple[Level, ...]:

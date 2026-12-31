@@ -106,7 +106,7 @@ def create_app(
             errors.start()
             deps = Deps(
                 pool=pool,
-                contents=ContentCache(),
+                contents=ContentCache(names_hidden=settings.hide_game_names == "all"),
                 sender=Sender(pool, clock=now, audio_url=settings.audio_url),
                 clock=now,
                 settings=settings,
@@ -217,7 +217,7 @@ def create_app(
             deps: Deps = app.state.deps
             return World(
                 pool=deps.pool,
-                contents=deps.contents,
+                contents=deps.contents.hiding_names() if settings.hide_game_names else deps.contents,
                 clock=deps.clock,
                 limit=limit,
                 min_version=settings.app_min_version,

@@ -189,9 +189,9 @@ def _needs(tx: LearnerTx, *, interests: bool) -> None:
 
 def _of_offered(tx: LearnerTx, picked: Sequence[str]) -> tuple[str, ...]:
     """The interests he ``picked``, as they are kept; refused when one of them is not offered."""
-    if not onboarding.interests_named(tx.learner).keys() >= set(picked):
+    if not onboarding.interests_named(tx).keys() >= set(picked):
         raise bad()
-    return onboarding.picked_interests(tx.learner, picked)
+    return onboarding.picked_interests(tx, picked)
 
 
 # ------------------------------------------------------------------------------------------------- the level test
@@ -402,10 +402,13 @@ async def report(tx: LearnerTx, serial: int) -> Json:
 
 
 async def _sent(tx: LearnerTx, serial: int) -> SentExercise:
-    """The question of his with this serial."""
+    """The question of his with this serial. One that is not to be shown here (``LearnerTx.hides``) counts as expired: his
+    phone lets go of it and asks for the next."""
     sent = await stock.get_sent(tx, serial)
     if sent is None:
         raise _gone()
+    if tx.hides(sent.exercise):
+        raise Refused(410, "expired")
     return sent
 
 

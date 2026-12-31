@@ -15,7 +15,6 @@ from types import ModuleType
 from zoneinfo import ZoneInfo
 
 from coach.content.languages import ENGLISH, level_label
-from coach.content.model import GAMES
 from coach.engine.levels import Level
 from coach.engine.notebook import Notebook, ThemeState, progress_of
 from coach.engine.plan import effective_questions
@@ -33,7 +32,6 @@ from coach.flow import away, courses, daily, days, weekly
 from coach.flow import placement as placement_flow
 from coach.flow.onboarding import (
     _CUSTOM,
-    _GAMES_BUTTON,
     _GRID,
     _GRID_PER_ROW,
     _NUMBER_SIGNS,
@@ -47,10 +45,12 @@ from coach.flow.onboarding import (
     _in_place,
     _interest_buttons,
     _interest_labels,
-    _ordered,
+    _of_games,
     _paces,
     _pairs,
+    _switches,
     _texts,
+    _toggled,
     _topic_row,
     _zone_label,
     city,
@@ -138,7 +138,7 @@ async def typed(tx: LearnerTx, now: datetime, text: str) -> list[Out]:
     """His own topic, typed after he tapped it on the interests screen: kept as onboarding keeps it, in place of the
     one before, and the interests screen comes again."""
     keep_topic(tx, text)
-    return [Send(_interests_screen(tx.learner))]
+    return [Send(_interests_screen(tx))]
 
 
 async def missed_choice(tx: LearnerTx, now: datetime, choice: str) -> list[Out]:
@@ -168,15 +168,14 @@ def _interest(tx: LearnerTx, value: str, message_id: int | None) -> list[Out]:
         tx.update(waiting_for=_WAITING_CUSTOM)
         back = _button(t.BUTTON_TOPIC_BACK, "int", _MENU)
         return [Send(Screen(t.ONB_CUSTOM_PROMPT, rows=((back,),)))]
-    if value not in (_MENU, _GAMES_BUTTON):
-        if value not in interests_offered(tx.learner):
+    if value != _MENU and not _switches(tx, value):
+        if tx.topic(value) not in map(tx.topic, interests_offered(tx.learner)):
             return _old(tx)
-        picked = set(tx.learner.interests) ^ {value}
+        picked = _toggled(tx.learner, value)
         if not picked:
             return [Toast(t.PROFILE_TOAST_ONE_INTEREST)]
-        tx.update(interests=_ordered(picked))
-    games = value == _GAMES_BUTTON or value in GAMES
-    return [_in_place(_games_screen(tx.learner) if games else _interests_screen(tx.learner), message_id)]
+        tx.update(interests=picked)
+    return [_in_place(_games_screen(tx.learner) if _of_games(tx, value) else _interests_screen(tx), message_id)]
 
 
 def _questions(tx: LearnerTx, value: str, message_id: int | None) -> list[Out]:
@@ -351,7 +350,7 @@ def _profile_screen(tx: LearnerTx) -> Screen:
     and never a pause (§17)."""
     learner, nb, t = tx.learner, _nb(tx), _texts(tx.learner)
     assert learner.local_time is not None and learner.zone is not None, "a learner past onboarding has both"
-    labels = [_interest_label(learner, name, t) for name in learner.interests]
+    labels = [_interest_label(learner, topic, t) for topic in tx.topics]
     text = t.PROFILE.format(
         interests=", ".join(labels),
         per_day=effective_questions(nb),
@@ -401,14 +400,15 @@ def _interest_label(learner: Learner, name: str, t: ModuleType) -> str:
     return html.escape(learner.custom_interest or t.INTEREST_CUSTOM)
 
 
-def _interests_screen(learner: Learner) -> Screen:
+def _interests_screen(tx: LearnerTx) -> Screen:
     """The built-in interests two to a row with the games behind one button, then his own topic, as in onboarding,
     each picked one marked; his own topic is named above them."""
+    learner = tx.learner
     t = _texts(learner)
     parts = [t.PROFILE_INTERESTS]
     if learner.custom_interest is not None:
         parts.append(t.ONB_CUSTOM_LINE.format(custom=html.escape(learner.custom_interest)))
-    rows = [*_pairs(_interest_buttons(learner, _interest_button)), *_topic_row(learner, _interest_button)]
+    rows = [*_pairs(_interest_buttons(tx, _interest_button)), *_topic_row(learner, _interest_button)]
     return _sub_screen("\n\n".join(parts), rows, t)
 
 

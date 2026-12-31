@@ -7,7 +7,7 @@ import pytest
 from aiogram.methods import AnswerCallbackQuery, EditMessageText, SendMessage
 from psycopg import sql
 
-from coach.content.model import GAMES, INTERESTS
+from coach.content.model import GAMES, GAMES_TOPIC, INTERESTS
 from coach.engine.codec import notebook_from_json, notebook_to_json
 from coach.engine.levels import Level
 from coach.engine.schedule import zone_ok
@@ -234,8 +234,8 @@ async def old_first_session(h, step, *, answered):
 
 
 def test_every_built_in_interest_has_a_label_and_the_games_are_built_in():
-    assert set(onboarding._interest_labels(texts_ru)) == set(INTERESTS)
-    assert all(onboarding._interest_labels(texts_ru)[name] == label(name) for name in INTERESTS)
+    assert set(onboarding._interest_labels(texts_ru)) == {*INTERESTS, GAMES_TOPIC}
+    assert all(text == label(name) for name, text in onboarding._interest_labels(texts_ru).items())
     assert GAMES == ("lol", "overwatch", "marvel_rivals") and set(GAMES) <= set(INTERESTS)
     assert {"marvel_rivals", "chatting"} <= set(INTERESTS)
 

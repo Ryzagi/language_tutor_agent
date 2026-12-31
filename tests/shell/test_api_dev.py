@@ -102,6 +102,13 @@ async def test_a_new_learner_starts_there_and_its_clock_moves_on(pool, monkeypat
         assert (await phone.get("/home"))["today"]["day"] == 3
 
 
+@pytest.mark.parametrize("hidden", [False, True])
+async def test_it_hides_the_names_of_games_when_asked_to(pool, hidden):
+    async with served(pool, names_hidden=hidden) as client:
+        start = (await Phone(client).sign_up())["start"]
+        assert any(each["game"] for each in start["interests"]) is not hidden
+
+
 async def test_it_gives_the_code_the_bot_would(pool, content):
     await make_learner(pool, content)
     async with served(pool, limit=0) as client:

@@ -14,7 +14,7 @@ from typing import Any
 import pytest
 from aiogram.methods import AnswerCallbackQuery, EditMessageText, SendMessage
 
-from coach.content.model import INTERESTS
+from coach.content.model import GAMES_TOPIC, INTERESTS
 from coach.engine.levels import Level
 from coach.engine.notebook import Streak, TagHit
 from coach.engine.rules import RULES
@@ -690,4 +690,4 @@ def test_only_what_stays_russian_is_taken_from_the_russian_texts_directly():
 @pytest.mark.parametrize("texts", [texts_ru, texts_en])
 def test_every_zone_offered_has_its_city_in_both_languages(texts):
     assert list(onboarding._cities(texts)) == list(onboarding.ZONES)
-    assert set(onboarding._interest_labels(texts)) == set(INTERESTS)
+    assert set(onboarding._interest_labels(texts)) == {*INTERESTS, GAMES_TOPIC}

@@ -19,6 +19,7 @@ class ExerciseKind(StrEnum):
 
 
 GAMES: tuple[str, ...] = ("lol", "overwatch", "marvel_rivals")  # the interests behind the one Games button
+GAMES_TOPIC = "games"  # all of them as one topic, where their names are hidden (``coach.content.names``)
 INTERESTS: tuple[str, ...] = ("general", *GAMES, "chatting", "travel", "medicine", "tech", "interviews")
 # The families a mistake's tag may belong to, in this order.
 FAMILIES: tuple[str, ...] = (

@@ -534,6 +534,7 @@ LANGUAGE_ZH_OF = "Chinese"
 LANGUAGE_ANY_OF = "language"  # before he has picked one
 LANGUAGES_LAST = "{others} and {last}"  # the last two of a list of languages
 INTEREST_MARVEL_RIVALS = "Marvel Rivals"
+INTEREST_GAMES = "Online games"  # the three together, where their names are hidden
 INTEREST_CHATTING = "Small talk"
 INTEREST_TRAVEL = "Travel and moving"
 BUTTON_GAMES = "Games ›"

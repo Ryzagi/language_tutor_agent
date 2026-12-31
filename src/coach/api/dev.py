@@ -74,7 +74,7 @@ def refusal(dsn: str, env: Mapping[str, str]) -> str | None:
     return None
 
 
-def create_app(dsn: str, *, limit: int, recordings: Path | None = None) -> Starlette:
+def create_app(dsn: str, *, limit: int, recordings: Path | None = None, names_hidden: bool = False) -> Starlette:
     clock = _Clock()
 
     def audio_url(request: Request) -> str | None:
@@ -83,7 +83,9 @@ def create_app(dsn: str, *, limit: int, recordings: Path | None = None) -> Starl
     @asynccontextmanager
     async def lifespan(app: Starlette) -> AsyncIterator[None]:
         pool = await open_pool(dsn)
-        app.state.world = World(pool, ContentCache(), clock, limit, Settings.app_min_version, None, audio_url)
+        app.state.world = World(
+            pool, ContentCache(names_hidden), clock, limit, Settings.app_min_version, None, audio_url
+        )
         try:
             yield
         finally:
@@ -142,6 +144,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--limit", type=int, default=1000, help="how many learners may start in the app (default %(default)s)"
     )
+    parser.add_argument("--hide-names", action="store_true", help="hide the names of games, as COACH_HIDE_GAME_NAMES")
     return parser
 
 
@@ -155,7 +158,8 @@ def _main(argv: list[str], env: Mapping[str, str]) -> int:
     if args.recordings is not None and not args.recordings.is_dir():
         print(f"{args.recordings} is no folder", file=sys.stderr)
         return 2
-    uvicorn.run(create_app(dsn, limit=args.limit, recordings=args.recordings), host=args.host, port=args.port)
+    app = create_app(dsn, limit=args.limit, recordings=args.recordings, names_hidden=args.hide_names)
+    uvicorn.run(app, host=args.host, port=args.port)
     return 0
 
 

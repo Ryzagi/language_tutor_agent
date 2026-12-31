@@ -18,6 +18,7 @@ from coach.engine.notebook import (
 from coach.engine.requests import KIND_FOR
 from coach.engine.session import (
     answer_level_up_offer,
+    ask_anew,
     begin_day,
     extras_now,
     new_notebook,
@@ -125,3 +126,11 @@ def test_a_two_day_old_tap_is_refused():  # Review Focus: a tap from days ago
 def test_request_equality_ignores_the_serial():
     assert ExerciseRequest(PP, Purpose.MAIN, serial=5) == ExerciseRequest(PP, Purpose.MAIN)
     assert hash(ExerciseRequest(PP, Purpose.MAIN, serial=5)) == hash(ExerciseRequest(PP, Purpose.MAIN))
+
+
+def test_an_open_request_asked_anew_is_the_same_under_the_next_serial():
+    nb, req = start_test_out(at40(), M, CO)
+    again, anew = ask_anew(nb)
+    assert anew == replace(req, serial=req.serial + 1) == again.today.open
+    assert again == replace(nb, serial=req.serial + 1, today=replace(nb.today, open=anew))  # his test is where it was
+    assert ask_anew(at40()) == (at40(), None)

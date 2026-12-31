@@ -48,9 +48,9 @@ async def day_line(tx: LearnerTx, req: ExerciseRequest, interest: str) -> str:
 
 def _topic(tx: LearnerTx, nb: Notebook, interest: str) -> str:
     """The topic whose words end the line: the question's own ``interest`` when he chose it, so the two go together;
-    over a question of no topic of his, his topics in turn by the day. An own topic has no words here: the general
-    ones stand for it."""
-    his = tx.learner.interests
+    over a question of no topic of his, his topics in turn by the day. An own topic has no words here, nor have the
+    games where their names are hidden: the general ones stand for them."""
+    his, interest = tx.topics, tx.topic(interest)
     if interest in his or interest not in INTERESTS:
         topic = interest
     else:

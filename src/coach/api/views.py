@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 from coach.content import tiles
 from coach.content.languages import level_label
-from coach.content.model import GAMES, INTERESTS, Option
+from coach.content.model import GAMES, GAMES_TOPIC, INTERESTS, Option
 from coach.engine import plan as plan_order
 from coach.engine.level_evidence import too_easy_allowed, too_hard_allowed
 from coach.engine.notebook import PASSED_STATES, Notebook, Outcome, Purpose, ThemeState, progress_of
@@ -132,13 +132,14 @@ async def _start(tx: LearnerTx, *, picked: bool) -> Json:
 
 
 def _offered(tx: LearnerTx) -> list[Json]:
-    """The interests to pick from. A topic of his own is told to the bot alone."""
-    named = onboarding.interests_named(tx.learner)
+    """The interests to pick from. A topic of his own is told to the bot alone. ``game``: its label is the name of a game,
+    so the app says whose it is; the games as one topic have a name of our own."""
+    named = onboarding.interests_named(tx)
     return [{"id": name, "label": label, "game": name in GAMES} for name, label in named.items()]
 
 
 def _picked(tx: LearnerTx) -> list[str]:
-    return [name for name in tx.learner.interests if name in INTERESTS]
+    return [topic for topic in tx.topics if topic in INTERESTS or topic == GAMES_TOPIC]
 
 
 def me(tx: LearnerTx) -> Json:

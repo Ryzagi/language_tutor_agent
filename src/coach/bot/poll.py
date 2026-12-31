@@ -52,7 +52,7 @@ async def main(
     try:
         deps = Deps(
             pool=pool,
-            contents=ContentCache(),
+            contents=ContentCache(names_hidden=settings.hide_game_names == "all"),
             sender=Sender(pool, clock=now, audio_url=settings.audio_url),
             clock=now,
             settings=settings,

@@ -57,6 +57,9 @@ class Settings:
     app_limit: int | None = None
     app_min_version: str = DEFAULT_APP_MIN_VERSION
     contact: str | None = None  # where people write about their data; the page /privacy (coach.api.privacy) needs it
+    # Where the names of games and of all that is theirs are hidden (coach.content.names): "app" in the phone app alone,
+    # "all" in the bot too, None nowhere.
+    hide_game_names: str | None = None
 
     @classmethod
     def from_env(cls, env: Mapping[str, str]) -> "Settings":
@@ -88,6 +91,7 @@ class Settings:
             app_limit=app_limit,
             app_min_version=_version(env, "COACH_APP_MIN_VERSION", DEFAULT_APP_MIN_VERSION),
             contact=(_optional(env, "COACH_CONTACT") or "").strip() or None,
+            hide_game_names=_hidden_names(env, "COACH_HIDE_GAME_NAMES"),
         )
 
 
@@ -165,6 +169,16 @@ def _version(env: Mapping[str, str], name: str, default: str) -> str:
         return value or default
     log.warning("%s is not a version such as %s, so that one is used", name, default)
     return default
+
+
+def _hidden_names(env: Mapping[str, str], name: str) -> str | None:
+    """Where names are hidden, "app" or "all"; None when it is not set. Any other value hides them everywhere, with a
+    warning: whoever set it wants them gone, and may not look whether he wrote it right."""
+    value = (_optional(env, name) or "").strip().lower()
+    if value in ("", "app", "all"):
+        return value or None
+    log.warning("%s is neither app nor all, so the names are hidden in the app and in the bot", name)
+    return "all"
 
 
 def _refuse_the_transaction_pooler(url: str) -> None:

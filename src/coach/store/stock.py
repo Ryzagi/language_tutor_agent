@@ -18,7 +18,10 @@ picked for without this, and an own topic's exercises, which never have one, do 
 
 An exercise written for an own topic (its interest is the topic's key) is served only on the turn of his own topic, and
 only to a learner whose own topic now has that key: the built-in interests and that one key are all a reservation may
-take, so one learner's topic never reaches another."""
+take, so one learner's topic never reaches another.
+
+Where the names of games are hidden (``coach.content.names``), an exercise on a game that uses one is not picked, and the
+games are one topic: whoever chose any of them gets the exercises of all, on one turn."""
 
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -26,7 +29,7 @@ from datetime import datetime
 
 from psycopg.types.json import Jsonb
 
-from coach.content.model import INTERESTS, Exercise
+from coach.content.model import GAMES, GAMES_TOPIC, INTERESTS, Exercise
 from coach.content.tiles import Built, judge
 from coach.content.topics import topic_key
 from coach.engine import codec
@@ -36,12 +39,14 @@ from coach.engine.plan import on_first_day
 from coach.engine.rules import RULES
 from coach.store.content import exercise_of, get_exercise
 from coach.store.db import Pool
-from coach.store.learners import Learner, LearnerTx
+from coach.store.learners import LearnerTx
 from coach.store.topics import CUSTOM
 
 _GENERAL = "general"
 _TURN_TAKING = frozenset({Purpose.MAIN, Purpose.EXTRA, Purpose.ONE_MORE})  # the purposes that move his interest turn
 _REPEATING = _TURN_TAKING | {Purpose.REVIEW}  # the purposes that may take an exercise he was sent before
+# ``LearnerTx.hides`` in the database, with the parameters of ``LearnerTx.hidden``.
+SHOWN = "(%(names)s::text is null or e.interest <> all(%(games)s::text[]) or e.body::text !~ %(names)s::text)"
 
 # An exercise he was never sent comes first (``last`` is his latest row for one he was), then the repeats as the module's
 # docstring orders them. Among the new ones the order is the soft preferences (contrast kept longest, prefer_tag given
@@ -49,7 +54,7 @@ _REPEATING = _TURN_TAKING | {Purpose.REVIEW}  # the purposes that may take an ex
 # general, any other built-in one; when it is not, general comes before his. Only built-in interests are
 # taken, and on his own topic's turn his topic's key too (own), which is then the turn's interest. No lock on exercise
 # rows: learner_tx holds his row, which serialises his reservations, and other learners may share an exercise.
-_PICK = """
+_PICK = f"""
 select e.id, e.interest, e.body -> 'tiles' is not null as tiles, e.body -> 'audio' is not null as audio,
   e.body -> 'asked' is not null as asked
 from coach.exercise e
@@ -69,6 +74,7 @@ where e.status = 'live'
   and (last.learner_day is null or %(repeats)s and last.learner_day <= %(day)s - case when last.was_right
     then %(right_after)s else %(missed_after)s end)
   and not exists (select 1 from coach.report r where r.learner_id = %(learner)s and r.exercise_id = e.id)
+  and {SHOWN}
 order by
   last.learner_day is not null,
   last.was_right,
@@ -76,18 +82,19 @@ order by
   e.contrast <> %(contrast)s,
   case when %(prefer_tag)s::text is not null and %(prefer_tag)s::text = any(e.tags) then 0 else 1 end,
   %(sound)s and e.body -> 'audio' is null and e.interest is distinct from %(own)s::text,
-  case when e.interest = 'general' and %(turn)s::text <> 'general' then case when %(due)s then 2 else 0 end
-    when e.interest = %(turn)s then 1 when e.interest = any(%(his)s::text[]) then case when %(due)s then 1.5 else 2 end
+  case when e.interest = 'general' and 'general' <> all(%(turn)s::text[]) then case when %(due)s then 2 else 0 end
+    when e.interest = any(%(turn)s::text[]) then 1 when e.interest = any(%(his)s::text[]) then case when %(due)s then 1.5 else 2 end
     else 3 end,
   e.id
 limit 1
 """
 # In one theme: how many live exercises of his interests he was not sent, how many he was, and how many of any interest.
-_SHARE = """
+_SHARE = f"""
 select (
     select count(*) from coach.exercise e
     where e.status = 'live' and e.lang = %(lang)s and e.theme_id = %(theme)s and e.interest = any(%(his)s::text[])
       and not exists (select 1 from coach.sent s where s.learner_id = %(learner)s and s.exercise_id = e.id)
+      and {SHOWN}
   ) as left_of_his,
   count(*) filter (where e.interest = any(%(his)s::text[])) as sent_of_his,
   count(*) as sent
@@ -219,7 +226,7 @@ async def reserve(tx: LearnerTx, req: ExerciseRequest) -> SentExercise | None:
         themes = [theme.id for theme in tx.content.tmap.themes.values() if theme.level <= nb.level]
     else:
         themes = [req.theme_id]
-    turn, own = _turn(tx.learner)
+    turn, own = _turn(tx)
     due = own is not None or req.purpose is Purpose.FOCUS or await _due(tx, req.theme_id)
     params = {
         "lang": tx.learner.lang,
@@ -231,14 +238,15 @@ async def reserve(tx: LearnerTx, req: ExerciseRequest) -> SentExercise | None:
         "learner": tx.learner.id,
         "contrast": req.contrast,
         "prefer_tag": req.prefer_tag,
-        "turn": turn,
-        "his": [interest for interest in tx.learner.interests if interest in INTERESTS],
+        "turn": list(turn),
+        "his": (his := _his(tx)),
         "due": due,
         "sound": tx.learner.sound,
         "repeats": req.purpose in _REPEATING,
         "day": nb.day,
         "missed_after": RULES.repeat_missed_after_days,
         "right_after": RULES.repeat_right_after_days,
+        **tx.hidden,
     }
     row = await (await tx.conn.execute(_PICK, params)).fetchone()
     if row is None:
@@ -262,7 +270,7 @@ async def reserve(tx: LearnerTx, req: ExerciseRequest) -> SentExercise | None:
             True if heard else None,
         ),
     )
-    his_own = row["interest"] in tx.learner.interests or CUSTOM in tx.learner.interests
+    his_own = row["interest"] in his or CUSTOM in tx.learner.interests
     if req.purpose in _TURN_TAKING and his_own:
         tx.update(interest_cursor=tx.learner.interest_cursor + 1)
     return await get_sent(tx, req.serial)
@@ -444,23 +452,32 @@ async def _due(tx: LearnerTx, theme_id: str) -> bool:
     assert tx.nb is not None
     if on_first_day(tx.nb):
         return True
-    his = [interest for interest in tx.learner.interests if interest in INTERESTS]
-    params = {"his": his, "learner": tx.learner.id, "lang": tx.learner.lang, "theme": theme_id}
+    params = {"his": _his(tx), "learner": tx.learner.id, "lang": tx.learner.lang, "theme": theme_id, **tx.hidden}
     row = await (await tx.conn.execute(_SHARE, params)).fetchone()
     assert row is not None, "an aggregate always gives one row"
     in_all = row["left_of_his"] + row["sent_of_his"]
     return bool(row["sent_of_his"] * RULES.pass_at <= row["sent"] * in_all)
 
 
-def _turn(learner: Learner) -> tuple[str, str | None]:
-    """His interest for this turn, and his own topic's key when this is his own topic's turn (None on any other). On
-    that turn the key is the turn's interest too, so his topic's exercises come before general ones. No interest, his
-    own topic's turn while his topic has no key, or an interest the coach does not know is general."""
-    interests = learner.interests
-    if not interests:
-        return _GENERAL, None
-    interest = interests[learner.interest_cursor % len(interests)]
-    if interest in INTERESTS:
-        return interest, None
-    key = topic_key(learner.custom_interest) if interest == CUSTOM else None
-    return (key, key) if key is not None else (_GENERAL, None)
+def _turn(tx: LearnerTx) -> tuple[tuple[str, ...], str | None]:
+    """His interest for this turn, all the games when it is theirs together, and his own topic's key when this is his
+    own topic's turn (None on any other). On that turn the key is the turn's interest too, so his topic's exercises come
+    before general ones. No interest, his own topic's turn while his topic has no key, or an interest the coach does not
+    know is general."""
+    learner, topics = tx.learner, tx.topics
+    if not topics:
+        return (_GENERAL,), None
+    topic = topics[learner.interest_cursor % len(topics)]
+    if topic in INTERESTS or topic == GAMES_TOPIC:
+        return _interests_of(topic), None
+    key = topic_key(learner.custom_interest) if topic == CUSTOM else None
+    return ((key,), key) if key is not None else ((_GENERAL,), None)
+
+
+def _his(tx: LearnerTx) -> list[str]:
+    """The built-in interests that are his: with the games as one topic all of them, whichever he chose."""
+    return [interest for topic in tx.topics for interest in _interests_of(topic) if interest in INTERESTS]
+
+
+def _interests_of(topic: str) -> tuple[str, ...]:
+    return GAMES if topic == GAMES_TOPIC else (topic,)

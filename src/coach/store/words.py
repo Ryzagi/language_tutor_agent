@@ -3,7 +3,10 @@ explanation, and comes back for review at growing intervals.
 
 A day here is the learner-day, ``nb.day``: the one the day's question goes by, which opens at his daily time and not at
 midnight. Every review moves ``due_day`` past today, so a word together with the ``due_day`` it was shown with names one
-review: once it is given, on any device, ``get_due`` no longer finds it."""
+review: once it is given, on any device, ``get_due`` no longer finds it.
+
+Where the names of games are hidden (``coach.content.names``), a word that is one, or whose translation tells of one, is
+left out, and no word shows a sentence that uses one. It is kept as it is, and is his again where names are shown."""
 
 import re
 from collections.abc import Sequence
@@ -12,6 +15,7 @@ from typing import Any
 
 from coach.content.model import Exercise, ExerciseKind
 from coach.store.learners import LearnerTx
+from coach.store.stock import SHOWN
 
 INTERVALS = (1, 3, 7, 21, 60)  # the days until it is due again after his first, second, ... "I know it" in a row
 STAGES = len(INTERVALS) + 1  # so many of them in a row make it learned
@@ -22,17 +26,19 @@ _ADD = (
     "insert into coach.word (learner_id, word, translation, exercise_id, added_at, due_day)"
     " values (%s, %s, %s, %s, %s, %s) on conflict (learner_id, lower(word)) do nothing"
 )
-_DUE = "learner_id = %s and not learned and due_day <= %s"
+# With the parameters of ``LearnerTx.hidden``.
+_HIS = "learner_id = %(learner)s and (%(names)s::text is null or (word || ' — ' || translation) !~ %(names)s::text)"
+_DUE = f"{_HIS} and not learned and due_day <= %(today)s"
 _COUNTS = (
-    "select count(*) as total, count(*) filter (where not learned and due_day <= %s) as due"
-    " from coach.word where learner_id = %s"
+    "select count(*) as total, count(*) filter (where not learned and due_day <= %(today)s) as due"
+    f" from coach.word where {_HIS}"
 )
-_PAGE = f"select {_COLUMNS} from coach.word where learner_id = %s order by id desc limit %s offset %s"
-_NEXT_DUE = f"select {_COLUMNS} from coach.word where {_DUE} order by due_day, id limit %s"
-_GET_DUE = f"select {_COLUMNS} from coach.word where {_DUE} and id = %s and due_day = %s"
+_PAGE = f"select {_COLUMNS} from coach.word where {_HIS} order by id desc limit %(size)s offset %(skip)s"
+_NEXT_DUE = f"select {_COLUMNS} from coach.word where {_DUE} order by due_day, id limit %(most)s"
+_GET_DUE = f"select {_COLUMNS} from coach.word where {_DUE} and id = %(word)s and due_day = %(due_day)s"
 _MET_IN = (
     "select id, kind, body ->> 'sentence' as sentence, body ->> 'full_sentence' as full_sentence"
-    " from coach.exercise where id = any(%s::bigint[])"
+    f" from coach.exercise e where id = any(%(ids)s::bigint[]) and {SHOWN}"
 )
 _REVIEW = (
     "update coach.word set stage = %s, due_day = %s, reviewed_at = %s, learned = %s where learner_id = %s and id = %s"
@@ -71,14 +77,14 @@ async def add(tx: LearnerTx, ex: Exercise) -> None:
 
 
 async def counts(tx: LearnerTx) -> Counts:
-    row = await (await tx.conn.execute(_COUNTS, (_today(tx), tx.learner.id))).fetchone()
+    row = await (await tx.conn.execute(_COUNTS, _params(tx))).fetchone()
     assert row is not None
     return Counts(row["total"], row["due"])
 
 
 async def page(tx: LearnerTx, number: int, size: int) -> list[Word]:
     """His words on page ``number`` (from 0), ``size`` to a page, the newest first."""
-    rows = await (await tx.conn.execute(_PAGE, (tx.learner.id, size, number * size))).fetchall()
+    rows = await (await tx.conn.execute(_PAGE, _params(tx, size=size, skip=number * size))).fetchall()
     return [Word(**row) for row in rows]
 
 
@@ -89,23 +95,22 @@ async def next_due(tx: LearnerTx) -> Word | None:
 
 async def due(tx: LearnerTx, most: int) -> list[Word]:
     """The words due today, up to ``most`` of them, the one that has waited longest first."""
-    rows = await (await tx.conn.execute(_NEXT_DUE, (tx.learner.id, _today(tx), most))).fetchall()
+    rows = await (await tx.conn.execute(_NEXT_DUE, _params(tx, most=most))).fetchall()
     return [Word(**row) for row in rows]
 
 
 async def get_due(tx: LearnerTx, word_id: int, due_day: int) -> Word | None:
     """His word with this id while the review it is due for since ``due_day`` is still to be given; None for any other
     word, and once that review was given."""
-    params: tuple[Any, ...] = (tx.learner.id, _today(tx), word_id, due_day)
-    row = await (await tx.conn.execute(_GET_DUE, params)).fetchone()
+    row = await (await tx.conn.execute(_GET_DUE, _params(tx, word=word_id, due_day=due_day))).fetchone()
     return None if row is None else Word(**row)
 
 
 async def met_in(tx: LearnerTx, words: Sequence[Word]) -> dict[int, tuple[ExerciseKind, str, str]]:
     """The kind, the question and the correct sentence of the exercise each of ``words`` came from, by the exercise's
-    id; one that no longer exists is left out."""
+    id; one that no longer exists, or that is not shown here, is left out."""
     ids = [word.exercise_id for word in words if word.exercise_id is not None]
-    rows = await (await tx.conn.execute(_MET_IN, (ids,))).fetchall() if ids else []
+    rows = await (await tx.conn.execute(_MET_IN, _params(tx, ids=ids))).fetchall() if ids else []
     return {row["id"]: (ExerciseKind(row["kind"]), row["sentence"], row["full_sentence"]) for row in rows}
 
 
@@ -116,6 +121,10 @@ async def review(tx: LearnerTx, word: Word, known: bool) -> None:
     learned = stage >= STAGES
     due_day = _today(tx) + (INTERVALS[min(stage, len(INTERVALS)) - 1] if known else 1)
     await tx.conn.execute(_REVIEW, (stage, due_day, tx.now, learned, tx.learner.id, word.id))
+
+
+def _params(tx: LearnerTx, **more: Any) -> dict[str, Any]:
+    return {"learner": tx.learner.id, "today": _today(tx), **tx.hidden, **more}
 
 
 def _today(tx: LearnerTx) -> int:
