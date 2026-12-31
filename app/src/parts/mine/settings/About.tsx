@@ -1,7 +1,9 @@
+import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { version } from '@/api/client';
 import { useT } from '@/i18n';
+import { GamesNotice } from '@/parts/GamesNotice';
 import { usePrivacy } from '@/parts/usePrivacy';
 import { useLearner } from '@/state/app';
 import { gap } from '@/theme';
@@ -22,16 +24,22 @@ export function About() {
         <Part title={t.records} body={t.recordsBody} />
         <Row label={common.privacy} onPress={privacy} />
       </View>
+      {me.interests_offered.some((i) => i.game) && (
+        <Part title={common.games.title}>
+          <GamesNotice />
+        </Part>
+      )}
       <Part title={t.font} body={t.fontBody} />
     </Frame>
   );
 }
 
-const Part = ({ title, body }: { title: string; body: string }) => (
+const Part = ({ title, body, children }: { title: string; body?: string; children?: ReactNode }) => (
   <View style={{ gap: gap.xs }}>
     <Txt as="heading" accessibilityRole="header">
       {title}
     </Txt>
-    <Txt>{body}</Txt>
+    {body !== undefined && <Txt>{body}</Txt>}
+    {children}
   </View>
 );

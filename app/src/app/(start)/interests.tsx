@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { api } from '@/api';
 import { useT } from '@/i18n';
+import { GamesNotice } from '@/parts/GamesNotice';
 import { Failed } from '@/parts/start/Failed';
 import { StepScreen } from '@/parts/start/StepScreen';
 import { useStart, useStep } from '@/parts/start/useStep';
@@ -62,6 +63,7 @@ export default function Interests() {
             {t.interests.games}
           </Txt>
           {blocks(true)}
+          <GamesNotice short />
         </View>
       )}
     </StepScreen>

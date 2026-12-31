@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { Linking } from 'react-native';
 
@@ -113,6 +113,18 @@ describe('interests', () => {
     await fireEvent.press(next());
     await waitFor(() => expect(router.push).toHaveBeenCalledWith('/level'));
     expect(asked.setInterests.mock.calls).toEqual([[['travel', 'lol']], [['travel', 'lol']]]);
+  });
+
+  it('says whose the names of the games are, where the games are offered by name', async () => {
+    takeHome(home('interests'));
+    await render(<Interests />);
+    expect(screen.getByText(/^Langcher не связан с создателями этих игр\..*принадлежат их владельцам\.$/)).toBeOnTheScreen();
+    const hidden = home('interests');
+    hidden.start!.interests = [interest('general', 'Всего понемногу'), interest('games', 'Онлайн-игры')];
+    await act(() => takeHome(hidden));
+    expect(screen.getByRole('checkbox', { name: 'Онлайн-игры' })).toBeOnTheScreen();
+    expect(screen.queryByText(/^Langcher не связан/)).toBeNull();
+    expect(screen.queryByText('Игры')).toBeNull();
   });
 
   it('leaves out what is not offered in this language', async () => {

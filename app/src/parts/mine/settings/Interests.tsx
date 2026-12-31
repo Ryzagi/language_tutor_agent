@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useT } from '@/i18n';
+import { GamesNotice } from '@/parts/GamesNotice';
 import { useLearner } from '@/state/app';
 import { gap } from '@/theme';
 import { Button, Pick, Txt } from '@/ui';
@@ -53,6 +54,7 @@ export function Interests() {
             {t.games}
           </Txt>
           {list(games)}
+          <GamesNotice />
         </View>
       )}
     </Frame>

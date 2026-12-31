@@ -43,6 +43,8 @@ export const common = {
   dayPart: { morning: 'Утро', day: 'День', evening: 'Вечер', night: 'Перед сном' },
   otherTime: 'Другое время',
   update: { title: 'Пора обновить приложение', body: 'Эта версия больше не работает с сервером. Обнови её в магазине.', go: 'Обновить' },
+  /** Whose the names of the games are, wherever the games can be chosen. */
+  games: { title: 'Об играх', body: 'Langcher не связан с создателями этих игр. Названия игр и имена персонажей принадлежат их владельцам.' },
   privacy: 'Политика конфиденциальности',
   privacyFailed: 'Не получилось открыть страницу в браузере.',
 };

@@ -11,6 +11,7 @@ import Setting from '@/app/settings/[what]';
 import { getApp, take, takeHome } from '@/state/app';
 import { say } from '@/ui';
 
+import { About } from './settings/About';
 import { Delete } from './settings/Delete';
 import { Interests } from './settings/Interests';
 import { Level } from './settings/Level';
@@ -198,6 +199,17 @@ describe('settings', () => {
     expect(server.settings).toHaveBeenCalledWith({ interests: ['lol'] });
     expect(router.back).not.toHaveBeenCalled();
     expect(screen.getByRole('checkbox', { name: /League/ })).toBeChecked();
+  });
+
+  it.each([
+    ['his topics', Interests],
+    ['the words about the app', About],
+  ])('says whose the names of the games are among %s, while the games go by their names', async (_, Screen) => {
+    await render(<Screen />);
+    expect(screen.getByText(/^Langcher не связан с создателями этих игр\..* isn't endorsed by Riot Games .* of Riot Games, Inc\.$/)).toBeOnTheScreen();
+    await act(() => take({ me: { ...me, interests_offered: [interests[0]!, { id: 'games', label: 'Онлайн-игры', game: false }] } }));
+    expect(screen.queryByText(/Riot Games/)).toBeNull();
+    expect(screen.queryByRole('header', { name: /^(Игры|Об играх)$/ })).toBeNull();
   });
 
   it('goes back once the topics are saved, but not when he has gone back himself', async () => {

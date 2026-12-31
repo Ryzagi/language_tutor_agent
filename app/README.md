@@ -64,6 +64,10 @@ What the stores ask for besides:
   `COACH_APP_LIMIT` above the number of learners the app has (`deploy/server-setup.md`, section 10).
 - **The forms on data** ask what `privacyManifests` in `app.config.ts` says: a random id, what is tapped and answered,
   both tied to the learner, neither used for tracking.
+- **No name of a game** in the app's name, texts, keywords or pictures there: not League of Legends, Overwatch or Marvel
+  Rivals, nor any of their heroes. They belong to others, and Riot Games forbids it in so many words. "Online games" is
+  what they are called, and pictures of the screens are taken with a server that runs with `--hide-names`. In the app
+  itself `src/parts/GamesNotice.tsx` says whose the names are, wherever the games can be chosen.
 - **The app's number in the App Store** is known only once it is there. It goes into `src/app/trouble.tsx`, whose button
   then leads an iPhone with too old a version to the update, as it does on Android.
 

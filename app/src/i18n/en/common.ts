@@ -38,6 +38,7 @@ export const common: Texts['common'] = {
   dayPart: { morning: 'Morning', day: 'Afternoon', evening: 'Evening', night: 'Before bed' },
   otherTime: 'Another time',
   update: { title: 'Time to update the app', body: 'This version no longer works with the server. Update it in the store.', go: 'Update' },
+  games: { title: 'About the games', body: "Langcher isn't connected with the makers of these games. The names of the games and their characters belong to their owners." },
   privacy: 'Privacy policy',
   privacyFailed: 'The page did not open in the browser.',
 };
