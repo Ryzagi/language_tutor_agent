@@ -77,6 +77,16 @@ def test_it_listens_to_this_machine_unless_told_otherwise(tmp_path, capsys, monk
     assert "is no folder" in capsys.readouterr().err and len(started) == 2
 
 
+@pytest.mark.parametrize("argv, hidden", [([], False), (["--hide-names"], True)])
+def test_it_hides_the_names_of_games_only_when_told_to(monkeypatch, argv, hidden):
+    """The pictures for the stores are taken with a server that does."""
+    made: list[dict[str, Any]] = []
+    monkeypatch.setattr(dev, "create_app", lambda dsn, **options: made.append(options))
+    monkeypatch.setattr(dev.uvicorn, "run", lambda app, **options: None)
+    assert dev._main(argv, {"COACH_DATABASE_URL": HERE}) == 0
+    assert [options["names_hidden"] for options in made] == [hidden]
+
+
 class AtNoon(datetime):
     """In Moscow, where the phone is. How many days two of them open depends on the hour he starts at: his first one
     lasts from 6 to 30 hours."""

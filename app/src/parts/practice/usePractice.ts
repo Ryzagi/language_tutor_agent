@@ -27,7 +27,7 @@ const opening = (question: Question): Stage => (question.card ? { at: 'theme', q
 /** The question he has before him, to be read now instead of heard, does not begin with its rule again. */
 const following = (question: Question) => (now: Stage) => (now.at === 'question' && now.question.serial === question.serial ? asking(question) : opening(question));
 
-/** Closed by now, or of a day that has passed: asked again, it would be refused again. */
+/** Closed by now, of a day that has passed, or not to be shown any more: asked again, it would be refused again. */
 const closed = (e: unknown) => e instanceof Trouble && ['old', 'gone', 'expired'].includes(e.code);
 
 /** Everything that happens between opening an exercise and leaving: one question after another, and the news between. */

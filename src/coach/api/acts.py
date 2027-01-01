@@ -18,6 +18,7 @@ from aiogram.filters.callback_data import CallbackData
 from coach.api import bodies, views
 from coach.api.views import Json, Place
 from coach.content import tiles
+from coach.content.model import GAMES, GAMES_TOPIC
 from coach.engine.levels import Level
 from coach.engine.notebook import Notebook, Outcome, Purpose
 from coach.engine.schedule import zone_ok
@@ -188,8 +189,10 @@ def _needs(tx: LearnerTx, *, interests: bool) -> None:
 
 
 def _of_offered(tx: LearnerTx, picked: Sequence[str]) -> tuple[str, ...]:
-    """The interests he ``picked``, as they are kept; refused when one of them is not offered."""
-    if not onboarding.interests_named(tx).keys() >= set(picked):
+    """The interests he ``picked``, as they are kept; refused when one of them is not offered. The games are taken one by
+    one and as one topic: his screen may be older than the last change of whether their names are hidden."""
+    offered = onboarding.interests_offered(tx.learner)
+    if not {*offered, *(GAMES_TOPIC for name in offered if name in GAMES)} >= set(picked):
         raise bad()
     return onboarding.picked_interests(tx, picked)
 
@@ -286,10 +289,11 @@ def _note(tx: LearnerTx, waiting: str) -> str:
 
 
 async def _open_question(tx: LearnerTx, place: Place, note: str = "") -> Json | None:
-    """The question that waits for his answer, whether the bot asked it or the app; None when there is none."""
+    """The question that waits for his answer, whether the bot asked it or the app; None when there is none, or when it
+    is not to be shown here: the next one is asked in its place once he asks for it."""
     req = _nb(tx).today.open
     sent = None if req is None else await stock.get_sent(tx, req.serial)
-    return None if sent is None else await _asked(tx, place, sent, note)
+    return None if sent is None or tx.hides(sent.exercise) else await _asked(tx, place, sent, note)
 
 
 async def _asked(tx: LearnerTx, place: Place, sent: SentExercise, note: str = "") -> Json:

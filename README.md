@@ -508,12 +508,15 @@ load of content: `app` when a store or an owner objects to the app, `all` when s
 before money is asked for anything. After changing it in `.env`, create the containers again.
 
 - **The three games become one topic**, "Онлайн-игры" ("Online games"), for whoever chose any of them. His choice stays
-  as it is stored, and comes back with the names.
-- **An exercise on a game that names anything is not asked**, wherever in it the name stands. What is left is on games
+  as it is stored, and comes back with the names; who takes the one topic out and puts it back has all three.
+- **An exercise that names anything of a game is not asked**, wherever in it the name stands. What is left is on games
   in general ("Our healer is late again"): about 1,270 of the 4,760 in English, 600 of 950 in Spanish and 800 of 1,120
-  in Chinese. Where a theme has none left, its other exercises are asked, as for any topic.
-- **A question that is open already** gives way to another when he asks for it. Messages the bot has sent stay as they
-  are. His words that are names, and sentences with names among the examples of the others, are left out while names are
+  in Chinese. Where a theme has none left, its other exercises are asked, as for any topic. The exercises the night
+  wrote for a topic a learner typed himself are looked at too, but the list knows the names of these three games alone.
+- **A question that is open already** gives way to another when he asks for the next one. Messages the bot has sent stay
+  as they are, and what stood open in the chat when `all` was set may still bring a name once: the explanation of a
+  question he answers under its old message, or the coach's answer on one he was about to ask about.
+- **His words that are names**, and sentences with names among the examples of the others, are left out while names are
   hidden, and none is deleted.
 - **The names stand in one list**, `src/coach/content/names.py`. A test fails when an exercise on a game holds a word in
   capitals that is neither there nor known as an ordinary one, and when an exercise on anything else names a game.

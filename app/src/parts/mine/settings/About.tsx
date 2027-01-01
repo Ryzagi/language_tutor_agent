@@ -16,6 +16,7 @@ export function About() {
   const t = mine.about;
   const { me } = useLearner();
   const privacy = usePrivacy();
+  const games = me.interests_offered.filter((i) => i.game).map((i) => i.label);
   return (
     <Frame title="Langcher" body={t.version(version)}>
       {me.guest && <Part title={t.guest} body={t.guestBody} />}
@@ -24,8 +25,8 @@ export function About() {
         <Part title={t.records} body={t.recordsBody} />
         <Row label={common.privacy} onPress={privacy} />
       </View>
-      {me.interests_offered.some((i) => i.game) && (
-        <Part title={common.games.title}>
+      {games.length > 0 && (
+        <Part title={common.games.title} body={games.join(', ')}>
           <GamesNotice />
         </Part>
       )}

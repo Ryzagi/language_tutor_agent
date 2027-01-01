@@ -75,11 +75,11 @@ def _texts(tx: LearnerTx) -> ModuleType:
 
 async def start(tx: LearnerTx, now: datetime, limits: Limits | None, serial: int) -> list[Out]:
     """The tap: wait for his question about the exercise of this serial. An old button when he has no such exercise
-    answered; a toast, and nothing recorded, when his day's questions are used up, ``MAX_FAILURES`` of
-    them failed, or no call can be made now."""
+    answered, or it is not to be shown any more (``LearnerTx.hides``); a toast, and nothing recorded, when his day's
+    questions are used up, ``MAX_FAILURES`` of them failed, or no call can be made now."""
     t = _texts(tx)
     sent = await stock.get_sent(tx, serial)
-    if tx.nb is None or sent is None or sent.answered_at is None:
+    if tx.nb is None or sent is None or sent.answered_at is None or tx.hides(sent.exercise):
         return [Toast(t.TOAST_OLD_BUTTON)]
     if limits is None:
         return [Toast(t.TOAST_ASK_CLOSED)]

@@ -33,6 +33,9 @@ const server = jest.mocked(api);
 const down = new Trouble('down', 503);
 
 const word = (id: number, more: Partial<Word> = {}): Word => ({ id, word: `word${id}`, translation: `перевод${id}`, learned: false, stage: 1, stages: 4, due_day: 5, example: `Sentence ${id}.`, ...more });
+/** Riot Games' own words (developer.riotgames.com/policies/general), to be shown as they are. */
+const ASKED_BY_RIOT =
+  "Langcher isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.";
 const interests = [
   { id: 'travel', label: 'Поездки', game: false },
   { id: 'lol', label: 'League of Legends', game: true },
@@ -206,7 +209,8 @@ describe('settings', () => {
     ['the words about the app', About],
   ])('says whose the names of the games are among %s, while the games go by their names', async (_, Screen) => {
     await render(<Screen />);
-    expect(screen.getByText(/^Langcher не связан с создателями этих игр\..* isn't endorsed by Riot Games .* of Riot Games, Inc\.$/)).toBeOnTheScreen();
+    expect(screen.getByText(`Langcher не связан с создателями этих игр. Названия игр и имена персонажей принадлежат их владельцам. ${ASKED_BY_RIOT}`)).toBeOnTheScreen();
+    expect(screen.getByText('League of Legends')).toBeOnTheScreen();
     await act(() => take({ me: { ...me, interests_offered: [interests[0]!, { id: 'games', label: 'Онлайн-игры', game: false }] } }));
     expect(screen.queryByText(/Riot Games/)).toBeNull();
     expect(screen.queryByRole('header', { name: /^(Игры|Об играх)$/ })).toBeNull();

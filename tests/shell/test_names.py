@@ -4,28 +4,33 @@
 import json
 import re
 from dataclasses import asdict, replace
+from datetime import timedelta
 from typing import Any
 
 import pytest
 from psycopg.types.json import Jsonb
 
+from coach.ai.ask_prompt import AskAnswer
 from coach.content.demo import demo_exercises, demo_placement, demo_themes
 from coach.content.model import GAMES, INTERESTS, Exercise
 from coach.content.names import PATTERN, named, names_in
 from coach.content.packs import pack_content, pack_languages, read_pack
+from coach.content.topics import topic_key
 from coach.engine.levels import Level
 from coach.engine.notebook import ExerciseRequest, Purpose
 from coach.engine.rules import RULES
 from coach.engine.session import new_notebook, start_test_out
 from coach.render import day_tails, texts_en, texts_ru
-from coach.render.callbacks import Ans, Next, Onb, Prof, Wd
+from coach.render.callbacks import Ans, Ask, Next, Onb, Prof, Wd
 from coach.store import stock, words
 from coach.store.learners import learner_tx
 from tests.shell.conftest import T0, Harness, make_learner
 from tests.shell.phone import App
+from tests.shell.test_ask import open_for, toasts
 from tests.shell.test_stock import drain, stage, theme
 
 UID = 1001
+FOUND = re.compile(PATTERN)
 LABELS = {"INTEREST_LOL", "INTEREST_OVERWATCH", "INTEREST_MARVEL_RIVALS"}
 
 # ------------------------------------------------------------------------------------------------- the list
@@ -90,6 +95,12 @@ def everything():
     return themes, exercises, questions
 
 
+def test_a_first_name_is_a_hero_s_only_where_the_exercise_may_be_on_a_game(everything):
+    """On a topic he typed himself too. On every other built-in one Viktor is a person."""
+    exercise, his = replace(everything[1][0], sentence="Viktor ___ here."), topic_key("chess")
+    assert {name for name in (*INTERESTS, his) if named(replace(exercise, interest=name))} == {*GAMES, his}
+
+
 async def test_the_database_finds_what_python_finds(pool, everything):
     """One pattern is read by both: by the database when it picks an exercise, and by Python for one already asked."""
     on_games = [exercise for exercise in everything[1] if exercise.interest in GAMES]
@@ -105,17 +116,19 @@ async def test_the_database_finds_what_python_finds(pool, everything):
 # Ordinary words and first names of the list, as the exercises on other topics and the rules use them. A name that is
 # not here stands for a game there, and nothing hides it: write the exercise without it.
 OF_PEOPLE = {"Ana", "Emma", "Luna", "Quinn", "Strange", "Vi", "Viktor", "Zeus", "Zoe"}
-RUN = re.compile(r"[A-ZА-ЯЁ][\w.'’&-]*(?: [A-ZА-ЯЁ][\w.'’&-]*)*|[nNpPнНпП][eoео][xrкр]\w+|[\u4e00-\u9fff]+")
 
 
 def written(thing: Any) -> str:
     return json.dumps(asdict(thing), ensure_ascii=False, default=str)
 
 
-def found_in(text: str) -> set[str]:
-    """The names in ``text``, looked for in its words in capitals alone, each run of them once: much sooner done."""
-    runs = " | ".join(sorted(set(RUN.findall(text))))
-    return {re.sub(r"^\W+|\W+$", "", hit) for hit in re.findall(PATTERN, runs)}
+def found_in(written: str) -> set[str]:
+    """Every name in what is ``written``, each string of it looked at once."""
+    texts, found, at = " | ".join(sorted(set(written.split('"')))), set(), 0
+    while hit := FOUND.search(texts, at):
+        found.add(re.sub(r"^\W+|\W+$", "", hit[0]))
+        at = hit.end() - 1  # what ends one name may stand before the next
+    return found
 
 
 def test_only_the_exercises_on_games_are_about_a_game(everything):
@@ -137,8 +150,17 @@ BigBossKing Bravo Caímos Chopin Conseguiste CuteSpiderKid DPS Diamond Dilya Dé
 Exacto Ganasteis Guardo Gèrén Gōngxǐ Handlebars Iker Invita Iris Jae Jake Jiùsuàn Jonas Kings Korea LAN Lu MVP Marek
 Michigan Mike Mina Nadir Nova Nura Oksana Onega Orlovs PCs Pavlo Pessimism Phew Platinum Rafael Raisa Rashid Redfox
 Rob Ryota Samir Seguid Selim Shanghais Silver Sven Tigres Timofey Tomasz Xiànxià Yep Yuki Zhàndào Zhànzǒu Zǒngjuésài
+Азия Алмаз Америке Антоне Аптечек Арина Арине Бессилие Борисе Браво Варда Веру Вову Выбранный Выигранных Выключаешь
+Глухими Горстка Даном Держусь Дефис Джейк Джэ Диля Дискорд Допуск Закрыться Замри Знакомят Илье Ирис Иры Кай Касательно
+Кенджи Копят Корее Корея Костино Краткому Леа Лечи Лиама Лину Лу Майк Манеры Ману Марата Марека Милан Минске Мнимая
+Молчанию Напряжённее Нарушать Настоящие Настройка Недорого Недосмотр Непобедимых Нетерпения Нули Нура Обзор Обманный
+Обрыву Огорчение Оксана Оксаны Орловы Оставляем Оставшийся Перевес Перми Платина Платины Поднимайтесь Подскажите
+Подсматривать Поиграй Покажешь Понедельников Посмотришь Поцарапаться Предупреждаем Приберечь Приспосабливаться Проиграв
+Просишься Профиль Пытаетесь Разозлился Разумнее Ранку Решись Решительность Ромы Рёта Свена Сегодняшних Серебра Снизу
+Спрошу Стоп Сторож Стратегов Тане Тигры Тимофей Томаш Томом Трачу Убедила Увлечена Удивляемся Уйдём Уставшему Уступающий
+Утешая Учимся Хвалим Шампанское Шпаргалку
 """
-LATIN = re.compile(r"[A-Za-zÀ-ɏ]+")
+WORD = re.compile(r"[A-Za-zÀ-ɏА-Яа-яЁё]+")
 
 
 def test_a_word_in_capitals_of_an_exercise_on_a_game_that_names_nothing_is_no_name(everything):
@@ -147,18 +169,18 @@ def test_a_word_in_capitals_of_an_exercise_on_a_game_that_names_nothing_is_no_na
     on_games = [exercise for exercise in everything[1] if exercise.interest in GAMES]
     nameless = [exercise for exercise in on_games if not named(exercise)]
     assert len(nameless) > 2_500
-    used = set(LATIN.findall(" ".join(written(e) for e in everything[1] if e.interest not in GAMES)))
-    used |= {word for word in LATIN.findall(" ".join(map(written, on_games))) if word[0].islower()}
+    used = set(WORD.findall(" ".join(written(e) for e in everything[1] if e.interest not in GAMES)))
+    used |= {word for word in WORD.findall(" ".join(map(written, on_games))) if word[0].islower()}
     ordinary = {word.lower() for word in used}
-    seen = LATIN.findall(" ".join(text for exercise in nameless for text in texts_of(exercise)))
+    seen = WORD.findall(" ".join(text for exercise in nameless for text in texts_of(exercise)))
     new = {word for word in seen if word[0].isupper() and word.lower() not in ordinary}
     assert new <= set(KNOWN.split())
 
 
 def texts_of(exercise: Exercise) -> list[str]:
     options = [text for option in exercise.options for text in asdict(option).values() if isinstance(text, str)]
-    own = (exercise.sentence, exercise.full_sentence, exercise.gloss, exercise.term_en, exercise.reading)
-    return [text for text in (*own, *options, *exercise.tiles, *exercise.also) if text]
+    own = (exercise.sentence, exercise.full_sentence, exercise.translation_ru, exercise.gloss, exercise.term_en)
+    return [text for text in (*own, exercise.reading, *options, *exercise.tiles, *exercise.also) if text]
 
 
 @pytest.mark.parametrize("t", [texts_ru, texts_en])
@@ -193,7 +215,38 @@ async def test_an_exercise_on_a_game_that_names_anything_is_not_picked(pool, con
     for given, served in [(contents.hiding_names(), {ids[3], ids[4]}), (contents, set(ids))]:
         async with learner_tx(pool, given, UID, T0) as tx:
             assert set(await drain(tx, theme(content))) == served
+            asked = [await stock.get_sent(tx, serial) for serial in range(1, len(served) + 1)]
+            assert not any(tx.hides(sent.exercise) for sent in asked)  # what is picked stays open, the Viktor too
             await tx.conn.execute("delete from coach.sent")
+
+
+@pytest.mark.parametrize("hidden_in", ["the app", "the bot too"])
+async def test_an_own_topic_that_is_a_game_is_asked_without_its_names(harness, hidden_in):
+    """The night writes exercises for a topic he typed himself, which may be one of these games."""
+    key = topic_key("League of Legends")
+    specs = [{"interest": key}] * 4 + [{"interest": "general"}] * 2
+    ids = await stage(harness.pool, theme(harness.content), *specs)
+    for exercise_id in ids[:2]:
+        await say(harness.pool, exercise_id, sentence="Ahri ___ the wave.", gloss="Ahri — героиня League of Legends")
+    his = {"interests": ["custom"], "custom_interest": "League of Legends"}
+    learner = await make_learner(harness.pool, harness.content, **his)
+    hiding, shown = harness.contents.hiding_names(), []
+    if hidden_in == "the app":
+        phone = await App(harness, contents=hiding).phone_of(learner.id)
+        for _ in range(2):
+            question = await phone.next()
+            shown.append(json.dumps([question, await phone.answer(question)], ensure_ascii=False))
+    else:
+        harness.contents = harness.deps.contents = hiding
+        await harness.say(UID, "/today")
+        for _ in range(2):
+            asked = harness.last(UID)
+            await harness.tap(UID, Ans(s=serial_of(harness), o=0).pack(), message_id=asked.message_id)
+            shown += [asked.text, harness.last(UID).text]
+            await harness.tap(UID, Next().pack(), message_id=harness.last(UID).message_id)
+    served = await fetch(harness, "select exercise_id from coach.sent order by serial limit 2")
+    assert {row["exercise_id"] for row in served} == set(ids[2:4])  # his topic's own come first, as ever
+    assert not any(map(names_in, shown))
 
 
 async def test_the_games_are_one_topic_and_have_one_turn(pool, content, contents):
@@ -217,18 +270,19 @@ async def test_the_games_are_one_topic_and_have_one_turn(pool, content, contents
 
 
 async def test_the_share_of_his_topics_counts_what_can_be_picked(pool, content, contents):
-    """Past his first day exercises of his topics are spread by how many there are: named ones are none."""
+    """Past his first day exercises of his topics are spread over the theme by how many there are: named ones are none,
+    and the second of two would come sooner if they were counted."""
     nb = replace(new_notebook(Level.B1, content.tmap), day=2)
     await make_learner(pool, content, interests=["lol"], nb=nb)
     t = theme(content)
     ids = await stage(pool, t, *[{"interest": "lol"}] * 6, *[{}] * 6)
-    for exercise_id in ids[1:6]:
+    for exercise_id in ids[2:6]:
         await say(pool, exercise_id, sentence="Ahri ___ here.")
     async with learner_tx(pool, contents.hiding_names(), UID, T0) as tx:
         got = [
-            (await stock.reserve(tx, ExerciseRequest(t, Purpose.MAIN, serial=n))).exercise.interest for n in range(1, 8)
+            (await stock.reserve(tx, ExerciseRequest(t, Purpose.MAIN, serial=n))).exercise.interest for n in range(1, 9)
         ]
-    assert got == ["lol", *["general"] * 6]
+    assert got == ["lol", *["general"] * 6, "lol"]
 
 
 # ------------------------------------------------------------------------------------------------- a question open already
@@ -323,7 +377,71 @@ async def test_the_app_hides_the_names_while_the_bot_shows_them(harness):
     assert await phone.post("/questions/3/answer", {"option": 0}, status=410) == {"error": "expired"}  # nor his answer
 
 
+async def test_a_button_sent_again_does_not_bring_the_chat_s_question(harness):
+    """The phone repeats a request that got no answer, and is given what is open by then."""
+    await name_all(harness, but=6)
+    learner = await make_learner(harness.pool, harness.content, interests=["lol"])
+    phone = await App(harness, contents=harness.contents.hiding_names()).phone_of(learner.id)
+    plan = {cell["id"]: cell["test_out"] for cell in (await phone.get("/plan"))["themes"]}
+    button = {"act": plan[theme(harness.content)]}
+    assert (await phone.post("/act", button))["question"]["serial"] == 1
+    harness.clock.advance(timedelta(seconds=20))
+    await harness.say(UID, "/today")  # he goes on in the chat: the test's question, a wrong answer, and the next one
+    await harness.tap(UID, Ans(s=1, o=1).pack(), message_id=harness.last(UID).message_id)
+    await harness.tap(UID, Next().pack(), message_id=harness.last(UID).message_id)
+    assert serial_of(harness) == 2
+    [open_now] = await fetch(
+        harness, "select body::text as said from coach.exercise join coach.sent on id = exercise_id where serial = 2"
+    )
+    assert names_in(open_now["said"])
+    assert (await phone.post("/act", button))["question"] is None
+    assert (await phone.next())["serial"] == 3
+
+
+async def test_the_coach_is_not_asked_about_an_exercise_with_names(harness):
+    """Its text would be in the prompt, and a name of it in the coach's new message."""
+    ai = open_for(harness, AskAnswer(on_topic=True, answer="Ahri одна."))
+    await name_all(harness)
+    await make_learner(harness.pool, harness.content, interests=["lol"])
+    await harness.say(UID, "/today")
+    await harness.tap(UID, Ans(s=1, o=1).pack(), message_id=harness.last(UID).message_id)
+    button = Ask(k="ask", s=1).pack()
+    assert button in harness.last(UID).buttons
+    harness.contents = harness.deps.contents = harness.contents.hiding_names()
+    calls = await harness.tap(UID, button, message_id=harness.last(UID).message_id)
+    assert toasts(calls) == [texts_ru.TOAST_OLD_BUTTON]
+    await harness.say(UID, "Почему так?")
+    await harness.deps.ask.join()
+    assert ai.calls == []
+
+
 # ------------------------------------------------------------------------------------------------- his words
+
+
+async def test_a_word_met_again_without_a_name_is_shown(pool, content, contents):
+    """He met it with a translation that names a game. The one without takes its place where names are hidden, and he
+    knows the word as well as before; where they are shown it stays as he met it."""
+    await make_learner(pool, content)
+    async with learner_tx(pool, contents, UID, T0) as tx:
+        sent = [await stock.reserve(tx, ExerciseRequest(theme(content), Purpose.MAIN, serial=n)) for n in (1, 2)]
+    first = replace(sent[0].exercise, gloss="Jungler — лесник, роль в League of Legends")
+    second = replace(sent[1].exercise, gloss="jungler — лесник, роль в команде")
+
+    async def his(given: Any, *met: Exercise) -> list[tuple[str, str, int | None, int]]:
+        async with learner_tx(pool, given, UID, T0) as tx:
+            for exercise in met:
+                await words.add(tx, exercise)
+            return [(word.word, word.translation, word.exercise_id, word.stage) for word in await words.page(tx, 0, 15)]
+
+    as_met = [("Jungler", "лесник, роль в League of Legends", first.id, 2)]
+    assert len(await his(contents, first)) == 1
+    async with pool.connection() as conn:
+        await conn.execute("update coach.word set stage = 2")
+    assert await his(contents, second) == as_met
+    assert await his(contents.hiding_names()) == []
+    without = [("jungler", "лесник, роль в команде", second.id, 2)]
+    assert await his(contents.hiding_names(), second) == without
+    assert await his(contents, first) == without
 
 
 async def test_a_word_that_is_a_name_is_left_out_with_its_sentence(harness):
@@ -331,7 +449,7 @@ async def test_a_word_that_is_a_name_is_left_out_with_its_sentence(harness):
     on_game, other = await stage(harness.pool, theme(harness.content), {"interest": "lol"}, {"interest": "tech"})
     await say(harness.pool, on_game, sentence="Ahri ___ a lane.", full_sentence="Ahri wards a lane.")
     await say(harness.pool, other, sentence="Viktor ___ a bug.", full_sentence="Viktor fixes a bug.")
-    his = [("Ahri", "Ари, героиня", on_game), ("ward", "вард", on_game), ("bug", "ошибка", other)]
+    his = [("Ahri", "героиня с хвостами", on_game), ("ward", "вард", on_game), ("bug", "ошибка", other)]
     his.append(("champion", "чемпион в League of Legends", None))
     async with harness.pool.connection() as conn:
         for word, translation, exercise_id in his:
@@ -424,7 +542,7 @@ async def test_the_app_offers_the_games_as_one_topic(harness):
     offered = {each["id"]: each for each in start["interests"]}
     assert [*offered] == ["general", "games", *(name for name in INTERESTS if name not in ("general", *GAMES))]
     assert offered["games"] == {"id": "games", "label": ONE, "game": False}  # no name of a game: nothing to say of it
-    assert await phone.put("/start/interests", {"interests": ["lol"]}, status=400) == {"error": "bad"}
+    assert await phone.put("/start/interests", {"interests": ["knitting"]}, status=400) == {"error": "bad"}
     home = await phone.put("/start/interests", {"interests": ["games", "tech"]})
     assert home["start"]["picked"] == ["games", "tech"]
     me = (await phone.post("/start/level", {"level": "zero"}))["me"]
@@ -447,6 +565,25 @@ async def test_the_app_keeps_the_game_he_chose_in_the_bot(harness, picked, kept)
     me = (await phone.patch({"interests": picked}))["me"]
     assert me["interests"] == picked
     assert (await fetch(harness, "select interests from coach.learner"))[0]["interests"] == kept
+
+
+@pytest.mark.parametrize(
+    "picked, kept",
+    [
+        (["lol", "tech"], ["lol", "tech"]),  # his screen is from before names were hidden
+        (["lol", "games", "tech"], [*GAMES, "tech"]),  # the list was loaded anew under what he had picked
+        (["games", "tech"], [*GAMES, "tech"]),  # or from before they were shown again
+    ],
+)
+@pytest.mark.parametrize("hidden", [True, False])
+async def test_the_app_may_save_the_topics_of_a_screen_from_before_the_switch(harness, hidden, picked, kept):
+    app = App(harness, contents=harness.contents.hiding_names() if hidden else harness.contents)
+    phone = app.phone()
+    await phone.sign_up()
+    await phone.put("/start/language", {"language": "en"})
+    await phone.put("/start/interests", {"interests": picked})
+    [row] = await fetch(harness, "select interests from coach.learner")
+    assert row["interests"] == kept
 
 
 async def test_the_day_s_line_speaks_of_games_in_general_words(pool, content, contents):

@@ -45,11 +45,12 @@ export type SessionResponse = { token: string; home: Home };
 /** Where a learner stands in the start. The steps before "done" may be taken again in any order. */
 export type Step = "language" | "interests" | "level" | "test" | "done";
 
-/** What the start offers. The same as in the bot. */
+/** What the start offers. The same as in the bot, but for the games where their names are hidden in the app alone. */
 export type Start = {
   languages: { code: string; name: string; ready: boolean }[];
   /** The one picked, null before that. */
   language: string | null;
+  /** `game`: the label is a game's name, so the app says whose it is. */
   interests: { id: string; label: string; game: boolean }[];
   picked: string[];
   /** The levels he may name as his own; none in a course that has only the first. */
@@ -106,7 +107,7 @@ export type Me = {
   course_name: string;
   level: string;
   interests: string[];
-  /** All there are to pick from. */
+  /** All there are to pick from. `game` as in the start. */
   interests_offered: { id: string; label: string; game: boolean }[];
   /** Questions a day, and the number chosen that starts with his next day, if any. */
   questions: number;
@@ -229,7 +230,10 @@ export type NextResponse = {
 
 /** POST /v1/questions/{serial}/answer: one of the three. */
 export type AnswerRequest = { option: number } | { built: number[] } | { dont_know: true };
-/** Errors: 404 "gone", 409 "old" (it cannot be answered now), 410 "expired" (its day has passed). */
+/**
+ * Errors: 404 "gone", 409 "old" (it cannot be answered now), 410 "expired" (its day has passed, or it names a game and
+ * such names are hidden now; the three requests above give this one too).
+ */
 export type Answered = {
   serial: number;
   outcome: "right" | "wrong" | "dont_know";

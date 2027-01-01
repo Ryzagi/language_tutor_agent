@@ -26,7 +26,7 @@ from psycopg import sql
 from psycopg.types.json import Jsonb
 
 from coach.content.model import GAMES, GAMES_TOPIC, Content, Exercise
-from coach.content.names import PATTERN, named
+from coach.content.names import NAMELESS, PATTERN, named
 from coach.engine.adopt import adopt_map, full, thin
 from coach.engine.codec import CODEC_VERSION, notebook_from_json, notebook_to_json
 from coach.engine.levels import Level
@@ -197,8 +197,8 @@ class LearnerTx:
     @property
     def hidden(self) -> dict[str, Any]:
         """The parameters of the queries that leave out what names a game: ``names``, None where names are shown, and
-        ``games``, the interests whose exercises are looked at."""
-        return {"names": PATTERN if self.names_hidden else None, "games": list(GAMES)}
+        ``nameless``, the interests whose exercises are not looked at."""
+        return {"names": PATTERN if self.names_hidden else None, "nameless": list(NAMELESS)}
 
     def topic(self, interest: str) -> str:
         """``interest`` as he sees it here: each of the games is the one topic ``GAMES_TOPIC`` where names are hidden."""

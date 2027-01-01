@@ -4,16 +4,19 @@ in it, its explanations included, is then not shown, and the games are offered a
 
 They are found in the text when an exercise is picked, by one pattern that Python and Postgres read alike, so nothing is
 stored with the exercises, and a name added here hides from the next start on. Many are ordinary words or first names
-too, so only the exercises on games are looked at; tests hold that no other exercise is about a game, and that a word in
-capitals which is neither here nor known as an ordinary one stands in no exercise on a game. All the exercises the list
-let through were read as well (2026-12-31), and a few descriptions that fit one hero alone are in it since. The words of
-the genre (jungle, payload, blue buff) are nobody's."""
+too, so the exercises on the other built-in interests are not looked at (``NAMELESS``); those on a topic of a learner's
+own are, for it may be a game. Tests hold that no exercise on those interests is about a game, and that a word in
+capitals which is neither here nor known as an ordinary one stands in no exercise on a game (a Chinese name has its
+pinyin in capitals). All the exercises the list let through were read as well (2026-12-31), and a few descriptions that
+fit one hero alone are in it since. The words of the genre (jungle, payload, blue buff) are nobody's."""
 
 import json
 import re
 from dataclasses import asdict
 
-from coach.content.model import GAMES, Exercise
+from coach.content.model import GAMES, INTERESTS, Exercise
+
+NAMELESS: tuple[str, ...] = tuple(interest for interest in INTERESTS if interest not in GAMES)
 
 _GAMES = """
 League of Legends|LoL|League|Wild Rift|Teamfight Tactics|Valorant|Arcane|Riot|Overwatch|Overwash|Blizzard|Marvel|Rivals
@@ -83,5 +86,6 @@ def names_in(text: str) -> bool:
 
 
 def named(exercise: Exercise) -> bool:
-    """Whether ``exercise`` is on a game and names it, or anything of it, in any of its texts."""
-    return exercise.interest in GAMES and names_in(json.dumps(asdict(exercise), ensure_ascii=False))
+    """Whether ``exercise``, on a game or on a topic of a learner's own, names a game or anything of it in any of its
+    texts."""
+    return exercise.interest not in NAMELESS and names_in(json.dumps(asdict(exercise), ensure_ascii=False))

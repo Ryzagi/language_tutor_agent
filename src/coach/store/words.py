@@ -6,7 +6,8 @@ midnight. Every review moves ``due_day`` past today, so a word together with the
 review: once it is given, on any device, ``get_due`` no longer finds it.
 
 Where the names of games are hidden (``coach.content.names``), a word that is one, or whose translation tells of one, is
-left out, and no word shows a sentence that uses one. It is kept as it is, and is his again where names are shown."""
+left out, and no word shows a sentence that uses one. It is kept as it is, and is his again where names are shown; only
+when he meets the same word without a name, that translation takes the place of the one with it."""
 
 import re
 from collections.abc import Sequence
@@ -23,8 +24,10 @@ _DASH = re.compile(r"\s+—\s+")  # what parts a gloss's word from its translati
 
 _COLUMNS = "id, word, translation, exercise_id, stage, due_day, learned"
 _ADD = (
-    "insert into coach.word (learner_id, word, translation, exercise_id, added_at, due_day)"
-    " values (%s, %s, %s, %s, %s, %s) on conflict (learner_id, lower(word)) do nothing"
+    "insert into coach.word as his (learner_id, word, translation, exercise_id, added_at, due_day)"
+    " values (%(learner)s, %(word)s, %(translation)s, %(exercise)s, %(now)s, %(today)s + 1)"
+    " on conflict (learner_id, lower(word)) do update set word = excluded.word, translation = excluded.translation,"
+    " exercise_id = excluded.exercise_id where (his.word || ' — ' || his.translation) ~ %(names)s::text"
 )
 # With the parameters of ``LearnerTx.hidden``.
 _HIS = "learner_id = %(learner)s and (%(names)s::text is null or (word || ' — ' || translation) !~ %(names)s::text)"
@@ -70,10 +73,12 @@ def split_gloss(gloss: str) -> tuple[str, str] | None:
 
 
 async def add(tx: LearnerTx, ex: Exercise) -> None:
-    """The word ``ex`` carries joins his, due on his next day; nothing when it carries none or the word is his."""
+    """The word ``ex`` carries joins his, due on his next day; nothing when it carries none or the word is his. One of
+    his that is left out here gets this translation and is shown again, as far as he has learned it."""
     parts = split_gloss(ex.gloss) if ex.gloss else None
     if parts is not None:
-        await tx.conn.execute(_ADD, (tx.learner.id, *parts, ex.id, tx.now, _today(tx) + 1))
+        word, translation = parts
+        await tx.conn.execute(_ADD, _params(tx, word=word, translation=translation, exercise=ex.id, now=tx.now))
 
 
 async def counts(tx: LearnerTx) -> Counts:

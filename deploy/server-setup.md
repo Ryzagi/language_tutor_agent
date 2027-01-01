@@ -357,9 +357,9 @@ COACH_CONTACT='hello@example.com'
 `https://bot.example.com/privacy` shows the page. The address goes into the app when it is built (`app/README.md`), and
 the page's into both stores. An empty line turns either of them off again; it deletes nobody.
 
-If a store, or the owner of a game, objects to the names of games in the app, one more line hides them all there from the
-next start on, without a new version of the app; `all` in place of `app` hides them in the bot too (the main README, "The
-names of games"):
+If a store, or the owner of a game, objects to the names of games in the app, one more line in `.env` hides them all there
+once the containers are created again as in section 8, without a new version of the app; `all` in place of `app` hides
+them in the bot too (the main README, "The names of games"):
 
 ```bash
 COACH_HIDE_GAME_NAMES='app'

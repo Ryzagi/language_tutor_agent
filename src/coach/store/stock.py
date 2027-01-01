@@ -20,8 +20,8 @@ An exercise written for an own topic (its interest is the topic's key) is served
 only to a learner whose own topic now has that key: the built-in interests and that one key are all a reservation may
 take, so one learner's topic never reaches another.
 
-Where the names of games are hidden (``coach.content.names``), an exercise on a game that uses one is not picked, and the
-games are one topic: whoever chose any of them gets the exercises of all, on one turn."""
+Where the names of games are hidden (``coach.content.names``), an exercise that uses one is not picked, and the games are
+one topic: whoever chose any of them gets the exercises of all, on one turn."""
 
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -46,7 +46,7 @@ _GENERAL = "general"
 _TURN_TAKING = frozenset({Purpose.MAIN, Purpose.EXTRA, Purpose.ONE_MORE})  # the purposes that move his interest turn
 _REPEATING = _TURN_TAKING | {Purpose.REVIEW}  # the purposes that may take an exercise he was sent before
 # ``LearnerTx.hides`` in the database, with the parameters of ``LearnerTx.hidden``.
-SHOWN = "(%(names)s::text is null or e.interest <> all(%(games)s::text[]) or e.body::text !~ %(names)s::text)"
+SHOWN = "(%(names)s::text is null or e.interest = any(%(nameless)s::text[]) or e.body::text !~ %(names)s::text)"
 
 # An exercise he was never sent comes first (``last`` is his latest row for one he was), then the repeats as the module's
 # docstring orders them. Among the new ones the order is the soft preferences (contrast kept longest, prefer_tag given
@@ -54,7 +54,7 @@ SHOWN = "(%(names)s::text is null or e.interest <> all(%(games)s::text[]) or e.b
 # general, any other built-in one; when it is not, general comes before his. Only built-in interests are
 # taken, and on his own topic's turn his topic's key too (own), which is then the turn's interest. No lock on exercise
 # rows: learner_tx holds his row, which serialises his reservations, and other learners may share an exercise.
-_PICK = f"""
+_IN_ORDER = """
 select e.id, e.interest, e.body -> 'tiles' is not null as tiles, e.body -> 'audio' is not null as audio,
   e.body -> 'asked' is not null as asked
 from coach.exercise e
@@ -74,7 +74,6 @@ where e.status = 'live'
   and (last.learner_day is null or %(repeats)s and last.learner_day <= %(day)s - case when last.was_right
     then %(right_after)s else %(missed_after)s end)
   and not exists (select 1 from coach.report r where r.learner_id = %(learner)s and r.exercise_id = e.id)
-  and {SHOWN}
 order by
   last.learner_day is not null,
   last.was_right,
@@ -86,8 +85,15 @@ order by
     when e.interest = any(%(turn)s::text[]) then 1 when e.interest = any(%(his)s::text[]) then case when %(due)s then 1.5 else 2 end
     else 3 end,
   e.id
-limit 1
 """
+_PICK = f"{_IN_ORDER}limit 1"
+# Where names are hidden, the first in that order that holds none. They are looked for in one exercise after another
+# until then, and not in all: a focus question may come from thousands, and the pattern takes its time (``offset 0``
+# keeps Postgres from looking at all of them first).
+_PICK_NAMELESS = (
+    f"select o.id, o.interest, o.tiles, o.audio, o.asked from ({_IN_ORDER}offset 0) o"
+    f" where (select {SHOWN} from coach.exercise e where e.id = o.id) limit 1"
+)
 # In one theme: how many live exercises of his interests he was not sent, how many he was, and how many of any interest.
 _SHARE = f"""
 select (
@@ -248,7 +254,7 @@ async def reserve(tx: LearnerTx, req: ExerciseRequest) -> SentExercise | None:
         "right_after": RULES.repeat_right_after_days,
         **tx.hidden,
     }
-    row = await (await tx.conn.execute(_PICK, params)).fetchone()
+    row = await (await tx.conn.execute(_PICK_NAMELESS if tx.names_hidden else _PICK, params)).fetchone()
     if row is None:
         return None
     builds = row["tiles"] and _builds(nb, req)

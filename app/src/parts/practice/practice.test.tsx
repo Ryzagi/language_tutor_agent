@@ -85,9 +85,12 @@ it('gives an answer back when it did not get through', async () => {
   expect(await screen.findByText('Дальше')).toBeOnTheScreen();
 });
 
-it('takes whatever is open now in place of a question answered elsewhere', async () => {
+it.each([
+  ['answered elsewhere', new Trouble('old', 409)],
+  ['whose day has passed, or that is not to be shown any more', new Trouble('expired', 410)],
+])('takes whatever is open now in place of a question %s', async (_, refused) => {
   server.next.mockResolvedValueOnce(next(question(1))).mockResolvedValueOnce(next(question(7, { sentence: 'They ___ here.' })));
-  server.answer.mockRejectedValueOnce(new Trouble('old', 409));
+  server.answer.mockRejectedValueOnce(refused);
   await render(<><Practice /><Toasts /></>);
   await fireEvent.press(await screen.findByText('Не знаю'));
   expect(await screen.findByLabelText('They пропуск here.')).toBeOnTheScreen();
