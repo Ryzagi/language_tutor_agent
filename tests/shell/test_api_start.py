@@ -122,7 +122,8 @@ async def test_the_steps_may_be_taken_again_until_he_has_a_notebook(harness):
     assert (test["run"], test["n"]) == (1, 1) and (await phone.get("/home"))["step"] == "test"
     home = await phone.post("/start/level", {"level": "zero"})
     assert home["step"] == "done" and home["me"]["level"] == "A0"
-    assert not await fetch(harness, "select 1 from coach.placement_run")  # left half way: dropped
+    [run] = await fetch(harness, "select finished_at, result_level from coach.placement_run")
+    assert run["finished_at"] is not None and run["result_level"] is None  # left half way: dropped
     await phone.post("/test/answer", {"run": 1, "n": 1, "option": 0}, status=409)
     for method, path, said in (
         ("PUT", "/start/language", {"language": "en"}),
@@ -180,7 +181,8 @@ async def test_another_language_leaves_the_test_and_the_level_of_the_first_behin
     await phone.put("/start/interests", {"interests": ["lol"]})
     await phone.post("/test")
     home = await phone.put("/start/language", {"language": "zh"})
-    assert home["start"]["language"] == "zh" and not await fetch(harness, "select 1 from coach.placement_run")
+    still_open = "select 1 from coach.placement_run where finished_at is null"
+    assert home["start"]["language"] == "zh" and not await fetch(harness, still_open)
     assert home["start"]["levels"] == [{"code": "A1", "label": "HSK 2"}]
     await phone.put("/start/interests", {"interests": ["lol"]})
     test = (await phone.post("/test"))["test"]

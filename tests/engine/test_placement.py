@@ -13,6 +13,7 @@ from coach.engine.placement import (
     estimate_rounded_down,
     marks,
     next_item,
+    next_level,
     record,
     result,
     start,
@@ -95,6 +96,37 @@ def test_the_idk_rate_is_the_share_of_unknown_questions_he_declines(outcome, at_
     i35, i45 = GRID.index(3.5), GRID.index(4.5)
     gain = (after.weights[i45] / pl.weights[i45]) / (after.weights[i35] / pl.weights[i35])
     assert gain == pytest.approx(at_45 / at_35, rel=1e-4)
+
+
+@pytest.mark.parametrize(
+    "outcome, at_35, at_45",
+    [  # of three options a guess is right once in three: s(3.5) = 0.5, s(4.5) = 0.785835
+        (Outcome.RIGHT, 0.583333, 0.821529),  # s + (1 - s) * 0.5 / 3
+        (Outcome.DONT_KNOW, 0.25, 0.107083),  # (1 - s) * 0.5, as of four
+        (Outcome.WRONG, 0.166667, 0.071388),  # (1 - s) * 0.5 * 2 / 3
+    ],
+)
+def test_a_right_answer_says_less_where_there_are_fewer_options(outcome, at_35, at_45):
+    pl, item = start(), PlacementItem("ex-7", "b1-passive", Level.B1)
+    after = record(pl, item, outcome, options=3)
+    i35, i45 = GRID.index(3.5), GRID.index(4.5)
+    gain = (after.weights[i45] / pl.weights[i45]) / (after.weights[i35] / pl.weights[i35])
+    assert gain == pytest.approx(at_45 / at_35, rel=1e-4)
+    assert record(pl, item, outcome, options=4) == record(pl, item, outcome)  # the test's own questions have four
+
+
+@pytest.mark.parametrize(
+    "pl, levels, expected",
+    [
+        (start(), set(Level), Level.B1),  # the mean is about 3.33
+        (_at({2.9: 1.0}), set(Level), Level.A2),
+        (_at({3.0: 1.0}), set(Level), Level.A2),  # 2.5 and 3.5 are equally far: the lower
+        (_at({5.9: 1.0}), {Level.A0, Level.A1}, Level.A1),  # a course that ends at A1
+        (_at({3.4: 1.0}), {Level.A0, Level.C1}, Level.C1),
+    ],
+)
+def test_the_next_level_is_the_closest_to_the_posterior_mean(pl, levels, expected):
+    assert next_level(pl, levels) is expected
 
 
 def test_next_item_is_pitched_at_the_posterior_mean():

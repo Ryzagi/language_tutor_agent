@@ -11,7 +11,7 @@ design lives in `docs/superpowers/specs/`.
 A new learner's `/start` walks him through onboarding in this order: the greeting, the language he learns (English, and
 Spanish and Chinese once the stored content holds live themes of them; the others are shown as coming soon, and each tap
 on one is logged as a `language_wanted` event), the topics of his sentences (the games behind one button), his level
-(from zero, a level he names, or a placement test of ten questions, fewer in a short course), then the setup: how many
+(from zero, a level he names, or a level test of ten questions on his topics, below), then the setup: how many
 questions a day, his time zone and his daily time. Picking the time ends onboarding: the closing message, then his first
 session at once (the rule card of his first theme and the first of three questions). No question is sent before that.
 
@@ -500,6 +500,27 @@ It refuses a database that is not on this machine and never reads `.env`. Only t
 emulators and simulators; for a phone in the same network add `--host 0.0.0.0`. `--recordings` serves the recordings of
 a folder (`<name>.ogg`, and `<name>.m4a` for a phone that asks for it); without it no question is one to listen to.
 
+## The level test
+
+A learner who does not know his level, or wants to check the one he named, answers ten questions, each at the level
+closest to what his answers so far say of him. In three months he may take it again from his profile.
+
+- **The questions are on the topics he picked**, one topic after another. They are exercises of the stock that look like
+  the test's own questions: a sentence with one gap, and no contrast of two themes. None is one he has met, in practice
+  or in a test, and practice does not ask it afterwards. A test fails when a topic has them on fewer than three themes of
+  a level, two at C2 (`src/coach/store/topic_questions.py`).
+- **Exercises too easy for their level are left out**: about one in five, which learners two levels lower get right
+  anyway. They are good practice, but in a test they would place people too high. Their numbers stand in
+  `src/coach/content/level_test.json`. An exercise written later is asked until it is added there, so read new ones on a
+  topic for this before a load.
+- **The test's own questions** (`coach.placement_item`, three on a theme, one of them kept for later tests) are about
+  everyday things. They are asked on the turn of "A bit of everything", of whoever has only a topic he typed himself,
+  and where his topics have nothing left at a level. A course without them has no test, and one in which they have fewer
+  than ten themes has a shorter one.
+- **A guess is right more often of three options than of four**, so each answer counts by the number its question has,
+  and a question with four is asked before one with three. In a simulation the test finds the exact level of 55
+  learners in 100, as it did with its own questions alone, and the level or the one next to it of 96.
+
 ## The names of games
 
 The exercises on League of Legends, Overwatch and Marvel Rivals name the games, their heroes, their places and players,
@@ -509,10 +530,11 @@ before money is asked for anything. After changing it in `.env`, create the cont
 
 - **The three games become one topic**, "Онлайн-игры" ("Online games"), for whoever chose any of them. His choice stays
   as it is stored, and comes back with the names; who takes the one topic out and puts it back has all three.
-- **An exercise that names anything of a game is not asked**, wherever in it the name stands. What is left is on games
-  in general ("Our healer is late again"): about 1,270 of the 4,760 in English, 600 of 950 in Spanish and 800 of 1,120
-  in Chinese. Where a theme has none left, its other exercises are asked, as for any topic. The exercises the night
-  wrote for a topic a learner typed himself are looked at too, but the list knows the names of these three games alone.
+- **An exercise that names anything of a game is not asked**, wherever in it the name stands, in practice or in a level
+  test. What is left is on games in general ("Our healer is late again"): about 1,270 of the 4,760 in English, 600 of
+  950 in Spanish and 800 of 1,120 in Chinese. Where a theme has none left, its other exercises are asked, as for any
+  topic. The exercises the night wrote for a topic a learner typed himself are looked at too, but the list knows the
+  names of these three games alone.
 - **A question that is open already** gives way to another when he asks for the next one. Messages the bot has sent stay
   as they are, and what stood open in the chat when `all` was set may still bring a name once: the explanation of a
   question he answers under its old message, or the coach's answer on one he was about to ask about.

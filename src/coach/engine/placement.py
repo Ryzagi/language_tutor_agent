@@ -1,7 +1,7 @@
 """The adaptive placement test: a handful of questions that estimate a new learner's level (§10)."""
 
 import math
-from collections.abc import Iterable, Sequence
+from collections.abc import Collection, Iterable, Sequence
 from dataclasses import dataclass, replace
 from statistics import NormalDist
 
@@ -57,11 +57,25 @@ def next_item(pl: Placement, pool: Sequence[PlacementItem], rules: Rules = RULES
     )
 
 
+def next_level(pl: Placement, levels: Collection[Level]) -> Level:
+    """The one of ``levels`` a question is pitched closest to the current mean at; the lower of two equally far."""
+    mean = _mean(pl)
+    return min(levels, key=lambda level: (abs(level + 0.5 - mean), level))
+
+
 def record(
-    pl: Placement, item: PlacementItem, outcome: Outcome, chosen_tag: str | None = None, rules: Rules = RULES
+    pl: Placement,
+    item: PlacementItem,
+    outcome: Outcome,
+    chosen_tag: str | None = None,
+    rules: Rules = RULES,
+    *,
+    options: int | None = None,
 ) -> Placement:
-    """``pl`` updated by his answer to ``item``."""
-    weights = _normalised(w * _likelihood(a, item, outcome, rules) for w, a in zip(pl.weights, GRID))
+    """``pl`` updated by his answer to ``item``, a question of so many ``options``: by default as many as the test's own
+    questions have. Of fewer a guess is right more often, so a right answer says less."""
+    guess = 1 / (options or rules.placement_options)
+    weights = _normalised(w * _likelihood(a, item, outcome, guess, rules) for w, a in zip(pl.weights, GRID))
     return replace(pl, weights=weights, answers=pl.answers + (PlacementAnswer(item, outcome, chosen_tag),))
 
 
@@ -102,16 +116,15 @@ def marks(pl: Placement, final: Level, tmap: ThemeMap) -> dict[str, ThemeState]:
     return states
 
 
-def _likelihood(ability: float, item: PlacementItem, outcome: Outcome, rules: Rules) -> float:
-    """The chance of ``outcome`` on ``item`` for a learner of ``ability``."""
+def _likelihood(ability: float, item: PlacementItem, outcome: Outcome, guess: float, rules: Rules) -> float:
+    """The chance of ``outcome`` on ``item`` for a learner of ``ability``; ``guess``: the chance that a guess is right."""
     s = 1 / (1 + math.exp(-rules.placement_slope * (ability - (item.level + 0.5))))
     k = rules.placement_idk_rate  # share of the questions he cannot answer on which he taps "I don't know"
-    g = 1 / rules.placement_options  # chance a guess is right
     if outcome is Outcome.RIGHT:
-        return s + (1 - s) * (1 - k) * g
+        return s + (1 - s) * (1 - k) * guess
     if outcome is Outcome.DONT_KNOW:
         return (1 - s) * k
-    return (1 - s) * (1 - k) * (1 - g)
+    return (1 - s) * (1 - k) * (1 - guess)
 
 
 def _normalised(weights: Iterable[float]) -> tuple[float, ...]:

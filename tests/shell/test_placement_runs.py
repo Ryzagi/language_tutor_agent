@@ -42,6 +42,20 @@ async def test_a_run_is_stored_through_the_codec_and_read_back(pool, contents, c
     assert row == {"finished_at": T0, "result_level": 3}
 
 
+async def test_a_dropped_run_ends_without_a_level_and_what_it_asked_stays_known(pool, contents, content):
+    await make_learner(pool, content)
+    async with learner_tx(pool, contents, 1001, T0) as tx:
+        first = await placement_runs.create(tx, "retake", P.start(None))
+        await placement_runs.save(tx, first.id, first.pl, "some-item")
+        await placement_runs.drop(tx, first.id)
+        assert await placement_runs.open_run(tx) is await placement_runs.ended(tx, first.id) is None
+        second = await placement_runs.create(tx, "retake", P.start(None))
+        assert await placement_runs.seen_items(tx) == {"some-item"}
+        await placement_runs.finish(tx, second.id, Level.B1)
+        await placement_runs.drop(tx, second.id)  # it is over: nothing is left to drop
+        assert (await placement_runs.ended(tx, second.id)).result_level is Level.B1
+
+
 async def test_a_learner_has_at_most_one_open_run(pool, contents, content):
     await make_learner(pool, content)
     with pytest.raises(psycopg.errors.UniqueViolation):

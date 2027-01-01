@@ -235,7 +235,7 @@ async def test_an_open_test_of_the_language_left_is_dropped(harness):
     await english(harness)
     await harness.tap(UID, Prof(k="retake", v="1").pack(), message_id=1)
     await tap(harness, course("zh-A0"))
-    assert await fetch(harness.pool, "select id from coach.placement_run") == []
+    assert await fetch(harness.pool, "select id from coach.placement_run where finished_at is null") == []
     (held,) = await fetch(harness.pool, "select last_placement_at from coach.shelved_notebook")
     assert held["last_placement_at"] is None  # he may take it as soon as he is back
 

@@ -2,9 +2,10 @@
 reads it back, and a ``ContentCache`` keeps one process's copy, reloaded only when the stored content moved on.
 
 Nothing is ever deleted that a learner may still hold: a theme left out is retired, an exercise left out is hidden, and
-an exercise a learner was sent is never changed in place (its new version is stored under ``<key>~<version>``). A
-theme's writer notes and their doubts are written by ``coach.store.notes``; a load leaves them as they are, and keeps
-the tags the notes added to the map while their theme is live and the load does not name them.
+an exercise a learner was sent, or is asked in a level test that is not over, is never changed in place (its new version
+is stored under ``<key>~<version>``). A theme's writer notes and their doubts are written by ``coach.store.notes``; a
+load leaves them as they are, and keeps the tags the notes added to the map while their theme is live and the load does
+not name them.
 
 A load manages only the exercises loads stored (origin 'load'). An exercise the content pipeline stored (origin
 'pipeline', written by ``coach.store.pipeline``) is never hidden, replaced or re-keyed by a load, and a load that names
@@ -41,6 +42,7 @@ from coach.store.db import Conn
 
 MAX_THEME_ID_BYTES = 40  # theme ids ride in callback data, which Telegram caps at 64 bytes (Task 14)
 VERSION_MARK = "~"  # separates an exercise's key from the content version of a newer stored version
+STOCK = "ex-"  # the item of a level test's question that is an exercise of the stock: this and the exercise's id
 CARD_EXAMPLES = (2, 4)  # the fewest and the most examples on a rule card
 MAX_CARD = 600  # the characters a rule card holds in all
 
@@ -52,6 +54,14 @@ _CURRENT_EXERCISES = (
 _PIPELINE_KEYS = "select key from coach.exercise where origin = 'pipeline' and key = any(%s::text[]) order by key"
 _SENT_EXISTS = "select to_regclass('coach.sent') is not null as present"
 _SENT_IDS = "select distinct exercise_id from coach.sent where exercise_id = any(%s::bigint[])"
+_RUN_EXISTS = "select to_regclass('coach.placement_run') is not null as present"
+_RUN_IDS = (  # what a level test that is not over has asked, its open question included
+    f"select id as exercise_id from unnest(%s::bigint[]) id where '{STOCK}' || id in ("
+    "select asked.item from coach.placement_run run cross join lateral ("
+    "select answer -> 'item' ->> 'id' as item from jsonb_array_elements(run.state -> 'answers') answer"
+    " union all select run.open_item"
+    ") asked where run.finished_at is null and asked.item is not null)"
+)
 _REPORT_EXISTS = "select to_regclass('coach.report') is not null as present"
 _REPORTED_IDS = (  # by a learner with Telegram: a report of any other hides nothing from anyone but him
     "select distinct r.exercise_id from coach.report r join coach.learner l on l.id = r.learner_id"
@@ -419,11 +429,13 @@ async def _write_exercises(
     version: int,
     langs: Mapping[str, str],
 ) -> None:
-    """Insert new exercises, each in the language ``langs`` gives its theme, change unsent ones in place, store a sent one's change as a new version, and hide every
-    live exercise of a load the input leaves out; the pipeline's exercises are neither read nor written."""
+    """Insert new exercises, each in the language ``langs`` gives its theme, change in place those nobody was sent or is
+    asked in an open level test, store the change of any other as a new version, and hide every live exercise of a load
+    the input leaves out; the pipeline's exercises are neither read nor written."""
     current = {row["base"]: row for row in await _rows(conn, _CURRENT_EXERCISES)}
     current_ids = [row["id"] for row in current.values()]
     sent = await _named_ids(conn, _SENT_EXISTS, _SENT_IDS, current_ids)
+    sent |= await _named_ids(conn, _RUN_EXISTS, _RUN_IDS, current_ids)
     reported = await _named_ids(conn, _REPORT_EXISTS, _REPORTED_IDS, current_ids)
     inserts: list[dict[str, Any]] = []
     dressed: list[tuple[Jsonb, int]] = []

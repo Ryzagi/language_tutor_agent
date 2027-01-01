@@ -20,6 +20,8 @@ An exercise written for an own topic (its interest is the topic's key) is served
 only to a learner whose own topic now has that key: the built-in interests and that one key are all a reservation may
 take, so one learner's topic never reaches another.
 
+An exercise that his level test asked him (``coach.store.topic_questions``) is never picked: he has seen it.
+
 Where the names of games are hidden (``coach.content.names``), an exercise that uses one is not picked, and the games are
 one topic: whoever chose any of them gets the exercises of all, on one turn."""
 
@@ -40,9 +42,10 @@ from coach.engine.rules import RULES
 from coach.store.content import exercise_of, get_exercise
 from coach.store.db import Pool
 from coach.store.learners import LearnerTx
+from coach.store.placement_runs import ASKED
 from coach.store.topics import CUSTOM
 
-_GENERAL = "general"
+GENERAL = "general"  # the interest in a bit of everything
 _TURN_TAKING = frozenset({Purpose.MAIN, Purpose.EXTRA, Purpose.ONE_MORE})  # the purposes that move his interest turn
 _REPEATING = _TURN_TAKING | {Purpose.REVIEW}  # the purposes that may take an exercise he was sent before
 # ``LearnerTx.hides`` in the database, with the parameters of ``LearnerTx.hidden``.
@@ -54,7 +57,7 @@ SHOWN = "(%(names)s::text is null or e.interest = any(%(nameless)s::text[]) or e
 # general, any other built-in one; when it is not, general comes before his. Only built-in interests are
 # taken, and on his own topic's turn his topic's key too (own), which is then the turn's interest. No lock on exercise
 # rows: learner_tx holds his row, which serialises his reservations, and other learners may share an exercise.
-_IN_ORDER = """
+_IN_ORDER = f"""
 select e.id, e.interest, e.body -> 'tiles' is not null as tiles, e.body -> 'audio' is not null as audio,
   e.body -> 'asked' is not null as asked
 from coach.exercise e
@@ -74,6 +77,7 @@ where e.status = 'live'
   and (last.learner_day is null or %(repeats)s and last.learner_day <= %(day)s - case when last.was_right
     then %(right_after)s else %(missed_after)s end)
   and not exists (select 1 from coach.report r where r.learner_id = %(learner)s and r.exercise_id = e.id)
+  and e.id <> all({ASKED})
 order by
   last.learner_day is not null,
   last.was_right,
@@ -100,6 +104,7 @@ select (
     select count(*) from coach.exercise e
     where e.status = 'live' and e.lang = %(lang)s and e.theme_id = %(theme)s and e.interest = any(%(his)s::text[])
       and not exists (select 1 from coach.sent s where s.learner_id = %(learner)s and s.exercise_id = e.id)
+      and e.id <> all({ASKED})
       and {SHOWN}
   ) as left_of_his,
   count(*) filter (where e.interest = any(%(his)s::text[])) as sent_of_his,
@@ -472,18 +477,19 @@ def _turn(tx: LearnerTx) -> tuple[tuple[str, ...], str | None]:
     know is general."""
     learner, topics = tx.learner, tx.topics
     if not topics:
-        return (_GENERAL,), None
+        return (GENERAL,), None
     topic = topics[learner.interest_cursor % len(topics)]
     if topic in INTERESTS or topic == GAMES_TOPIC:
-        return _interests_of(topic), None
+        return interests_of(topic), None
     key = topic_key(learner.custom_interest) if topic == CUSTOM else None
-    return ((key,), key) if key is not None else ((_GENERAL,), None)
+    return ((key,), key) if key is not None else ((GENERAL,), None)
 
 
 def _his(tx: LearnerTx) -> list[str]:
     """The built-in interests that are his: with the games as one topic all of them, whichever he chose."""
-    return [interest for topic in tx.topics for interest in _interests_of(topic) if interest in INTERESTS]
+    return [interest for topic in tx.topics for interest in interests_of(topic) if interest in INTERESTS]
 
 
-def _interests_of(topic: str) -> tuple[str, ...]:
+def interests_of(topic: str) -> tuple[str, ...]:
+    """The interests whose exercises are on ``topic``: all the games' where they are one topic."""
     return GAMES if topic == GAMES_TOPIC else (topic,)
