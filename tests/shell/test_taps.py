@@ -95,6 +95,8 @@ async def count(pool, table):
         (Onb(k="level", v="know"), "onboarding.level"),
         (Onb(k="greeting", v="go"), "onboarding.greeting"),
         (Onb(k="greeting", v="lang"), "onboarding.language_switch"),
+        (Onb(k="greeting", v="ru"), "onboarding.language_switch"),
+        (Onb(k="greeting", v="en"), "onboarding.language_switch"),
         (Prof(k="time", v="2130"), "profile.time"),
         (Prof(k="tz", v="Europe/Berlin"), "profile.zone"),
         (Prof(k="pause", v="0"), "profile.resume"),

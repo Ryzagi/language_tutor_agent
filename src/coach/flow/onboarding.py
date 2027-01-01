@@ -18,6 +18,7 @@ back; the profile builds its interests screen from the same parts.
 Every screen is in his interface language (``texts.of``), from the greeting on: a stranger whose Telegram is English
 signs up into English. Telegram's code is not always the language he reads (a learner whose Telegram was in English
 signed up with "ru", 2026-12-23), so the greeting carries a button that switches to the other language on the spot.
+It is the one button of the start that counts at every step: a learner looked for it only after Start (2026-12-31).
 Every engine call on his notebook assigns ``tx.nb`` and is logged under its own name."""
 
 import html
@@ -41,7 +42,10 @@ from coach.store import placement_runs
 from coach.store.learners import Learner, LearnerTx
 
 _LANGUAGES = (ENGLISH, "es", "de", "fr", "zh")  # the language screen's, by code: those taught stand first
-_OTHER_LANGUAGE = "lang"  # the value of the greeting's button that switches the interface language
+# The greeting's button that switches the interface language has the language it names as its value. Until 2027-01-01
+# it had this one, which means the other language than his of the moment.
+_OTHER_LANGUAGE = "lang"
+_INTERFACE = frozenset({*texts.LANGS, _OTHER_LANGUAGE})
 _CUSTOM = "custom"  # the interest of his own topic, listed after the built-in ones while he has one
 _CUSTOM_LENGTH = 40  # the characters kept of his own topic
 _WAITING_CUSTOM = "custom_interest"  # waiting_for while his own topic is asked for
@@ -104,7 +108,7 @@ _GRID = tuple(f"{h:02d}{m:02d}" for h in range(24) for m in (0, 30))  # another 
 _GRID_PER_ROW = 6
 _HOURS = tuple(f"{h:02d}00" for h in range(24))  # the start flow's grid: whole hours, the half ones are in the profile
 _KEYS: dict[str, tuple[str, frozenset[str]]] = {  # an Onb key: the step it counts on and its values
-    "greeting": ("greeting", frozenset({"go", _OTHER_LANGUAGE})),
+    "greeting": ("greeting", frozenset({"go"})),  # its other button counts at any step (``_interface``)
     "language": ("language", frozenset(_LANGUAGES)),
     "interests": ("interests", frozenset({*INTERESTS, _CUSTOM, _GAMES_BUTTON, _BACK, "done"})),
     "level": ("level", frozenset({"beginner", "know", "unsure"})),
@@ -228,11 +232,14 @@ async def start(tx: LearnerTx, now: datetime, *, new: bool, payload: str | None 
 
 async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_id: int | None = None) -> list[Out]:
     """His tap on the button ``key``/``value`` in the message ``message_id``. A tap off his step, with a value the key
-    does not list, or on the test offer before he named a level, is an old button and changes nothing. A step change
-    sends the new step's screen; a language coming soon is answered with a notice; the greeting's switch of the
-    interface language, an interest toggle, the switch between the interests and the games, a page of zones and the
-    grid of times edit the tapped message. What his course cannot offer (``_offered``) is an old button too."""
+    does not list, or on the test offer before he named a level, is an old button and changes nothing; only the
+    greeting's switch of the interface language counts at any step. A step change sends the new step's screen; a
+    language coming soon is answered with a notice; that switch, an interest toggle, the switch between the interests
+    and the games, a page of zones and the grid of times edit the tapped message. What his course cannot offer
+    (``_offered``) is an old button too."""
     learner, t = tx.learner, _texts(tx.learner)
+    if key == "greeting" and value in _INTERFACE:
+        return await _interface(tx, value, message_id, now)
     step, values = _KEYS.get(key, ("", frozenset()))
     if step != _step(learner) or value not in values:
         return [Toast(t.TOAST_OLD_BUTTON)]
@@ -246,7 +253,7 @@ async def choose(tx: LearnerTx, now: datetime, key: str, value: str, *, message_
     if (key, value) != ("interests", _CUSTOM):
         tx.update(waiting_for=None)
     if key == "greeting":
-        return await _greeting(tx, value, message_id, now)
+        return await _to_step(tx, "language", now)
     if key == "language":
         return await _language(tx, value, now)
     if key == "interests":
@@ -457,15 +464,38 @@ def _in_place(screen: Screen, message_id: int | None) -> Out:
     return Send(screen) if message_id is None else Edit(message_id, screen)
 
 
-async def _greeting(tx: LearnerTx, value: str, message_id: int | None, now: datetime) -> list[Out]:
-    """A tap on the greeting: Start moves him on to the language he learns; the other button stores the other
-    interface language as his, logged as the menu's switch is, and turns the greeting itself into that language."""
-    if value != _OTHER_LANGUAGE:
-        return await _to_step(tx, "language", now)
-    other = next(code for code in texts.LANGS if code != texts.lang(tx.learner.language_code))
-    tx.update(language_code=other)
-    tx.event("interface_language", lang=other)
-    return [_in_place(await _screen(tx, now), message_id)]
+def _other_interface(learner: Learner) -> str:
+    """The interface language that is not his."""
+    return next(code for code in texts.LANGS if code != texts.lang(learner.language_code))
+
+
+async def _interface(tx: LearnerTx, value: str, message_id: int | None, now: datetime) -> list[Out]:
+    """The greeting's other button: the interface language it names is stored as his, logged as the menu's switch is,
+    and the greeting itself turns into that language. Past the greeting it turns without Start, a toast says so, and
+    the screen he is at, which stands below in the language he left, comes again; a question under way stays, and what
+    follows it is in the new language. A second tap changes nothing more."""
+    chosen = _other_interface(tx.learner) if value == _OTHER_LANGUAGE else value
+    switched = chosen != texts.lang(tx.learner.language_code)
+    if switched:
+        tx.update(language_code=chosen)
+        tx.event("interface_language", lang=chosen)
+    greeting = _in_place(_greeting_screen(tx), message_id)
+    if tx.learner.onboarding_step == "greeting":
+        tx.update(onboarding_at=now)
+        return [greeting]
+    told = Toast(_texts(tx.learner).TOAST_UI_LANG_SET)
+    return [greeting, told, *(await _step_again(tx, now) if switched else [])]
+
+
+async def _step_again(tx: LearnerTx, now: datetime) -> list[Out]:
+    """The screen of the start or the settings he is at, sent again; nothing while the test or a question is under way,
+    nor once he is past them all."""
+    step = _step(tx.learner)
+    if step in (None, FIRST, "placement"):
+        return []
+    if tx.learner.onboarding_step == "done":
+        return [*await ask_settings(tx, now)]
+    return await start(tx, now, new=False)
 
 
 async def _language(tx: LearnerTx, value: str, now: datetime) -> list[Out]:
@@ -524,9 +554,7 @@ async def _screen(tx: LearnerTx, now: datetime) -> Screen:
     learner, t = tx.learner, _texts(tx.learner)
     step, taught = _step(learner), _taught(tx.content)
     if step == "greeting":
-        other = _button(t.BUTTON_OTHER_LANGUAGE, "greeting", _OTHER_LANGUAGE)
-        greeting = t.ONB_GREETING if taught == (ENGLISH,) else t.ONB_GREETING_LANGUAGES
-        return Screen(greeting, ((_button(t.ONB_GO, "greeting", "go", BLUE),), (other,)))
+        return _greeting_screen(tx)
     if step == "language":
         buttons = {code: _button(label, "language", code) for code, label in _language_labels(t, taught).items()}
         soon = [buttons[code] for code in _LANGUAGES if code not in taught]
@@ -554,6 +582,14 @@ async def _screen(tx: LearnerTx, now: datetime) -> Screen:
         times = [_button(label.format(time=f"{hhmm[:2]}:{hhmm[2:]}"), "time", hhmm) for hhmm, label in offered]
         return Screen(t.ONB_TIME, (*_pairs(times), (_button(t.TIME_OTHER, "time", "grid"),)))
     raise ValueError(f"the onboarding step {step!r} has no screen of its own")
+
+
+def _greeting_screen(tx: LearnerTx) -> Screen:
+    """The greeting, with Start while he is at it, and the switch to the other interface language."""
+    t = _texts(tx.learner)
+    greeting = t.ONB_GREETING if _taught(tx.content) == (ENGLISH,) else t.ONB_GREETING_LANGUAGES
+    go = ((_button(t.ONB_GO, "greeting", "go", BLUE),),) if tx.learner.onboarding_step == "greeting" else ()
+    return Screen(greeting, (*go, (_button(t.BUTTON_OTHER_LANGUAGE, "greeting", _other_interface(tx.learner)),)))
 
 
 def _interests_screen(tx: LearnerTx) -> Screen:

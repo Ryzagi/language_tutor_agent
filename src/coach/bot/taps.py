@@ -133,7 +133,9 @@ _KINDS: dict[type[CallbackData], dict[str, str]] = {  # by the kind field ``k``
     Announce: {"send": "announcement.send", "no": "announcement.cancel"},
 }
 _VALUES: dict[tuple[type[CallbackData], str, str], str] = {  # buttons told apart by ``k`` and ``v`` together
-    (Onb, "greeting", "lang"): "onboarding.language_switch",
+    (Onb, "greeting", "ru"): "onboarding.language_switch",
+    (Onb, "greeting", "en"): "onboarding.language_switch",
+    (Onb, "greeting", "lang"): "onboarding.language_switch",  # on a greeting sent before 2027-01-01
     (Prof, "pause", "1"): "profile.pause",
     (Prof, "pause", "0"): "profile.resume",
     (Misc, "en", "1"): "english.accept",

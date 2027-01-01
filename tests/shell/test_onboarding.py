@@ -245,7 +245,7 @@ async def test_the_greeting_leads_to_the_language_and_english_to_the_interests(h
     greeting = harness.last(UID)
     assert (greeting.text, greeting.buttons) == (
         texts_ru.ONB_GREETING,
-        [onb("greeting", "go"), onb("greeting", "lang")],
+        [onb("greeting", "go"), onb("greeting", "en")],
     )
     calls = await tap(harness, onb("greeting", "go"))
     assert harness.last(UID).text == texts_ru.ONB_LANGUAGE
@@ -636,7 +636,6 @@ async def test_a_tap_for_a_passed_step_is_the_old_button_toast(harness):
     greeting, language, interests = harness.chat(UID)[:3]
     for message, data in [
         (greeting, onb("greeting", "go")),
-        (greeting, onb("greeting", "lang")),
         (language, onb("language", "en")),
         (language, onb("language", "es")),
         (interests, onb("interests", "tech")),
