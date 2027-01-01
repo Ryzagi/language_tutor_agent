@@ -151,6 +151,20 @@ async def test_the_message_is_in_his_interface_language(harness):
     assert harness.last(UID).text == texts_en.COURSE_AWAY.format(language="Spanish")
 
 
+@pytest.mark.parametrize("step", ["interests", "level"])
+async def test_a_switch_of_the_interface_on_the_greeting_tells_it_in_the_new_language(harness, step):
+    await load_courses(harness.pool, T0, "es")
+    await to_level(harness, "es")
+    async with harness.pool.connection() as conn:
+        await conn.execute("update coach.learner set onboarding_step = %s", (step,))
+    await load_courses(harness.pool, T0)
+    shown = len(harness.chat(UID))
+    await harness.tap(UID, onb("greeting", "en"), message_id=harness.chat(UID)[0].message_id)
+    told = texts_en.ONB_COURSE_AWAY.format(language="Spanish")
+    assert [s.text for s in harness.chat(UID)][shown:] == [told, texts_en.ONB_LANGUAGE]
+    assert (await learner(harness.pool))["onboarding_step"] == "language"
+
+
 async def test_the_settings_can_be_told_while_the_language_is_away(harness):
     await load_courses(harness.pool, T0, "es")
     await to_level(harness, "es")

@@ -6,6 +6,7 @@ A learner is answered in his interface language (``texts.of`` of his stored ``la
 row yet, in the language of his Telegram client."""
 
 import contextlib
+import re
 from collections.abc import Awaitable, Callable
 from datetime import datetime
 from types import ModuleType
@@ -68,6 +69,11 @@ if TYPE_CHECKING:
     from coach.bot.app import Deps
 
 Flow = Callable[[LearnerTx, datetime], Awaitable[list[Out]]]
+# The data of the greeting's button to the other interface language: on a greeting sent before 2027-01-01, and, on one
+# that has turned since, with the language it has turned into.
+_OLD_SWITCH = Onb(k="greeting", v="lang").pack()
+_ASKED_BEFORE = {Onb(k="greeting", v="ru").pack(): "en", Onb(k="greeting", v="en").pack(): "ru"}
+_CYRILLIC = re.compile(r"[а-яё]", re.IGNORECASE)
 
 
 def _texts(tx: LearnerTx) -> ModuleType:
@@ -119,6 +125,22 @@ async def _say(
     if committed is not None:
         committed()
     await deps.sender.deliver(bot, chat_id, learner_id, outs)  # after the commit
+
+
+def _old_greeting_names(query: CallbackQuery) -> str | None:
+    """The interface language that the tapped button of a greeting sent before 2027-01-01 names. Its data is the same
+    for either, so its label tells, which has always named the language in itself. A greeting that a tap before this
+    one has turned carries the button to the language he left by now: he asked for the other one. None for any other
+    button, and where Telegram does not give the message."""
+    markup = query.message.reply_markup if isinstance(query.message, Message) else None
+    if query.data != _OLD_SWITCH or markup is None:
+        return None
+    for button in (button for row in markup.inline_keyboard for button in row):
+        if button.callback_data == _OLD_SWITCH:
+            return "ru" if _CYRILLIC.search(button.text) else "en"
+        if button.callback_data in _ASKED_BEFORE:
+            return _ASKED_BEFORE[button.callback_data]
+    return None
 
 
 async def _next(tx: LearnerTx, now: datetime) -> list[Out]:
@@ -230,11 +252,12 @@ def build_router(deps: "Deps") -> Router:
 
     async def on_onb(query: CallbackQuery, callback_data: Onb, bot: Bot) -> None:
         message_id = query.message.message_id if query.message is not None else None
+        value = _old_greeting_names(query) or callback_data.v
         await _tap(
             deps,
             bot,
             query,
-            lambda tx, now: onboarding.choose(tx, now, callback_data.k, callback_data.v, message_id=message_id),
+            lambda tx, now: onboarding.choose(tx, now, callback_data.k, value, message_id=message_id),
         )
 
     async def on_misc_cont(query: CallbackQuery, callback_data: Misc, bot: Bot) -> None:

@@ -425,16 +425,20 @@ class Harness:
         message_id: int,
         first_name: str = "Learner",
         language_code: str | None = "ru",
+        shown: Shown | None = None,
+        readable: bool = True,
     ) -> list[TelegramMethod[Any]]:
-        """His tap on a button of the message ``message_id``, from a Telegram client in ``language_code``."""
-        texts = {s.message_id: s.text for s in self.chat(user_id)}
-        message = {
-            "message_id": message_id,
-            "date": self._date(),
-            "chat": _chat(user_id),
-            "from": BOT_USER,
-            "text": texts.get(message_id, "?"),
-        }
+        """His tap on a button of the message ``message_id``, from a Telegram client in ``language_code``. The update
+        carries the message with its buttons as it stands in the chat, or as ``shown`` gives it; a message that is not
+        ``readable`` comes with its id alone, as Telegram sends one the bot cannot reach."""
+        shown = shown or next((s for s in self.chat(user_id) if s.message_id == message_id), None)
+        message: dict[str, Any] = {"message_id": message_id, "date": 0, "chat": _chat(user_id)}
+        if readable:
+            message |= {"date": self._date(), "from": BOT_USER, "text": "?" if shown is None else shown.text}
+        if readable and shown is not None and shown.buttons:
+            buttons = zip(shown.labels, shown.buttons, strict=True)
+            rows = [[{"text": text, "url" if "://" in data else "callback_data": data}] for text, data in buttons]
+            message["reply_markup"] = {"inline_keyboard": rows}
         query = {
             "id": f"q{self._update_id + 1}",
             "from": _user(user_id, first_name, language_code),

@@ -67,6 +67,16 @@ async def test_nothing_before_the_choice_promises_one_language(harness, code, mo
     assert module.HELP.format(language=module.LANGUAGE_ANY_OF) == harness.last(UID).text
 
 
+@pytest.mark.parametrize("code, other", [("ru", texts_en), ("en", texts_ru)])
+async def test_the_greeting_promises_none_once_it_has_turned_into_the_other_interface_language(harness, code, other):
+    await load_courses(harness.pool, T0, "es", "zh")
+    await harness.say(UID, "/start", language_code=code)
+    greeting = harness.last(UID)
+    await tap(harness, onb("greeting", "go"))
+    await harness.tap(UID, greeting.buttons[1], message_id=greeting.message_id)
+    assert harness.chat(UID)[0].text == other.ONB_GREETING_LANGUAGES
+
+
 async def test_with_english_alone_the_greeting_is_the_one_it_was(harness):
     await harness.say(UID, "/start")
     assert harness.last(UID).text == texts_ru.ONB_GREETING

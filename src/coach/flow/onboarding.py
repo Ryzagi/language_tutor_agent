@@ -32,7 +32,7 @@ from coach.content.languages import ENGLISH, level_label
 from coach.content.model import GAMES, GAMES_TOPIC, INTERESTS, Content
 from coach.engine.levels import Level
 from coach.engine.notebook import Notebook, ThemeState
-from coach.engine.session import new_notebook, set_questions
+from coach.engine.session import day_completed, new_notebook, set_questions
 from coach.flow import daily, days, friends
 from coach.flow import placement as placement_flow
 from coach.flow.out import BLUE, GREEN, SETTING, Button, Edit, Out, Screen, Send, Toast
@@ -43,7 +43,8 @@ from coach.store.learners import Learner, LearnerTx
 
 _LANGUAGES = (ENGLISH, "es", "de", "fr", "zh")  # the language screen's, by code: those taught stand first
 # The greeting's button that switches the interface language has the language it names as its value. Until 2027-01-01
-# it had this one, which means the other language than his of the moment.
+# it had this one, whichever it names: the handler reads the language from the button then, and where it cannot, this
+# means the other language than his of the moment.
 _OTHER_LANGUAGE = "lang"
 _INTERFACE = frozenset({*texts.LANGS, _OTHER_LANGUAGE})
 _CUSTOM = "custom"  # the interest of his own topic, listed after the built-in ones while he has one
@@ -212,9 +213,9 @@ def _paces(t: ModuleType) -> list[str]:
 
 async def start(tx: LearnerTx, now: datetime, *, new: bool, payload: str | None = None) -> list[Out]:
     """For a ``new`` learner the greeting, logged as his signup with the way he came, which the ``payload`` of his
-    /start tells (``friends.came_by``); otherwise, for /start, /today or a Next or Later
-    during the setup, his current step again. A placement under way gets its resume menu, and once he is done he gets
-    his open question again, or the next one."""
+    /start tells (``friends.came_by``); otherwise, for /start, /today, a Next or Later during the setup or a switch of
+    the interface language on the greeting, his current step again. A placement under way gets its resume menu, and
+    once he is done he gets his open question again, or the next one."""
     step = tx.learner.onboarding_step
     if new:
         via, source = await friends.came_by(tx, payload), friends.source_in(payload)
@@ -473,29 +474,35 @@ async def _interface(tx: LearnerTx, value: str, message_id: int | None, now: dat
     """The greeting's other button: the interface language it names is stored as his, logged as the menu's switch is,
     and the greeting itself turns into that language. Past the greeting it turns without Start, a toast says so, and
     the screen he is at, which stands below in the language he left, comes again; a question under way stays, and what
-    follows it is in the new language. A second tap changes nothing more."""
+    follows it is in the new language. A tap for the language he has already only tells him so."""
     chosen = _other_interface(tx.learner) if value == _OTHER_LANGUAGE else value
     switched = chosen != texts.lang(tx.learner.language_code)
     if switched:
         tx.update(language_code=chosen)
         tx.event("interface_language", lang=chosen)
+    if tx.learner.onboarding_step != "done":
+        tx.update(onboarding_at=now)  # he is at it: the reminder of an unfinished start counts from now
     greeting = _in_place(_greeting_screen(tx), message_id)
     if tx.learner.onboarding_step == "greeting":
-        tx.update(onboarding_at=now)
         return [greeting]
     told = Toast(_texts(tx.learner).TOAST_UI_LANG_SET)
     return [greeting, told, *(await _step_again(tx, now) if switched else [])]
 
 
 async def _step_again(tx: LearnerTx, now: datetime) -> list[Out]:
-    """The screen of the start or the settings he is at, sent again; nothing while the test or a question is under way,
-    nor once he is past them all."""
+    """The screen he is at, sent again: of the start, or, once his first questions are done, the setting he is asked in
+    place of his first day card. Nothing while a test or a question is under way, nor for a setting he has left since:
+    that one the day's end asks again (``daily.day_end``)."""
     step = _step(tx.learner)
-    if step in (None, FIRST, "placement"):
+    if step in (None, "placement"):
         return []
-    if tx.learner.onboarding_step == "done":
-        return [*await ask_settings(tx, now)]
-    return await start(tx, now, new=False)
+    if tx.learner.onboarding_step != "done":
+        return await start(tx, now, new=False)
+    nb = _nb(tx)
+    asked = day_completed(nb) and tx.learner.day_card_day == 0
+    if not asked or nb.today.open is not None or await placement_runs.open_run(tx) is not None:
+        return []
+    return [*await ask_settings(tx, now)]
 
 
 async def _language(tx: LearnerTx, value: str, now: datetime) -> list[Out]:

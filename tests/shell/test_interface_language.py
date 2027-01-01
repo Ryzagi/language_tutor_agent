@@ -15,14 +15,15 @@ import pytest
 from aiogram.methods import AnswerCallbackQuery, EditMessageText, SendMessage
 
 from coach.content.model import GAMES_TOPIC, INTERESTS
+from coach.engine.codec import notebook_from_json
 from coach.engine.levels import Level
 from coach.engine.notebook import Streak, TagHit
 from coach.engine.rules import RULES
-from coach.engine.session import new_notebook
+from coach.engine.session import day_completed, new_notebook
 from coach.flow import daily, onboarding, profile
 from coach.flow.out import Screen, Send
 from coach.render import cards, texts, texts_en, texts_ru
-from coach.render.callbacks import Ans, Menu, Next, Onb
+from coach.render.callbacks import Ans, Menu, More, Next, Onb, Prof
 from coach.render.texts import day as written_day
 from coach.store import stock
 from coach.store.learners import learner_tx
@@ -475,10 +476,9 @@ async def switched_past_the_greeting(harness, t: Any, shown: Any) -> None:
     assert (turned.text, turned.labels) == (t.ONB_GREETING, [t.BUTTON_OTHER_LANGUAGE])  # Start would be an old button
     sent = [c.text for c in calls if isinstance(c, SendMessage)]
     assert sent == ([] if shown is None else [shown(t)])
-    row = await learner(harness.pool, STRANGER)
-    moved = {"language_code"} if before["onboarding_step"] == "done" else {"language_code", "onboarding_at"}
-    assert {k: v for k, v in row.items() if k not in moved} == {k: v for k, v in before.items() if k not in moved}
-    assert row["language_code"] == texts.lang("en" if t is texts_en else "ru")
+    row, begun = await learner(harness.pool, STRANGER), before["onboarding_step"] == "done"
+    seen = before["onboarding_at"] if begun else harness.clock.now
+    assert row == {**before, "language_code": "en" if t is texts_en else "ru", "onboarding_at": seen}
 
 
 async def test_the_greeting_s_button_works_at_every_step_and_his_screen_comes_again_in_the_language_he_picked(harness):
@@ -493,7 +493,9 @@ async def test_the_greeting_s_button_works_at_every_step_and_his_screen_comes_ag
     for n in range(3):
         question = harness.last(STRANGER)
         await harness.tap(STRANGER, question.buttons[-2], message_id=question.message_id)
-        if n < 2:
+        if n < 2:  # no question is open now, yet the settings wait for the last answer
+            t, other = other, t
+            await switched_past_the_greeting(harness, t, None)
             await harness.tap(STRANGER, Next().pack(), message_id=question.message_id)
     assert harness.last(STRANGER).buttons[0] == onb("questions", "1")  # the first setting
     t, other = other, t
@@ -506,9 +508,11 @@ async def test_the_greeting_s_button_works_at_every_step_and_his_screen_comes_ag
     await harness.tap(STRANGER, onb("zone", "Europe/Berlin"), message_id=harness.last(STRANGER).message_id)
     row = await learner(harness.pool, STRANGER)
     assert (row["onboarding_step"], row["setup_step"], row["zone"]) == ("done", None, "Europe/Berlin")
+    async with harness.pool.connection() as conn:  # as if Telegram had not taken the day card that came then
+        await conn.execute("update coach.learner set day_card_day = 0")
     t, other = other, t
-    await switched_past_the_greeting(harness, t, None)  # weeks later too: only the greeting turns
-    assert len(await switches(harness.pool)) == len(WAY) + 1 + len(SETTINGS) + 1
+    await switched_past_the_greeting(harness, t, None)  # past the start and its settings only the greeting turns
+    assert len(await switches(harness.pool)) == len(WAY) + 2 + 1 + len(SETTINGS) + 1
 
 
 async def test_the_greeting_s_button_in_the_test_leaves_the_question_and_the_next_one_is_in_the_language(harness):
@@ -527,8 +531,10 @@ async def test_a_second_tap_past_the_greeting_sends_his_screen_once(harness):
     greeting = harness.last(STRANGER)
     await harness.tap(STRANGER, onb("greeting", "go"), message_id=greeting.message_id)
     for _ in range(2):
+        harness.clock.advance(timedelta(hours=23))
         calls = await harness.tap(STRANGER, greeting.buttons[1], message_id=greeting.message_id)
         assert toast(calls) == texts_en.TOAST_UI_LANG_SET
+        assert (await learner(harness.pool, STRANGER))["onboarding_at"] == harness.clock.now  # he is at it
     assert [s.text for s in harness.chat(STRANGER)] == [
         texts_en.ONB_GREETING,
         texts_ru.ONB_LANGUAGE,
@@ -537,14 +543,176 @@ async def test_a_second_tap_past_the_greeting_sends_his_screen_once(harness):
     assert await switches(harness.pool) == [{"lang": "en"}]
 
 
-async def test_the_button_of_a_greeting_sent_before_it_named_its_language_still_turns_to_the_other_one(harness):
+async def his_notebook(harness) -> Any:
+    async with harness.pool.connection() as conn:
+        found = await conn.execute(
+            "select n.body from coach.notebook n join coach.learner l on l.id = n.learner_id where l.tg_user_id = %s",
+            (STRANGER,),
+        )
+        return notebook_from_json((await found.fetchone())["body"])
+
+
+async def answer(harness) -> None:
+    question = harness.last(STRANGER)
+    await harness.tap(STRANGER, question.buttons[-2], message_id=question.message_id)
+
+
+async def answer_the_rest(harness) -> None:
+    """The open question and those a Next brings after it, to the day's end."""
+    await answer(harness)
+    while Next().pack() in harness.last(STRANGER).buttons:
+        await harness.tap(STRANGER, Next().pack(), message_id=harness.last(STRANGER).message_id)
+        await answer(harness)
+
+
+async def next_day(harness) -> None:
+    harness.clock.set((await learner(harness.pool, STRANGER))["next_boundary_at"] + timedelta(seconds=30))
+    await harness.tick()
+    await harness.drain()
+
+
+async def to_the_first_question(harness) -> None:
     await harness.say(STRANGER, "/start", language_code="ru")
+    for data, _ in WAY:
+        await harness.tap(STRANGER, data, message_id=harness.last(STRANGER).message_id)
+
+
+async def to_the_settings(harness, left_at: str) -> None:
+    """From /start in Russian through his first three questions to the setting he leaves unanswered."""
+    await to_the_first_question(harness)
+    await answer_the_rest(harness)
+    for data, _ in SETTINGS:
+        if (await learner(harness.pool, STRANGER))["setup_step"] != left_at:
+            await harness.tap(STRANGER, data, message_id=harness.last(STRANGER).message_id)
+    assert (await learner(harness.pool, STRANGER))["setup_step"] == left_at
+
+
+@pytest.mark.parametrize("left_at", onboarding.SETTINGS)
+async def test_a_setting_he_left_does_not_come_under_the_next_day_s_question_nor_on_any_later_day(harness, left_at):
+    await to_the_settings(harness, left_at)
+    for day in range(2, 6):
+        await next_day(harness)
+        nb = await his_notebook(harness)
+        assert nb.day == day and nb.today.open is not None
+        t = texts.of((await learner(harness.pool, STRANGER))["language_code"])
+        await switched_past_the_greeting(harness, texts_ru if t is texts_en else texts_en, None)  # the question is open
+        await answer_the_rest(harness)
+        assert day_completed(await his_notebook(harness))
+        await switched_past_the_greeting(harness, t, None)  # and with the day's questions done
+
+
+@pytest.mark.parametrize("day", [2, 4])
+async def test_a_setting_first_asked_on_a_later_day_comes_again_in_the_language(harness, day):
+    """One who left after one question has the rest on the day he is back, and the settings when they are done."""
+    await to_the_first_question(harness)
+    await answer(harness)
+    for _ in range(2, day + 1):
+        await next_day(harness)
+    harness.clock.advance(timedelta(minutes=1))
+    await harness.say(STRANGER, "/today")  # his open question again, under the notice of the days he missed
+    await answer_the_rest(harness)
+    assert (await his_notebook(harness)).day == day
+    for t in (texts_en, texts_ru):
+        await switched_past_the_greeting(harness, t, lambda _: harness.last(STRANGER).text)
+        asked = harness.last(STRANGER)
+        assert t.PACE_TITLE in asked.text and asked.buttons[0] == onb("questions", "1")
+
+
+@pytest.mark.parametrize("opened", ["a retake of the level test", "one more question"])
+async def test_a_setting_he_left_does_not_come_under_what_he_has_opened_himself(harness, opened):
+    await to_the_settings(harness, "questions")
+    if opened == "one more question":
+        await harness.tap(STRANGER, More().pack(), message_id=harness.last(STRANGER).message_id)
+        assert (await his_notebook(harness)).today.open is not None
+    else:
+        await harness.say(STRANGER, "/profile")
+        await harness.tap(STRANGER, Prof(k="retake", v="1").pack(), message_id=harness.last(STRANGER).message_id)
+        assert harness.last(STRANGER).text.startswith(texts_ru.PLACEMENT_QUESTION.format(n=1, total=10))
+    await switched_past_the_greeting(harness, texts_en, None)
+
+
+# A greeting sent before 2027-01-01: the value of its button is "lang", whichever language the button names
+
+OLD_SWITCH = onb("greeting", "lang")
+
+
+async def old_greeting(harness, monkeypatch, code: str, label: str | None = None) -> Shown:
+    """The greeting of his /start, in the language of ``code``, as such a greeting stands in his chat; ``label`` is
+    that of its button where it read differently."""
+    now = onboarding._greeting_screen
+
+    def then(tx: Any) -> Screen:
+        (go, other), t = now(tx).rows, texts.of(tx.learner.language_code)
+        return Screen(t.ONB_GREETING, (go, (replace(other[0], text=label or other[0].text, data=OLD_SWITCH),)))
+
+    with monkeypatch.context() as before:
+        before.setattr(onboarding, "_greeting_screen", then)
+        await harness.say(STRANGER, "/start", language_code=code)
     greeting = harness.last(STRANGER)
+    assert greeting.buttons == [onb("greeting", "go"), OLD_SWITCH]
+    return greeting
+
+
+@pytest.mark.parametrize("past", [False, True])
+@pytest.mark.parametrize("has_it", [False, True])
+@pytest.mark.parametrize(
+    "code, label, named",
+    [("ru", None, "en"), ("en", None, "ru"), ("ru", "🌐 English", "en"), ("en", "🌐 Русский", "ru")],
+)
+async def test_the_button_of_an_old_greeting_leads_to_the_language_it_names(
+    harness, monkeypatch, code, label, named, has_it, past
+):
+    """The learner of 2026-12-31 ``has_it`` from the menu, above a greeting that still says "Interface in English"."""
+    greeting, t = await old_greeting(harness, monkeypatch, code, label), texts.of(named)
+    if past:
+        await harness.tap(STRANGER, onb("greeting", "go"), message_id=greeting.message_id)
+    if has_it:
+        await harness.say(STRANGER, "/menu")
+        await harness.tap(STRANGER, {"en": TO_EN, "ru": TO_RU}[named], message_id=harness.last(STRANGER).message_id)
+    calls = await harness.tap(STRANGER, OLD_SWITCH, message_id=greeting.message_id)
+    assert (await learner(harness.pool, STRANGER))["language_code"] == named
+    assert await switches(harness.pool) == [{"lang": named}]
+    assert harness.chat(STRANGER)[0].text == t.ONB_GREETING
+    assert toast(calls) == (t.TOAST_UI_LANG_SET if past else None)
+    assert [c.text for c in calls if isinstance(c, SendMessage)] == ([t.ONB_LANGUAGE] if past and not has_it else [])
+
+
+async def test_taps_on_two_old_greetings_lead_to_one_language(harness, monkeypatch):
+    first = await old_greeting(harness, monkeypatch, "ru")
+    second = await old_greeting(harness, monkeypatch, "ru")
+    await harness.tap(STRANGER, onb("greeting", "go"), message_id=second.message_id)
+    for greeting in (first, second):
+        await harness.tap(STRANGER, OLD_SWITCH, message_id=greeting.message_id)
+        assert (await learner(harness.pool, STRANGER))["language_code"] == "en"
+    assert [s.text for s in harness.chat(STRANGER)] == [
+        texts_en.ONB_GREETING,
+        texts_en.ONB_GREETING,
+        texts_ru.ONB_LANGUAGE,
+        texts_en.ONB_LANGUAGE,
+    ]
+
+
+@pytest.mark.parametrize("turned", [False, True])
+@pytest.mark.parametrize("code, named", [("ru", "en"), ("en", "ru")])
+async def test_quick_taps_on_an_old_greeting_switch_once(harness, monkeypatch, code, named, turned):
+    """He taps again before he sees the greeting turn. The update then carries it as he tapped it, or ``turned``."""
+    greeting = await old_greeting(harness, monkeypatch, code)
     await harness.tap(STRANGER, onb("greeting", "go"), message_id=greeting.message_id)
-    for stored, t in (("en", texts_en), ("ru", texts_ru)):
-        await harness.tap(STRANGER, onb("greeting", "lang"), message_id=greeting.message_id)
-        assert (await learner(harness.pool, STRANGER))["language_code"] == stored
-        assert harness.last(STRANGER).text == t.ONB_LANGUAGE
+    for _ in range(4):
+        shown = None if turned else greeting
+        await harness.tap(STRANGER, OLD_SWITCH, message_id=greeting.message_id, shown=shown)
+    assert (await learner(harness.pool, STRANGER))["language_code"] == named
+    assert [s.text for s in harness.chat(STRANGER)][1:] == [texts.of(c).ONB_LANGUAGE for c in (code, named)]
+    assert await switches(harness.pool) == [{"lang": named}]
+
+
+async def test_an_old_greeting_telegram_does_not_show_the_bot_leads_to_the_other_language(harness, monkeypatch):
+    greeting = await old_greeting(harness, monkeypatch, "ru")
+    await harness.tap(STRANGER, onb("greeting", "go"), message_id=greeting.message_id)
+    for named in ("en", "ru"):
+        await harness.tap(STRANGER, OLD_SWITCH, message_id=greeting.message_id, readable=False)
+        assert (await learner(harness.pool, STRANGER))["language_code"] == named
+        assert harness.last(STRANGER).text == texts.of(named).ONB_LANGUAGE
 
 
 async def test_the_topic_he_was_asked_to_type_is_still_taken_after_a_switch(harness):
