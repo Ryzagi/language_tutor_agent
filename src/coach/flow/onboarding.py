@@ -37,6 +37,7 @@ from coach.flow import placement as placement_flow
 from coach.flow.out import BLUE, GREEN, SETTING, Button, Edit, Out, Screen, Send, Toast
 from coach.render import texts
 from coach.render.callbacks import Onb
+from coach.store import placement_runs
 from coach.store.learners import Learner, LearnerTx
 
 _LANGUAGES = (ENGLISH, "es", "de", "fr", "zh")  # the language screen's, by code: those taught stand first
@@ -347,6 +348,9 @@ async def begin_setup(
     and the settings after them, then his first theme's rule card and the first question."""
     if tx.nb is not None:
         raise RuntimeError("onboarding never replaces a notebook")
+    left = await placement_runs.open_run(tx)
+    if left is not None:  # begun before he took another way to his level: it would come back as his retake
+        await placement_runs.drop(tx, left.id)
     marks = marks or {}
     tx.nb = new_notebook(level, tx.content.tmap, marks=marks)
     tx.call("new_notebook", level=int(level), marks={theme_id: state.value for theme_id, state in marks.items()})

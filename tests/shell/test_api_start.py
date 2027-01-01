@@ -256,6 +256,40 @@ async def test_the_test_may_be_left_once_there_is_an_answer(harness):
     assert await phone.post("/test", status=409) == {"error": "old", "text": bare(waits)}
 
 
+@pytest.mark.parametrize("level", ["beginner", "B1"])
+async def test_a_test_left_open_is_not_his_retake_once_he_has_a_notebook(harness, level):
+    """The chat begins it, he goes back to his topics in the app, and the chat then asks for his level again."""
+
+    async def tap(**choice: str) -> None:
+        await harness.tap(UID, Onb(**choice).pack(), message_id=harness.last(UID).message_id)
+
+    await harness.say(UID, "/start")
+    for k, v in (
+        ("greeting", "go"),
+        ("language", "en"),
+        ("interests", "tech"),
+        ("interests", "done"),
+        ("level", "unsure"),
+    ):
+        await tap(k=k, v=v)
+    phone = await App(harness).phone_of((await learner(harness))["id"])
+    first = (await phone.post("/test"))["test"]["run"]
+    assert (await phone.put("/start/interests", {"interests": ["lol"]}))["step"] == "level"
+    await harness.say(UID, "/start")
+    if level == "beginner":
+        await tap(k="level", v="beginner")
+    else:
+        await tap(k="level", v="know")
+        await tap(k="declared", v=level)
+        await tap(k="check", v="0")
+    assert (await phone.get("/home"))["step"] == "done"
+    test = (await phone.post("/test"))["test"]
+    assert test["run"] != first and test["n"] == 1
+    for n in range(1, 11):
+        answer = await phone.post("/test/answer", {"run": test["run"], "n": n, "option": 0})
+    assert answer["result"]["level"] == "C1"
+
+
 async def test_a_course_without_a_test_offers_none(harness):
     await load_courses(harness.pool, T0, "es", placement=False)
     phone = App(harness).phone()
